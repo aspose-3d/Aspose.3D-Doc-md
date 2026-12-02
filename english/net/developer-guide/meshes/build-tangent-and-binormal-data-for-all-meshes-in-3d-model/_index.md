@@ -17,10 +17,10 @@ We have added two BuildTangentBinormal methods in the [`PolygonModifier`](https:
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Load an existing 3D file
-Scene scene = new Scene(RunExamples.GetDataFilePath("document.fbx"));
+Scene scene = Scene.FromFile("test.fbx"  /* data file */ + ("document.fbx"));
 // Triangulate a scene
 PolygonModifier.BuildTangentBinormal(scene);
 // Save 3D scene
-scene.Save(RunExamples.GetOutputFilePath("BuildTangentAndBinormalData_out.fbx"), FileFormat.FBX7400ASCII);
+scene.Save("BuildTangentAndBinormalData_out.fbx", FileFormat.FBX7400ASCII);
 
 {{< /highlight >}}

@@ -32,12 +32,14 @@ Please note that you cannot instruct Aspose.3D for .NET API to change or remove 
 The Save method of the `Scene` class allows to save a 3D scene in the PDF format. Developers may load any 3D supported file or build a new 3D scene, they can save a 3D scene in the PDF format as shown in this C# code example:
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 
             // Create a new scene
             Scene scene = new Scene();
             // Create a cylinder child node
-            scene.RootNode.CreateChildNode("cylinder", new Cylinder()).Material = new PhongMaterial() { DiffuseColor = new Vector3(Color.DarkCyan) };
+            scene.RootNode.CreateChildNode("cylinder", new Cylinder()).Material = new PhongMaterial() { DiffuseColor = new Vector3(0.0, 0.545, 0.545) };
             // Set rendering mode and lighting scheme
             PdfSaveOptions opt = new PdfSaveOptions();
             opt.LightingScheme = PdfLightingScheme.CAD;

@@ -17,6 +17,7 @@ The `Encode` method exposed by the [`DracoFormat`](https://reference.aspose.com
 This code example retrieves a `Mesh` of `Sphere`, and then encode in the Google Draco file after specifying a compression level.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
             
 // Create a sphere
@@ -25,6 +26,6 @@ var sphere = new Sphere();
 var b = FileFormat.Draco.Encode(sphere.ToMesh(), 
     new DracoSaveOptions() { CompressionLevel = DracoCompressionLevel.Optimal });
 // Save the raw bytes to file
-File.WriteAllBytes(RunExamples.GetOutputFilePath("SphereMeshtoDRC_Out.drc"), b);
+File.WriteAllBytes("SphereMeshtoDRC_Out.drc", b);
 
 {{< /highlight >}}

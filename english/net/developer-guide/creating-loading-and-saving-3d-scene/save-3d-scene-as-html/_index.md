@@ -28,13 +28,15 @@ Aspose.3D for .NET provides `Html5SaveOptions` class to save a save 3D scene as 
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize 3D scene
 var scene = new Scene();
 // Create a child node
 var node = scene.RootNode.CreateChildNode(new Cylinder());
 // Set child node properites
-node.Material = new LambertMaterial() { DiffuseColor = new Vector3(Color.Chartreuse) };
+node.Material = new LambertMaterial() { DiffuseColor = new Vector3(0.498, 1.0, 0.0) };
 scene.RootNode.CreateChildNode(new Light() { LightType = LightType.Point }).Transform.Translation = new Vector3(10, 0, 10);
 // Create a Html5SaveOptions
 var opt = new Html5SaveOptions();

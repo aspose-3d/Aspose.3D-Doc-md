@@ -71,9 +71,9 @@ using (var writer = new BinaryWriter(new FileStream("Save3DMeshesInCustomBinaryF
             {
                 // calculate the control points in world space and save them to file
                 var cp = transform * controlPoints[i];
-                writer.Write((float)cp.x);
-                writer.Write((float)cp.y);
-                writer.Write((float)cp.z);
+                writer.Write((float)cp.X);
+                writer.Write((float)cp.Y);
+                writer.Write((float)cp.Z);
             }
             // write triangle indices
             for (int i = 0; i < triFaces.Length; i++)

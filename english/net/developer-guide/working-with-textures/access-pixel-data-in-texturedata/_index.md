@@ -20,6 +20,7 @@ Use the following class to define texture encoders and texture decoder:
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Render;
 var tex = new TextureData(128, 128, PixelFormat.A8R8G8B8);
 using (var mapping = tex.MapPixels(PixelMapMode.WriteOnly))
 {
@@ -46,6 +47,7 @@ tex.Save("red.png");//save to png file(Need codec registered)
 With TransformPixelFormat you can easily change the texture's pixel format:
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Render;
 var tex = TextureData.FromFile("test.png");
 tex.TransformPixelFormat(PixelFormat.G8);//now the texture data only contains green channel in pixel.
 

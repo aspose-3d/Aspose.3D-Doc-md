@@ -17,6 +17,8 @@ The [`Scene`](https://reference.aspose.com/3d/net/aspose.threed/scene) class of 
 The `Open` method of the `Scene` class allows to load the 3D scene from an input PDF file. Developers may also apply password for the protected PDFs using [`PdfLoadOptions`](https://reference.aspose.com/3d/net/aspose.threed.formats/pdfloadoptions) class as shown in this C# code example:
 
 {{< highlight "csharp" >}}
+using System.Text;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Create a new scene
 Scene scene = new Scene();
@@ -30,6 +32,8 @@ scene.Open("House_Design.pdf", opt);
 The Extract method of the [`PdfFormat`](https://reference.aspose.com/3d/net/aspose.threed.formats/pdfformat) class allows to extract 3D contents from a PDF file. Developers may iterate through the contents, and save them into the separate files as shown in this C# code example:
 
 {{< highlight "csharp" >}}
+using System.Text;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // The path to the documents directory.
 byte[] password = null;
@@ -48,6 +52,8 @@ foreach (byte[] content in contents)
 The `ExtractScene` method of the `PdfFormat` class allows to extract 3D scenes from a PDF file. Developers may iterate through the scenes, and save them in the supported 3D file formats as shown in this C# code example:
 
 {{< highlight "csharp" >}}
+using System.Text;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 
             byte[] password = null;
@@ -57,7 +63,7 @@ The `ExtractScene` method of the `PdfFormat` class allows to extract 3D scenes f
             foreach (Scene scene in scenes)
             {
                 string fileName = "3d-" + (i++) + ".fbx";
-                scene.Save(RunExamples.GetOutputFilePath(fileName), FileFormat.FBX7400ASCII);
+                scene.Save(fileName, FileFormat.FBX7400ASCII);
             }
 
 {{< /highlight >}}

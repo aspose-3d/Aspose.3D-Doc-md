@@ -50,7 +50,18 @@ The control points are not renderable, to make the cube visible, we need to defi
 
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
-Vector4[] controlPoints = DefineControlPoints();
+// Initialize control points
+Vector4[] controlPoints = new Vector4[]
+{
+    new Vector4( -5.0, 0.0, 5.0, 1.0),
+    new Vector4( 5.0, 0.0, 5.0, 1.0),
+    new Vector4( 5.0, 10.0, 5.0, 1.0),
+    new Vector4( -5.0, 10.0, 5.0, 1.0),
+    new Vector4( -5.0, 0.0, -5.0, 1.0),
+    new Vector4( 5.0, 0.0, -5.0, 1.0),
+    new Vector4( 5.0, 10.0, -5.0, 1.0),
+    new Vector4( -5.0, 10.0, -5.0, 1.0)
+};
             
 // Initialize mesh object
 Mesh mesh = new Mesh();
@@ -78,7 +89,18 @@ We can also define polygon by vertices with `PolygonBuilder` class:
 
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
-Vector4[] controlPoints = DefineControlPoints();
+// Initialize control points
+Vector4[] controlPoints = new Vector4[]
+{
+    new Vector4( -5.0, 0.0, 5.0, 1.0),
+    new Vector4( 5.0, 0.0, 5.0, 1.0),
+    new Vector4( 5.0, 10.0, 5.0, 1.0),
+    new Vector4( -5.0, 10.0, 5.0, 1.0),
+    new Vector4( -5.0, 0.0, -5.0, 1.0),
+    new Vector4( 5.0, 0.0, -5.0, 1.0),
+    new Vector4( 5.0, 10.0, -5.0, 1.0),
+    new Vector4( -5.0, 10.0, -5.0, 1.0)
+};
             
 // Initialize mesh object
 Mesh mesh = new Mesh();
@@ -140,7 +162,7 @@ scene.RootNode.Accept(delegate(Node node)
         // Triangulate the mesh
         Mesh newMesh = PolygonModifier.Triangulate(mesh);
         // Replace the old mesh
-        node.Entity = mesh;
+        node.Entity = newMesh;
     }
     return true;
 });
@@ -168,8 +190,8 @@ Scene scene = new Scene();
 // Initialize Node class object
 Node cubeNode = new Node("cube");
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder();           
+// Point the node to a Box mesh geometry
+Mesh mesh = new Box().ToMesh();
 
 // Point node to the Mesh geometry
 cubeNode.Entity = mesh;

@@ -23,6 +23,7 @@ There are several [`Scene.Open`](https://reference.aspose.com/3d/net/aspose.thre
 The C# code below shows how to set load options before loading a Discreet 3DS file.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 Discreet3dsLoadOptions loadOpts = new Discreet3dsLoadOptions();
 // Sets wheather to use the transformation defined in the first frame of animation track.
@@ -39,6 +40,7 @@ loadOpts.LookupPaths = new List<string>(new string[] { "textures" });
 The C# code below shows how to set load options before loading an 3D Obj file.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 ObjLoadOptions loadObjOpts = new ObjLoadOptions();
@@ -54,6 +56,7 @@ loadObjOpts.LookupPaths.Add("textures");
 The C# code below shows how to set load options before loading an STL file.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 StlLoadOptions loadSTLOpts = new StlLoadOptions();
@@ -67,6 +70,7 @@ loadSTLOpts.LookupPaths = new List<string>(new string[] { "textures" });
 The C# code below shows how to set load options before loading a U3D file.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 U3dLoadOptions loadU3DOpts = new U3dLoadOptions();
@@ -80,6 +84,7 @@ loadU3DOpts.LookupPaths = new List<string>(new string[] { "textures" });
 The C# code below shows how to set load options before loading a glTF file.
 #### **Flip the V/T Texture Coordinate**
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize Scene class object
 Scene scene = new Scene();
@@ -94,6 +99,7 @@ scene.Open("Duck.gltf", loadOpt);
 The C# code below shows how to set load options before loading a PLY model.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // initialize Scene class object
 Scene scene = new Scene();
@@ -109,6 +115,7 @@ scene.Open("vase-v2.ply", loadPLYOpts);
 The C# code below shows how to set load options before loading a DirectX X file.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // initialize Scene class object
 Scene scene = new Scene();
@@ -154,6 +161,7 @@ scene.Save("LAD-TOP.obj", FileFormat.WavefrontOBJ);
 {{< /highlight >}}
 ### **Using FBX Load Options**
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 //This will output all properties defined in GlobalSettings in FBX file.
 Scene scene = new Scene();

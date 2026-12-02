@@ -20,15 +20,15 @@ The code sample below splits all meshes of a scene per material. Each sub mesh s
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // The path to the documents directory.
-string input = RunExamples.GetDataFilePath("test.fbx");
+string input = "test.fbx"  /* data file */ + ("test.fbx");
 
 // Load a 3D file
-Scene scene = new Scene(input);
+Scene scene = Scene.FromFile(input);
 // Split all meshes
 PolygonModifier.SplitMesh(scene, SplitMeshPolicy.CloneData);
 
 // Save file
-var output = RunExamples.GetOutputFilePath("test-splitted.fbx");
+var output = "test-splitted.fbx";
 scene.Save(output, FileFormat.FBX7500ASCII);
 
 

@@ -23,6 +23,7 @@ Please follow these steps in C# to create a 3D Scene document using the Aspose.3
 1. Generate a 3D Scene document by calling the [`Save`](https://reference.aspose.com/3d/net/aspose.threed/scene/methods/save) method of the Scene class object.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 
 // Create an object of the Scene class
@@ -60,6 +61,7 @@ Using Aspose.3D API, developers can load all the supported 3D documents. The ava
 Constructors of the `Scene` class detect 3D document format internally.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // The path to the documents directory.
 
@@ -75,6 +77,7 @@ scene.Open("document.fbx");
 Aspose.3D API lets you read 3D Scene properties using the scene's child nodes. The following C# code sample demonstrates the usage of this feature.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 Scene scene = Scene.FromFile("EmbeddedTexture.fbx");
 Material material = scene.RootNode.ChildNodes[0].Material;
@@ -98,16 +101,12 @@ props["Diffuse"] = new Vector3(1, 0, 1);
 //Get property instance by name
 Property pdiffuse = props.FindProperty("Diffuse");
 Console.WriteLine(pdiffuse);
-//Since Property is also inherited from A3DObject
-//It's possible to get the property of the property
-Console.WriteLine("Property flags = {0}", pdiffuse.GetProperty("flags"));
-//and some properties that only defined in FBX file:
-Console.WriteLine("Label = {0}", pdiffuse.GetProperty("label"));
-Console.WriteLine("Type Name = {0}", pdiffuse.GetProperty("typeName"));
-//so traversal on property's property is possible
-foreach (var pp in pdiffuse.Properties)
+//The value and the type of the property
+Console.WriteLine("Value = {0}, Type = {1}", pdiffuse.Value, pdiffuse.ValueType);
+//The animation bind points targeting this property (since 26.4)
+foreach (var bindPoint in pdiffuse.BindPoints)
 {
-    Console.WriteLine("Diffuse.{0} = {1}", pp.Name, pp.Value);
+    Console.WriteLine("Diffuse is animated by {0}", bindPoint.Name);
 }
 
 {{< /highlight >}}

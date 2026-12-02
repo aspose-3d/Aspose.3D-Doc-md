@@ -18,12 +18,13 @@ The [`Mesh`](https://reference.aspose.com/3d/net/aspose.threed.entities/mesh) cl
 In Aspose.3D, object animation is actually key-frame animation that animates on properties. To animate properties, you need a `CurveMapping` instance which maps components of a property to different curves, for example, a `Vector3` property can have 3 components `X`/`Y`/`Z`, which will set up three channels in `CurveMapping`, every channel can have a set of `Curve`.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Animation;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize scene object
 Scene scene = new Scene();
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder();             
+// Create a box mesh instance
+Mesh mesh = new Box().ToMesh();
 
 // Each cube node has their own translation
 Node cube1 = scene.RootNode.CreateChildNode("cube1", mesh);

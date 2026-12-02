@@ -53,7 +53,7 @@ The code sample below merge all meshes of a scene in a single valid mesh.
 
  // load a 3D scene
 
-Scene scene = new Scene("LAD-TOP.rvm");
+Scene scene = Scene.FromFile("LAD-TOP.rvm");
 
 // merge all meshes
 
@@ -61,6 +61,6 @@ Mesh mesh = PolygonModifier.MergeMesh(scene);
 
 // encode this mesh into the PLY format
 
-FileFormat.PLY.EncodeMesh(mesh, "LAD-TOP.ply");
+FileFormat.PLY.Encode(mesh, "LAD-TOP.ply");
 
 {{< /highlight >}}

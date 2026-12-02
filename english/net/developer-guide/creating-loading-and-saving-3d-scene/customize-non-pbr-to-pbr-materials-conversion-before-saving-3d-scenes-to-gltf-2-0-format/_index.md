@@ -18,6 +18,8 @@ This C# code example demonstrates how to convert material to PBR material, and t
 **C#**
 
 {{< highlight java >}}
+using Aspose.ThreeD.Formats;
+using Aspose.ThreeD.Shading;
 
  // initialize a new 3D scene
 
@@ -27,7 +29,7 @@ var box = new Box();
 
 s.RootNode.CreateChildNode("box1", box).Material = new PhongMaterial() {DiffuseColor = new Vector3(1, 0, 1)};
 
-GLTFSaveOptions opt = new GLTFSaveOptions(FileFormat.GLTF2);
+GltfSaveOptions opt = new GltfSaveOptions(FileFormat.GLTF2);
 
 //Custom material converter to convert PhongMaterial to PbrMaterial
 

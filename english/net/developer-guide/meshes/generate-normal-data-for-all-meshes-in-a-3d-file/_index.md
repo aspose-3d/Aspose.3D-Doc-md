@@ -20,7 +20,7 @@ This code example loads a 3DS file, visit all nodes and create normal data for a
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 
             // Load a 3ds file, 3ds file doesn't have normal data, but it has smoothing group
-            Scene s = new Scene(RunExamples.GetDataFilePath("camera.3ds"));
+            Scene s = Scene.FromFile("camera.3ds");
             // Visit all nodes and create normal data for all meshes
             s.RootNode.Accept(delegate(Node n)
             {

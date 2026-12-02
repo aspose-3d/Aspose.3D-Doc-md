@@ -27,20 +27,10 @@ Developers can access Indices, actual vertices, vertices before merging and tota
 Below example converts a Sphere to triangle mesh with custom memory layout.
 
 {{< highlight "csharp" >}}
+using System.Runtime.InteropServices;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
-[StructLayout(LayoutKind.Sequential)]
-struct MyVertex
-{
-    [Semantic(VertexFieldSemantic.Position)]
-    FVector3 position;
-    [Semantic(VertexFieldSemantic.Normal)]
-    FVector3 normal;
-}
-
-public static void Run()
-{
-    // Initialize scene object
-    Scene scene = new Scene();
+// Initialize scene object
+Scene scene = new Scene();
 
     // Initialize Node class object
     Node cubeNode = new Node("sphere");
@@ -70,14 +60,22 @@ public static void Run()
     scene.RootNode.ChildNodes.Add(cubeNode);
 
     // The path to the documents directory.
-    string output = RunExamples.GetOutputFilePath("SphereToTriangleMeshCustomMemoryLayoutScene.fbx");
+    string output = "SphereToTriangleMeshCustomMemoryLayoutScene.fbx";
 
     // Save 3D scene in the supported file formats
     scene.Save(output, FileFormat.FBX7400ASCII);
 
     Console.WriteLine("Indices = {0}, Actual vertices = {1}, vertices before merging = {2}", myMesh.IndicesCount, myMesh.VerticesCount, myMesh.UnmergedVerticesCount);
-    Console.WriteLine("Total bytes of vertices in memory {0}bytes", myMesh.VerticesSizeInBytes);
-    Console.WriteLine("\n Converted a Sphere mesh to triangle mesh with custom memory layout of the vertex successfully.\nFile saved at " + output);
+Console.WriteLine("Total bytes of vertices in memory {0}bytes", myMesh.VerticesSizeInBytes);
+
+// The customized vertex structure used by TriMesh<MyVertex>
+[StructLayout(LayoutKind.Sequential)]
+struct MyVertex
+{
+    [Semantic(VertexFieldSemantic.Position)]
+    FVector3 position;
+    [Semantic(VertexFieldSemantic.Normal)]
+    FVector3 normal;
 }
 
 {{< /highlight >}}

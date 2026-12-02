@@ -23,6 +23,7 @@ There are several [`Scene.Save`](https://reference.aspose.com/3d/net/aspose.thre
 The C# code below shows how to set save options before saving a 3D file to Collada format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 ColladaSaveOptions saveColladaopts = new ColladaSaveOptions();
 // Generates indented XML document
@@ -37,6 +38,7 @@ saveColladaopts.LookupPaths = new List<string>(new string[] { "textures" });
 The C# code below shows how to set save options before saving a 3D file to a Discreet 3DS format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 Discreet3dsSaveOptions saveOpts = new Discreet3dsSaveOptions();
@@ -66,6 +68,7 @@ saveOpts.MasterScale = 1;
 The C# code below shows how to set save options before saving a 3D file to an FBX format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 FbxSaveOptions saveOpts = new FbxSaveOptions(FileFormat.FBX7500ASCII);
@@ -87,10 +90,11 @@ saveOpts.VideoForTexture = true;
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 
             // Load a 3D document into Aspose.3D
-            Scene scene = Scene.FromFile"document.fbx");
+            Scene scene = Scene.FromFile("document.fbx");
 
             scene.Save("UncompressedDocument.fbx", new FbxSaveOptions(FileFormat.FBX7500ASCII) { EnableCompression = false });
 
@@ -99,6 +103,7 @@ saveOpts.VideoForTexture = true;
 The code below shows how to set save options before saving a 3D file to an Obj format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 ObjSaveOptions saveObjOpts = new ObjSaveOptions();
@@ -118,6 +123,7 @@ saveObjOpts.Verbose = true;
 The C# code below shows how to set save options before saving a 3D file to STL format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 StlSaveOptions saveSTLOpts = new StlSaveOptions();
@@ -131,6 +137,7 @@ saveSTLOpts.LookupPaths = new List<string>(new string[] { "textures" });
 The C# code below shows how to set save options before saving a document to U3D format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize an object
 U3dSaveOptions saveU3DOptions = new U3dSaveOptions();
@@ -162,6 +169,7 @@ This feature is supported by version 19.8 or greater.
 The C# code below shows how to set save options before saving a document to glTF format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize Scene object
 Scene scene = new Scene();
@@ -190,6 +198,7 @@ scene.Save("Test_out.glb", opts);
 You can also use PrettyPrint property of GLTFSaveOptions class for human-understandable JSON print. The code below shows how to use this functionality. 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize 3D scene
 Scene scene = new Scene(new Sphere());
@@ -205,6 +214,8 @@ scene.Save("prettyPrintInGltfSaveOption.gltf", opt);
 Developers may require to save all 3D scene dependencies in the real file system. They can define the path of a local directory, save in the `MemoryFileSystem` object or simply discard dependencies. The `FileSystem` property is added in the all save option classes.
 #### **Discard Saving the Material Files**
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // The code example uses the DummyFileSystem, so the material files are not created.
 // Initialize Scene object
@@ -213,13 +224,15 @@ Scene scene = new Scene();
 scene.RootNode.CreateChildNode("sphere", new Sphere()).Material = new PhongMaterial();
 // Set saving options
 ObjSaveOptions opt = new ObjSaveOptions();
-opt.FileSystem = new DummyFileSystem();
+opt.FileSystem = FileSystem.CreateDummyFileSystem();
 // Save 3D scene
 scene.Save("DiscardSavingMaterial_out.obj", opt);
 
 {{< /highlight >}}
 #### **Save Dependencies in the Local Directory**
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // The code example uses the LocalFileSystem class to save dependencies to the local directory.
 // Initialize Scene object
@@ -228,13 +241,15 @@ Scene scene = new Scene();
 scene.RootNode.CreateChildNode("sphere", new Sphere()).Material = new PhongMaterial();
 // Set saving options
 ObjSaveOptions opt = new ObjSaveOptions();
-opt.FileSystem = new LocalFileSystem("local_dir/");
+opt.FileSystem = FileSystem.CreateLocalFileSystem("local_dir/");
 // Save 3D scene
-scene.Save"SavingDependenciesInLocalDirectory_out.obj", opt);
+scene.Save("SavingDependenciesInLocalDirectory_out.obj", opt);
 
 {{< /highlight >}}
 #### **Save Dependencies in the MemoryFileSystem Object**
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // The code example uses the MemoryFileSystem to intercepts the dependencies writing.
 // Initialize Scene object
@@ -243,12 +258,13 @@ Scene scene = new Scene();
 scene.RootNode.CreateChildNode("sphere", new Sphere()).Material = new PhongMaterial();
 // Set saving options
 ObjSaveOptions opt = new ObjSaveOptions();
-MemoryFileSystem mfs = new MemoryFileSystem();
+var files = new Dictionary<string, MemoryStream>();
+FileSystem mfs = FileSystem.CreateMemoryFileSystem(files);
 opt.FileSystem = mfs;
 // Save 3D scene
 scene.Save("SavingDependenciesInMemoryFileSystem_out.obj", opt);
-// Get the test.mtl file content
-byte[] mtl = mfs.GetFileContent("SavingDependenciesInMemoryFileSystem_out.mtl");
+// Get the material file content from the memory file system
+byte[] mtl = (files["SavingDependenciesInMemoryFileSystem_out.mtl"] as MemoryStream).ToArray();
 File.WriteAllBytes("Material.mtl", mtl);
 
 {{< /highlight >}}
@@ -256,6 +272,7 @@ File.WriteAllBytes("Material.mtl", mtl);
 The C# code below shows how to set save options before saving a 3D model to DRC format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize Scene object
 Scene scene = new Scene();
@@ -282,6 +299,7 @@ scene.Save("DRCSaveOptions_out.drc", opts);
 The C# code below shows how to set save options before saving a 3D model to RVM format.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Formats;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 Scene scene = new Scene();
 var node = scene.RootNode.CreateChildNode("Box", new Box());

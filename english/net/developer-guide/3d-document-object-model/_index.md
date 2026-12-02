@@ -90,20 +90,20 @@ You can manually create a vertex element and assign data for it. The following c
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Raw normal data
-Vector4[] normals = new Vector4[]
+FVector4[] normals = new FVector4[]
 {
-    new Vector4(-0.577350258,-0.577350258, 0.577350258, 1.0),
-    new Vector4( 0.577350258,-0.577350258, 0.577350258, 1.0),
-    new Vector4( 0.577350258, 0.577350258, 0.577350258, 1.0),
-    new Vector4(-0.577350258, 0.577350258, 0.577350258, 1.0),
-    new Vector4(-0.577350258,-0.577350258,-0.577350258, 1.0),
-    new Vector4( 0.577350258,-0.577350258,-0.577350258, 1.0),
-    new Vector4( 0.577350258, 0.577350258,-0.577350258, 1.0),
-    new Vector4(-0.577350258, 0.577350258,-0.577350258, 1.0)
+    new FVector4(-0.57735026f, -0.57735026f, 0.57735026f),
+    new FVector4(0.57735026f, -0.57735026f, 0.57735026f),
+    new FVector4(0.57735026f, 0.57735026f, 0.57735026f),
+    new FVector4(-0.57735026f, 0.57735026f, 0.57735026f),
+    new FVector4(-0.57735026f, -0.57735026f, -0.57735026f),
+    new FVector4(0.57735026f, -0.57735026f, -0.57735026f),
+    new FVector4(0.57735026f, 0.57735026f, -0.57735026f),
+    new FVector4(-0.57735026f, 0.57735026f, -0.57735026f)
 };
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
+// Build the cube mesh
+Mesh mesh = new Box().ToMesh();
 
 VertexElementNormal elementNormal = mesh.CreateElement(VertexElementType.Normal, MappingMode.ControlPoint, ReferenceMode.Direct) as VertexElementNormal;
 // Copy the data to the vertex element
@@ -160,6 +160,7 @@ In Aspose.3D we've provided 3 extrusion types:
 The following code example shows how to create a linear extrusion from a text profile:
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Profiles;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Load font from bytes
 var font = FontFile.Parse(File.ReadAllBytes(@"test-font.otf"));
@@ -223,6 +224,7 @@ With the support for a range of material types and the ability to connect textur
 The following code example shows how to apply a PBR material to a geometry:
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // initialize a scene
 Scene scene = new Scene();

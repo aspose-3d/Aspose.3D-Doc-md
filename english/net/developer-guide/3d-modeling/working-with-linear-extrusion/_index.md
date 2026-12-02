@@ -12,6 +12,7 @@ Aspose.3D for .NET offers `LinearExtrusion` class, which takes a 2D shape as an
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Profiles;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize the base profile to be extruded
 var profile = new RectangleShape()
@@ -34,6 +35,7 @@ Aspose.3D for .NET offers `Slices` property of `LinearExtrusion` class. Slic
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Profiles;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize the base profile to be extruded
 var profile = new RectangleShape()
@@ -64,6 +66,7 @@ Aspose.3D for .NET offers `Center` property of `LinearExtrusion` class. If t
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Profiles;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize the base profile to be extruded
 var profile = new RectangleShape()
@@ -94,6 +97,7 @@ Aspose.3D for .NET offers `Twist` property of `LinearExtrusion` class. Twist
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Profiles;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize the base profile to be extruded
 var profile = new RectangleShape()
@@ -157,6 +161,7 @@ Aspose.3D for .NET offers `Direction` property of `LinearExtrusion` class. D
 
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Profiles;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize the base profile to be extruded
 var profile = new RectangleShape()
