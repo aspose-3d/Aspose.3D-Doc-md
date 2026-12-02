@@ -2,7 +2,7 @@
 title: Transformation
 type: docs
 weight: 30
-url: /java/developer-guide/transformation/
+url: /java/transformation/
 description: Aspose.3D for Java lets you transform nodes in 3D space — rotation by quaternion or Euler angles, custom matrices, quaternion concatenation and the TransformBuilder chain API.
 ---
 
