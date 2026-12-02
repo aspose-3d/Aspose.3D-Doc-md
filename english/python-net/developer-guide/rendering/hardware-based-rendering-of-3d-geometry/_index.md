@@ -3,35 +3,112 @@ title: Hardware Based Rendering of 3D Geometry
 type: docs
 weight: 30
 url: /python-net/hardware-based-rendering-of-3d-geometry/
-description: Using Aspose.3D for Python via .NET API, developers can program the GPU (graphics processing unit) and setup the graphics hardware for rendering 3D geometry instead of the fixed function pipeline. 
+description: Using Aspose.3D for Python via .NET API, developers can program the GPU (graphics processing unit) and setup the graphics hardware for rendering 3D geometry instead of the fixed function pipeline.
 ---
 
 {{% alert color="primary" %}}
 
-Using [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/) API, developers can program the GPU (graphics processing unit) and setup the graphics hardware for rendering 3D geometry instead of the fixed function pipeline. In this article, we focus on hardware-based rendering using [OpenGL 4.0](https://www.opengl.org/sdk/docs/man/html/glEnable.xhtml), [DirectX 11](https://msdn.microsoft.com/en-us/library/windows/desktop/hh404489\(v=vs.85\).aspx), [DirectX 9](https://msdn.microsoft.com/en-us/library/windows/desktop/bb147327\(v=vs.85\).aspx) and [Vulkan](https://www.khronos.org/registry/vulkan/specs/1.0/xhtml/vkspec.html#VkPipelineRasterizationStateCreateInfo).
+Using [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/) API, developers can program the GPU (graphics processing unit) and setup the graphics hardware for rendering 3D geometry instead of the fixed function pipeline. In this article, we focus on hardware-based rendering using [Vulkan](https://www.khronos.org/registry/vulkan/specs/1.0/xhtml/vkspec.html#VkPipelineRasterizationStateCreateInfo).
 
 {{% /alert %}}
 ## **Create Hardware and Render a 3D Geometry**
-To render a 3D geometry, a shader, buffers and render state are required. None of them can work without each other.
+To render a 3D geometry, a renderer, a render target and a camera are required. None of them can work without each other.
 
-- **Buffers** - Triangle lists are individual triangles specified in an array that is sometimes referred to as a buffer. In a triangle list, each triangle is individually specified. Points of a triangle can be shared by using indices to reduce the amount of data that must be passed to the graphics hardware.
-- **Shaders** - It defines how to transform the triangles from world space into screen space and calculate the final pixel color in GPU side
-- **Render States** - It provides parameters for the GPU to rasterize the triangles into pixels.
+- **Renderer** - The context that manages the graphics hardware, created by the `create_renderer` method of the [`Renderer`](https://reference.aspose.com/3d/net/aspose.threed.render/renderer) class. The Python API uses the Vulkan graphics API.
+- **Render Target** - Defines where the pixels are rendered to, for example a render texture created by the render factory of the renderer.
+- **Camera** - Defines the position and direction the scene is rendered from, usually attached to a node in the scene.
+
+[`RenderParameters`](https://reference.aspose.com/3d/net/aspose.threed.render/renderparameters) class configures the render target, like double buffering, color/depth/stencil bits. The `create_viewport` method of the render target creates a viewport that renders the scene from a camera's perspective.
+
+### **Programming Sample for Hardware Rendering**
+This code example creates a hardware renderer and renders a scene with a cube into a render texture.
+
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.render import Renderer, RenderParameters
+from aspose.threed.entities import Camera, Box
+from aspose.threed.utilities import Vector3, RelativeRectangle
+
+# Create a scene with a cube
+scene = Scene()
+cube = scene.root_node.create_child_node("cube", Box().to_mesh())
+
+# Create a camera
+camera = Camera()
+scene.root_node.create_child_node("camera", camera)
+camera.parent_node.transform.translation = Vector3(5.0, 5.0, 5.0)
+camera.look_at = Vector3(0.0, 0.0, 0.0)
+
+# Create the hardware renderer, the renderer uses the Vulkan API
+renderer = Renderer.create_renderer()
+
+# Create a render texture as the render target
+render_parameters = RenderParameters(True, 32, 24, 8)
+render_texture = renderer.render_factory.create_render_texture(render_parameters, 1024, 1024)
+# Create a viewport that renders the scene from the camera's perspective
+viewport = render_texture.create_viewport(camera, RelativeRectangle(0, 0, 1024, 1024))
+# Render the scene into the render texture
+renderer.render(render_texture)
+{{< /highlight >}}
+## **Use a Custom Shader**
+The Python API renderer is based on Vulkan, so custom shaders are provided in [SPIR-V](https://www.khronos.org/registry/spir-v/specs/1.0/SPIRV.html) format through the [`SPIRVSource`](https://reference.aspose.com/3d/net/aspose.threed.render/spirvsource) class. GLSL sources can be compiled to SPIR-V binaries with tools like glslangValidator, and the compiled vertex and fragment shaders are then assigned to a `SPIRVSource` instance.
+
+[`VertexDeclaration`](https://reference.aspose.com/3d/net/aspose.threed.utilities/vertexdeclaration) class defines the input format used by the vertex shader, and the `create_pipeline` method of the render factory creates a preconfigured graphics pipeline from the shader, a [`RenderState`](https://reference.aspose.com/3d/net/aspose.threed.render/renderstate), the vertex declaration and a draw operation.
+
+{{< highlight "python" >}}
+from aspose.threed.render import Renderer, SPIRVSource, RenderState, DrawOperation, PolygonMode
+from aspose.threed.utilities import VertexDeclaration, VertexFieldDataType, VertexFieldSemantic
+
+# Create the renderer
+renderer = Renderer.create_renderer()
+
+# The GLSL sources must be compiled to SPIR-V binaries first, e.g. with glslangValidator:
+#   glslangValidator -V grid.vert -o grid.vert.spv
+#   glslangValidator -V grid.frag -o grid.frag.spv
+#
+# grid.vert:
+#   #version 450 core
+#   layout (location = 0) in vec3 position;
+#   layout(set = 0, binding = 0) uniform Matrices { mat4 mat_world_view_proj; };
+#   void main()
+#   {
+#       gl_Position = mat_world_view_proj * vec4(position, 1.0f);
+#   }
+#
+# grid.frag:
+#   #version 450 core
+#   layout(location = 0) out vec4 color;
+#   void main()
+#   {
+#       color = vec4(1.0, 1.0, 1.0, 1.0);
+#   }
+
+# Load the compiled SPIR-V binaries
+spirv = SPIRVSource()
+with open("grid.vert.spv", "rb") as f:
+    spirv.vertex_shader = f.read()
+with open("grid.frag.spv", "rb") as f:
+    spirv.fragment_shader = f.read()
+
+# Define the input format used by the vertex shader
+fd = VertexDeclaration()
+fd.add_field(VertexFieldDataType.F_VECTOR3, VertexFieldSemantic.POSITION, -1, "position")
+# Compile the shader
+grid_shader = renderer.render_factory.create_shader_program(spirv)
+
+# Render state for the grid
+render_state = renderer.render_factory.create_render_state()
+render_state.cull_mode = PolygonMode.NONE
+render_state.depth_test = True
+render_state.depth_mask = True
+
+# Create a preconfigured graphics pipeline with the shader, render state,
+# vertex declaration and draw operation
+pipeline = renderer.render_factory.create_pipeline(grid_shader, render_state, fd, DrawOperation.LINES)
+{{< /highlight >}}
 
 {{% alert color="primary" %}}
 
-We have prepared a demo project. Please refer to [this download URL](https://github.com/aspose-3d/Aspose.3D-for-.NET/tree/master/HardwareBasedRendering).
+The SPIR-V based shader pipeline requires a functioning Vulkan driver on the machine where the rendering runs.
 
 {{% /alert %}}
-
-The OpenGL Shading Language (GLSL) is the standard high level shading language for the OpenGL graphics API. There are three shader types commonly used: Vertex Shaders, Fragment Shaders and Geometry Shaders.
-
-[`GLSLSource`](https://reference.aspose.com/3d/net/aspose.threed.render/glslsource) class tells the renderer, the source code is for OpenGL shading language, it can be compiled to [`ShaderProgram`](https://reference.aspose.com/3d/net/aspose.threed.render/shaderprogram) class. The [`ShaderVariable`](https://reference.aspose.com/3d/net/aspose.threed.render/shadervariable) class defines the variables used in the shader. The `VariableSemantic` class is used to identify the shader variable's semantic, Aspose.3D renderer will automatically prepare shader variable values depends on the semantics.
-### **Programming Sample for Shader**
-This code example initializes renderer and Shader for the grid. You can download complete working project of this example from [here](https://github.com/aspose-3d/Aspose.3D-for-.NET/tree/master/HardwareBasedRendering).
-
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "HardwareBasedRendering-Controls-RenderView-RenderView.py" >}}
-### **Programming Sample for the Buffer and Render State**
-This code example initializes the buffer and render state for the grid.
-
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "HardwareBasedRendering-Grid-ManualEntity.py" >}}

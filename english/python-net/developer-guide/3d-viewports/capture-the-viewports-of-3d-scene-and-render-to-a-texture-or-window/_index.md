@@ -11,6 +11,12 @@ description: Each 3D scene can comprise of any number of viewports. Using Aspose
 Each 3D scene can comprise of any number of viewports. Using [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/), developers can capture one or more viewports in a single screenshot. They may render it in the GUI based .NET application or an image.
 
 {{% /alert %}}
+{{% alert color="warning" %}}
+
+The built-in post-processing effects used in this article (equirectangular projection, fisheye, blur, grayscale, pixelation) belong to the legacy renderer's preset shader system, which current releases no longer provide. The modern rendering API is based on `Renderer.create_renderer()` with render targets, viewports and custom `SPIRVSource` shaders — see [hardware based rendering of 3D geometry](/3d/python-net/hardware-based-rendering-of-3d-geometry/). The samples below are kept for reference with older versions.
+
+{{% /alert %}}
+
 ## **Capturing and Rendering the Viewports of 3D Scene**
 The `create_render_texture` and `create_render_window` methods exposed by the [`RenderFactory`](https://reference.aspose.com/3d/net/aspose.threed.render/renderfactory) class can be used to create a new render target that renders the scene to a texture or Window.
 ### **Programming Sample**

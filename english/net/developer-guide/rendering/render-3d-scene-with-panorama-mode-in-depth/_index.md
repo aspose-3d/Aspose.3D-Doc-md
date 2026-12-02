@@ -11,6 +11,12 @@ description: Using Aspose.3D for .NET API, developers can render a 3D scene with
 Using [Aspose.3D for .NET API](https://products.aspose.com/3d/net/), developers can render a 3D scene with panorama mode in depth instead of the colors.
 
 {{% /alert %}}
+{{% alert color="warning" %}}
+
+The built-in post-processing effects used in this article (equirectangular projection, fisheye, blur, grayscale, pixelation) belong to the legacy renderer's preset shader system, which current releases no longer provide. The modern rendering API is based on `Renderer.CreateRenderer()` with `RenderFactory` render targets, viewports and custom `SPIRVSource` shaders — see [hardware based rendering of 3D geometry](/3d/net/hardware-based-rendering-of-3d-geometry/). The samples below are kept for reference with older versions.
+
+{{% /alert %}}
+
 ## **Render 3D Scene with Panorama Mode in Depth**
 In this article, we create a Camera and two Light objects to capture the scene, the ShaderSet class helps to create depth shader.
 ### **Programming Sample**

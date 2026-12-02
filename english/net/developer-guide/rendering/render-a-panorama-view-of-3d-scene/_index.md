@@ -11,6 +11,12 @@ description: Using Aspose.3D for .NET API, developers can render a panorama view
 Using [Aspose.3D for .NET API](https://products.aspose.com/3d/net/), developers can render a panorama view of 3D scene and save that view into the supported image formats.
 
 {{% /alert %}}
+{{% alert color="warning" %}}
+
+The built-in post-processing effects used in this article (equirectangular projection, fisheye, blur, grayscale, pixelation) belong to the legacy renderer's preset shader system, which current releases no longer provide. The modern rendering API is based on `Renderer.CreateRenderer()` with `RenderFactory` render targets, viewports and custom `SPIRVSource` shaders — see [hardware based rendering of 3D geometry](/3d/net/hardware-based-rendering-of-3d-geometry/). The samples below are kept for reference with older versions.
+
+{{% /alert %}}
+
 ## **Create a Panorama view**
 In this article, we create a Camera and two Light objects to capture the scene, also create a render target, create a viewport and execute the equirectangular projection post-processing with the cube map as input and finally save the Panorama texture. The `Execute` method of `Renderer` class allows to execute the post processing effect and save the result to render target.
 ### **Programming Sample**

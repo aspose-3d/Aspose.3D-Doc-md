@@ -11,6 +11,12 @@ description: Using Aspose.3D for .NET API, developers can render a scene into th
 Using [Aspose.3D for .NET API](https://products.aspose.com/3d/net/), developers can render a scene into the cubemap with six faces and save all faces into the supported image formats.
 
 {{% /alert %}}
+{{% alert color="warning" %}}
+
+The built-in post-processing effects used in this article (equirectangular projection, fisheye, blur, grayscale, pixelation) belong to the legacy renderer's preset shader system, which current releases no longer provide. The modern rendering API is based on `Renderer.CreateRenderer()` with `RenderFactory` render targets, viewports and custom `SPIRVSource` shaders — see [hardware based rendering of 3D geometry](/3d/net/hardware-based-rendering-of-3d-geometry/). The samples below are kept for reference with older versions.
+
+{{% /alert %}}
+
 ## **Capture a cubemap with six faces**
 In this article, we create a Camera and two Light objects to capture the cubemap, also create a cubemap render target with depth texture, create a viewport and finally get the cubemap texture. The `ITextureCubema`p class retrieves the cubemap texture and the `CubeFaceData` class allows to access faces of the cubemap, and then export into the supported image format.
 ### **Programming Sample**

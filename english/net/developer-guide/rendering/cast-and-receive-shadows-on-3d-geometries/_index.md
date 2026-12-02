@@ -19,6 +19,7 @@ All geometries has `CastShadows = true` and `ReceiveShadows=true`, the shadows o
 This code example casts and Receives shadows on 3D geometries.
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 
                 Scene scene = new Scene();
@@ -30,20 +31,20 @@ This code example casts and Receives shadows on 3D geometries.
                 {
                     NearPlane = 0.1,
                     CastShadows = true,
-                    Color = new Vector3(Color.White)
+                    Color = new Vector3(1, 1, 1)
                 }).Transform.Translation = new Vector3(9.4785, 5, 3.18);
-                light.LookAt = Vector3.Origin;
+                light.LookAt = new Vector3(0, 0, 0);
                 light.Falloff = 90;
 
                 // Create a plane
                 Node plane = scene.RootNode.CreateChildNode("plane", new Plane(20, 20));
-                plane.Material = new PhongMaterial() { DiffuseColor = new Vector3(Color.DarkOrange) };
+                plane.Material = new PhongMaterial() { DiffuseColor = new Vector3(1, 0.549, 0.039) };
                 plane.Transform.Translation = new Vector3(0, 0, 0);
 
                 // Create a torus for casting shadows
                 Mesh m = (new Torus("", 1, 0.4, 20, 20, Math.PI * 2)).ToMesh();
                 Node torus = scene.RootNode.CreateChildNode("torus", m);
-                torus.Material = new PhongMaterial() { DiffuseColor = new Vector3(Color.Cornsilk) };
+                torus.Material = new PhongMaterial() { DiffuseColor = new Vector3(1, 0.973, 0.863) };
                 torus.Transform.Translation = new Vector3(2, 1, 1);
 
                 { 
@@ -51,7 +52,7 @@ This code example casts and Receives shadows on 3D geometries.
                     m = (new Box()).ToMesh();
                     m.CastShadows = false;
                     Node box = scene.RootNode.CreateChildNode("box", m);
-                    box.Material = new PhongMaterial() { DiffuseColor = new Vector3(Color.Blue) };
+                    box.Material = new PhongMaterial() { DiffuseColor = new Vector3(0, 0, 1) };
                     box.Transform.Translation = new Vector3(2, 1, -1);
                 }
                 {
@@ -59,13 +60,13 @@ This code example casts and Receives shadows on 3D geometries.
                     m = (new Box()).ToMesh();
                     m.ReceiveShadows = false;
                     Node box = scene.RootNode.CreateChildNode("box", m);
-                    box.Material = new PhongMaterial() { DiffuseColor = new Vector3(Color.Red) };
+                    box.Material = new PhongMaterial() { DiffuseColor = new Vector3(1, 0, 0) };
                     box.Transform.Translation = new Vector3(-2, 1, 1);
                 }
                 camera.ParentNode.Transform.Translation = new Vector3(10, 10, 10);
-                camera.LookAt = Vector3.Origin;
+                camera.LookAt = new Vector3(0, 0, 0);
                 ImageRenderOptions opt = new ImageRenderOptions() { EnableShadows = true };
-                scene.Render(camera, "CastAndReceiveShadow_out.png", new Size(1024, 1024), ImageFormat.Png, opt);
+                scene.Render(camera, "CastAndReceiveShadow_out.png", new Vector2(1024, 1024), "png", opt);
 
 {{< /highlight >}}
 
