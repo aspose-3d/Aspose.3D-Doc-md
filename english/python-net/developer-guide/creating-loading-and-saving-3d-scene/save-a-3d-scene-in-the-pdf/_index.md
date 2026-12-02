@@ -21,7 +21,6 @@ Please note that you cannot instruct Aspose.Diagram for Python via .NET API to c
 The Save method of the `Scene` class allows to save a 3D scene in the PDF format. Developers may load any 3D supported file or build a new 3D scene, they can save a 3D scene in the PDF format as shown in this code example:
 
 {{< highlight "python" >}}
-from aspose.pydrawing import Color
 from aspose.threed import Scene
 from aspose.threed.entities import Cylinder
 from aspose.threed.formats import PdfLightingScheme, PdfRenderMode, PdfSaveOptions
@@ -32,7 +31,7 @@ from aspose.threed.utilities import Vector3
 #  Create a new scene
 scene = Scene()
 material = PhongMaterial()
-material.diffuse_color = Vector3(Color.dark_cyan)
+material.diffuse_color = Vector3(0.0, 0.545, 0.545)
 #  Create a cylinder child node
 scene.root_node.create_child_node("cylinder", Cylinder()).material = material
 #  Set rendering mode and lighting scheme
@@ -40,5 +39,5 @@ opt = PdfSaveOptions()
 opt.lighting_scheme = PdfLightingScheme.CAD
 opt.render_mode = PdfRenderMode.SHADED_ILLUSTRATION
 #  Save in the PDF format
-scene.save("out"  + "output_out.pdf", opt)
+scene.save("output.pdf", opt)
 {{< /highlight >}}

@@ -12,14 +12,24 @@ Using [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/
 
 {{% /alert %}}
 ## **Triangulating a Polygon**
-Developers might pick vertices from a polygon area, and then form triangles by calling Triangulate method of the [`PolygonModifier`](https://reference.aspose.com/3d/net/aspose.threed.entities/polygonmodifier) class, each of the form V{1}, V{i-1}, V{i} with the index i going from 3 to n. The `Vertex` and `PolygonCanvas` classes in `Triangulate/PolygonCanvas.py` file under the demo application (name:Triangulate) demonstrates the way of triangulating a polygon using Aspose.3D API.
-
-{{% alert color="primary" %}}
-
-We have prepared a demo project. Please refer to [this URL](https://github.com/aspose-3d/Aspose.3D-for-.NET/tree/master/Demos).
-
-{{% /alert %}}
+Developers might pick vertices from a polygon area, and then form triangles by calling the `triangulate` method of the [`PolygonModifier`](https://reference.aspose.com/3d/net/aspose.threed.entities/polygonmodifier) class, each of the form V{1}, V{i-1}, V{i} with the index i going from 3 to n.
 ### **Programming Sample for Triangulation**
-This code example picks vertices from a polygon area, and then apply an algorithm to create triangles. You can download complete working project of this example from [here](https://github.com/aspose-3d/Aspose.3D-for-.NET/).
+This code example takes the vertices of a simple polygon, and then applies an algorithm to create triangles.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "TriangulationSimplePolygon-Triangulate-PolygonCanvas-TriangulationofaSimplePolygon.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import PolygonModifier
+from aspose.threed.utilities import Vector4
+
+# Create the vertices of a simple polygon, a square with a notch
+polygon = [
+    Vector4(0.0, 0.0, 0.0),
+    Vector4(4.0, 0.0, 0.0),
+    Vector4(4.0, 1.0, 0.0),
+    Vector4(2.0, 1.0, 0.0),
+    Vector4(2.0, 2.0, 0.0),
+    Vector4(0.0, 2.0, 0.0),
+]
+# Triangulate the polygon into triangles
+triangles = PolygonModifier.triangulate(polygon)
+print("The polygon is triangulated into {} triangles".format(len(triangles)))
+{{< /highlight >}}

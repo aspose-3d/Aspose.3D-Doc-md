@@ -26,14 +26,59 @@ Developers can access Indices, actual vertices, vertices before merging and tota
 
 Below example converts a Sphere to triangle mesh with custom memory layout.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene, FileFormat
+from aspose.threed.entities import Sphere, TriMesh
+
+# Initialize scene object
+scene = Scene()
+
+# Initialize Node class object
+cube_node = scene.root_node.create_child_node("sphere")
+
+sphere = Sphere().to_mesh()
+# Convert any mesh into TriMesh
+tri_mesh = TriMesh.from_mesh(sphere, True)
+# Get the vertex data in raw byte array
+vertices = tri_mesh.vertices_to_array()
+# Get the indices
+indices = []
+tri_mesh.indices_to_array(indices)
+import io
+
+ms = io.BytesIO()
+# Or we can write the vertex directly into stream like:
+tri_mesh.write_vertices_to(ms)
+# The indices data can be directly written to stream, we support 32-bit and 16-bit indices
+tri_mesh.write_16b_indices_to(ms)
+tri_mesh.write_32b_indices_to(ms)
+
+# Save 3D scene in the supported file formats
+scene.save("SphereToTriangleMeshCustomMemoryLayoutScene.fbx", FileFormat.FBX7400ASCII)
+
+print("Indices = {}, Actual vertices = {}, vertices before merging = {}".format(
+    tri_mesh.indices_count, tri_mesh.vertices_count, tri_mesh.unmerged_vertices_count))
+print("Total bytes of vertices in memory {}bytes".format(tri_mesh.vertices_size_in_bytes))
+{{< /highlight >}}
 
 
 
 
 Below example converts a Box to triangle mesh with custom memory layout.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import Box, TriMesh
+from aspose.threed.utilities import VertexDeclaration, VertexFieldDataType, VertexFieldSemantic
+
+# Get mesh of the Box
+box = Box().to_mesh()
+# Create a customized vertex layout
+vd = VertexDeclaration()
+position = vd.add_field(VertexFieldDataType.F_VECTOR4, VertexFieldSemantic.POSITION, -1, "position")
+vd.add_field(VertexFieldDataType.F_VECTOR3, VertexFieldSemantic.NORMAL, -1, "normal")
+# Get a triangle mesh
+tri_mesh = TriMesh.from_mesh(vd, box)
+{{< /highlight >}}
 ## **Convert the `Primitive` to a `Mesh`**
 Using Aspose.3D for Python via .NET, developers can convert any primitive object to a mesh. Primitives include many of the most basic and most used objects like box, sphere, plane, cylinder, and torus.
 

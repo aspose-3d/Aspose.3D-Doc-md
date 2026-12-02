@@ -104,7 +104,28 @@ In this version we only triangulated the polygons since it's required by 3ds fil
 
 In this example, we triangulate a Mesh by importing FBX file and saved it in FBX format.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Geometry-and-Hierarchy-TriangulateMesh-TriangulateMesh.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier
+
+# Load a scene
+scene = Scene.from_file("input.fbx")
+
+def triangulate_node(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        # Triangulate the mesh
+        new_mesh = PolygonModifier.triangulate(mesh)
+        # Replace the old mesh
+        node.entity = new_mesh
+    for child in node.child_nodes:
+        triangulate_node(child)
+
+triangulate_node(scene.root_node)
+
+# Save the triangulated scene
+scene.save("output.fbx")
+{{< /highlight >}}
 ## **Create a 3D Cube Scene**
 This topic demonstrates how to add Mesh geometry to the 3D scene. The example code places a cube and save 3D scene in the supported file formats.
 ### **Create a Cube Node**
