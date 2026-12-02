@@ -22,7 +22,7 @@ This code example combine two quaternions and apply them to different cylinders.
             Scene scene = new Scene();
 
             Quaternion q1 = Quaternion.FromEulerAngle(Math.PI * 0.5, 0, 0);
-            Quaternion q2 = Quaternion.FromAngleAxis(-Math.PI * 0.5, Vector3.XAxis);
+            Quaternion q2 = Quaternion.FromAngleAxis(-Math.PI * 0.5, new Vector3(1, 0, 0));
             // Concatenate q1 and q2. q1 and q2 rotate alone x-axis with same angle but different direction,
             // So the concatenated result will be identity quaternion.
             Quaternion q3 = q1.Concat(q2);

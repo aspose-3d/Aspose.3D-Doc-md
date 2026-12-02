@@ -8,11 +8,11 @@ description: TSR (Translation/Scaling/Rotation) are most commonly used in 3D sce
 
 {{% alert color="primary" %}}
 
-Aspose.3D for .NET offers to rotate objects in 3D space. There are three ways to define object’s rotation in 3D space, Euler angles, Quaternion and Custom Matrix, all of them are supported by the [`Transform`](https://reference.aspose.com/3d/net/aspose.threed/transform) class.
+Aspose.3D for .NET offers to rotate objects in 3D space. There are three ways to define object's rotation in 3D space, Euler angles, Quaternion and Custom Matrix, all of them are supported by the [`Transform`](https://reference.aspose.com/3d/net/aspose.threed/transform) class.
 
 {{% /alert %}}
 
-TSR (Translation/Scaling/Rotation) are most commonly used in 3D scenario, we provided a class `Transform` to access these in Aspose.3D. Affine transformations include:
+TSR (Translation/Scaling/Rotation) are most commonly used in 3D scenario, we provided a class `Transform` to access these in Aspose.3D. Affine transformations include:
 
 - Translation
 - Scaling
@@ -27,81 +27,66 @@ The [`Mesh`](https://reference.aspose.com/3d/net/aspose.threed.entities/mesh) cl
 {{% /alert %}}
 ## **Rotate by Quaternion**
 {{< highlight "csharp" >}}
-// For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize scene object
 Scene scene = new Scene();
 
 // Initialize Node class object
 Node cubeNode = new Node("cube");
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
-           
-// Point node to the Mesh geometry
-cubeNode.Entity = mesh;
+// Point node to a Box mesh geometry
+cubeNode.Entity = new Box().ToMesh();
 // Set rotation
-cubeNode.Transform.Rotation = Quaternion.FromRotation(new Vector3(0, 1, 0), new Vector3(0.3, 0.5, 0.1));            
+cubeNode.Transform.Rotation = Quaternion.FromRotation(new Vector3(0, 1, 0), new Vector3(0.3, 0.5, 0.1));
 // Set translation
-cubeNode.Transform.Translation = new Vector3(0, 0, 20);            
+cubeNode.Transform.Translation = new Vector3(0, 0, 20);
 // Add cube to the scene
-scene.RootNode.ChildNodes.Add(cubeNode);            
-   
+scene.RootNode.ChildNodes.Add(cubeNode);
+
 // Save 3D scene in the supported file formats
 scene.Save("TransformationToNode.fbx");
-
 {{< /highlight >}}
 ## **Rotate by Euler Angles**
 {{< highlight "csharp" >}}
-// For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize scene object
 Scene scene = new Scene();
 
 // Initialize Node class object
 Node cubeNode = new Node("cube");
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
-           
-// Point node to the Mesh geometry
-cubeNode.Entity = mesh;
+// Point node to a Box mesh geometry
+cubeNode.Entity = new Box().ToMesh();
 // Euler angles
-cubeNode.Transform.EulerAngles = new Vector3(0.3, 0.1, -0.5);            
+cubeNode.Transform.EulerAngles = new Vector3(0.3, 0.1, -0.5);
 // Set translation
-cubeNode.Transform.Translation = new Vector3(0, 0, 20);            
+cubeNode.Transform.Translation = new Vector3(0, 0, 20);
 // Add cube to the scene
-scene.RootNode.ChildNodes.Add(cubeNode);            
+scene.RootNode.ChildNodes.Add(cubeNode);
 
 // Save 3D scene in the supported file formats
 scene.Save("TransformationToNode.fbx");
-
 {{< /highlight >}}
 ## **Custom Transformation Matrix**
 We can also use Matrix directly:
 
 {{< highlight "csharp" >}}
-// For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize scene object
 Scene scene = new Scene();
 
 // Initialize Node class object
 Node cubeNode = new Node("cube");
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
-           
-// Point node to the Mesh geometry
-cubeNode.Entity = mesh;
+// Point node to a Box mesh geometry
+cubeNode.Entity = new Box().ToMesh();
 // Set custom translation matrix
 cubeNode.Transform.TransformMatrix = new Matrix4(
 1, -0.3, 0, 0,
 0.4, 1, 0.3, 0,
 0, 0, 1, 0,
 0, 20, 0, 1
-);        
+);
 // Add cube to the scene
-scene.RootNode.ChildNodes.Add(cubeNode);            
-   
+scene.RootNode.ChildNodes.Add(cubeNode);
+
 // Save 3D scene in the supported file formats
 scene.Save("TransformationToNode.fbx");
-
 {{< /highlight >}}

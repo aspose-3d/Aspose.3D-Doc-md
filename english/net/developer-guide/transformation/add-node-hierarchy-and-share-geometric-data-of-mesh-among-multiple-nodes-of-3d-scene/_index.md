@@ -22,16 +22,16 @@ Scene scene = new Scene();
 
 // Get a child node object
 Node top = scene.RootNode.CreateChildNode();
+// One Box mesh instance shared by both nodes
+Mesh mesh = new Box().ToMesh();
 // Each cube node has their own translation
 Node cube1 = top.CreateChildNode("cube1");
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder();            
-// Point node to the mesh
+// Point the node to the mesh
 cube1.Entity = mesh;
 // Set first cube translation
 cube1.Transform.Translation = new Vector3(-10, 0, 0);
 Node cube2 = top.CreateChildNode("cube2");
-// Point node to the mesh
+// Point node to the same mesh
 cube2.Entity = mesh;
 // Set second cube translation
 cube2.Transform.Translation = new Vector3(10, 0, 0);
@@ -57,6 +57,7 @@ The `Mesh` class object is being used in the code. We can [create a Mesh class o
 Demonstration of the example code:
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize scene object
 Scene scene = new Scene();
@@ -68,9 +69,9 @@ new Vector3(0, 1, 0),
 new Vector3(0, 0, 1)
 };
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
-           
+// One Box mesh instance shared by all nodes
+Mesh mesh = new Box().ToMesh();
+
 int idx = 0;
 foreach (Vector3 color in colors)
 {

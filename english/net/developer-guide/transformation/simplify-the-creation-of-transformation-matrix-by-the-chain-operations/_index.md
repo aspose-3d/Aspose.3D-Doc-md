@@ -17,6 +17,7 @@ Suppose, there is a TransformBuilder instance **tb**, and chain operations:
 **C#**
 
 {{< highlight java >}}
+var tb = new TransformBuilder(Aspose.ThreeD.Utilities.ComposeOrder.Prepend);
 
  // Change the (x, y, z) into (x + 1, y, z)
 
@@ -102,9 +103,10 @@ var m = (new TransformBuilder(ComposeOrder.Prepend))
 
    .Matrix;
 
- //Apply this matrix on a (0, 0, 0) vector, then we get the right result (0, 0, -2)
+ //The built matrix can be assigned to a node's transform directly
 
- var t = m * Vector3.Origin;
+ var node = new Node();
+ node.Transform.TransformMatrix = m;
 
 {{< /highlight >}}
 

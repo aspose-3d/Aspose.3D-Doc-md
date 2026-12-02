@@ -21,20 +21,20 @@ To have a good visual look on lighting, we need to specify normals information f
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Raw normal data
-Vector4[] normals = new Vector4[]
+FVector4[] normals = new FVector4[]
 {
-    new Vector4(-0.577350258,-0.577350258, 0.577350258, 1.0),
-    new Vector4( 0.577350258,-0.577350258, 0.577350258, 1.0),
-    new Vector4( 0.577350258, 0.577350258, 0.577350258, 1.0),
-    new Vector4(-0.577350258, 0.577350258, 0.577350258, 1.0),
-    new Vector4(-0.577350258,-0.577350258,-0.577350258, 1.0),
-    new Vector4( 0.577350258,-0.577350258,-0.577350258, 1.0),
-    new Vector4( 0.577350258, 0.577350258,-0.577350258, 1.0),
-    new Vector4(-0.577350258, 0.577350258,-0.577350258, 1.0)
+    new FVector4(-0.57735026f, -0.57735026f, 0.57735026f),
+    new FVector4(0.57735026f, -0.57735026f, 0.57735026f),
+    new FVector4(0.57735026f, 0.57735026f, 0.57735026f),
+    new FVector4(-0.57735026f, 0.57735026f, 0.57735026f),
+    new FVector4(-0.57735026f, -0.57735026f, -0.57735026f),
+    new FVector4(0.57735026f, -0.57735026f, -0.57735026f),
+    new FVector4(0.57735026f, 0.57735026f, -0.57735026f),
+    new FVector4(-0.57735026f, 0.57735026f, -0.57735026f)
 };
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
+// Build the cube mesh
+Mesh mesh = new Box().ToMesh();
 
 VertexElementNormal elementNormal = mesh.CreateElement(VertexElementType.Normal, MappingMode.ControlPoint, ReferenceMode.Direct) as VertexElementNormal;
 // Copy the data to the vertex element
@@ -58,12 +58,12 @@ The Aspose.3D provides 5 mapping modes:
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // UVs
-Vector4[] uvs = new Vector4[]
+FVector4[] uvs = new FVector4[]
 {
-    new Vector4( 0.0, 1.0,0.0, 1.0),
-    new Vector4( 1.0, 0.0,0.0, 1.0),
-    new Vector4( 0.0, 0.0,0.0, 1.0),
-    new Vector4( 1.0, 1.0,0.0, 1.0)
+    new FVector4(0.0f, 1.0f, 0.0f, 1.0f),
+    new FVector4(1.0f, 0.0f, 0.0f, 1.0f),
+    new FVector4(0.0f, 0.0f, 0.0f, 1.0f),
+    new FVector4(1.0f, 1.0f, 0.0f, 1.0f)
 };
 
 // Indices of the uvs per each polygon
@@ -72,8 +72,8 @@ int[] uvsId = new int[]
     0,1,3,2,2,3,5,4,4,5,7,6,6,7,9,8,1,10,11,3,12,0,2,13
 };
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder();
+// Build the cube mesh
+Mesh mesh = new Box().ToMesh();
 
 // Create UVset
 VertexElementUV elementUV = mesh.CreateElementUV(TextureMapping.Diffuse, MappingMode.PolygonVertex, ReferenceMode.IndexToDirect);
@@ -88,6 +88,7 @@ Aspose.3D for .NET allows developers to use shading algorithm for accurate shad
 When the UV coordinates are ready to use, we can apply a texture on the surface of mesh by using material. Only vertex color cannot describe the details of surface, that’s what materials used for. Here’s an example to attach a Phong material to the cube node:
 
 {{< highlight "csharp" >}}
+using Aspose.ThreeD.Shading;
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Initialize scene object
 Scene scene = new Scene();
@@ -95,8 +96,8 @@ Scene scene = new Scene();
 // Initialize cube node object
 Node cubeNode = new Node("cube");
 
-// Call Common class create mesh using polygon builder method to set mesh instance 
-Mesh mesh = Common.CreateMeshUsingPolygonBuilder(); 
+// Build the cube mesh
+Mesh mesh = new Box().ToMesh();
          
 // Point node to the mesh
 cubeNode.Entity = mesh;
@@ -104,7 +105,7 @@ cubeNode.Entity = mesh;
 // Add cube to the scene
 scene.RootNode.ChildNodes.Add(cubeNode);
             
-// Initiallize PhongMaterial object
+// Initialize PhongMaterial object
 PhongMaterial mat = new PhongMaterial();
             
 // Initiallize Texture object
@@ -113,7 +114,7 @@ Texture diffuse = new Texture();
 // The path to the documents directory.
             
 // Set local file path
-diffuse.FileName = RunExamples.GetOutputFilePath("surface.dds");
+diffuse.FileName = "surface.dds";
 
 // Set Texture of the material
 mat.SetTexture("DiffuseColor", diffuse);
@@ -122,10 +123,10 @@ mat.SetTexture("DiffuseColor", diffuse);
 // Set file name
 diffuse.FileName = "embedded-texture.png";
 // Set binary content
-diffuse.Content = File.ReadAllBytes(RunExamples.GetDataFilePath("aspose-logo.jpg"));
+diffuse.Content = File.ReadAllBytes("aspose-logo.jpg");
 
 // Set color
-mat.SpecularColor = new Vector3(Color.Red);
+mat.SpecularColor = new Vector3(1, 0, 0);
 
 // Set brightness
 mat.Shininess = 100;

@@ -1,0 +1,24 @@
+---
+title: Scale geometries of a 3D Scene
+type: docs
+weight: 70
+url: /java/scale-geometries-of-a-3d-scene/
+description: Developers can scale only geometries of a 3D node or all nodes of 3D Scene. In order to achieve this, developers can call multiple Scale members of the PolygonModifier class instance.
+---
+
+## **Scale geometries of a single 3D node or all nodes of 3D Scene**
+Developers can scale only geometries of a 3D node or all nodes of 3D Scene. In order to achieve this, developers can call multiple `scale` members of the `PolygonModifier` class. This is the code example to scale all nodes or single node:
+
+{{< highlight "java" >}}
+// Load a scene, for example from huge-scene.obj
+Scene scene = Scene.fromFile("huge-scene.obj");
+
+// Scale the geometries of a single node
+PolygonModifier.scale(scene.getRootNode().getChildNodes().get(0), new Vector3(0.01, 0.01, 0.01));
+
+// Scale the geometries of all nodes
+PolygonModifier.scale(scene, new Vector3(0.01, 0.01, 0.01));
+
+// Save the scaled scene to another file
+scene.save("scaled-scene.obj", FileFormat.WAVEFRONTOBJ);
+{{< /highlight >}}

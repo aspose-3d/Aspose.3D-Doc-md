@@ -17,7 +17,7 @@ Developers can scale only geometries of a 3D node or all nodes of 3D Scene. In 
 
  // scale the model in huge-scene.obj by 0.01 and save it to another file:
 
-Scene scene = new Scene("huge-scene.obj");
+Scene scene = Scene.FromFile("huge-scene.obj");
 
 // create a Box instance
 
