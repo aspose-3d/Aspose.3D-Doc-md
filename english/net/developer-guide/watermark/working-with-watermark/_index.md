@@ -24,6 +24,7 @@ Aspose.3D for .NET adds watermark text information and watermark password to 3d 
 
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
+Scene scene = Scene.FromFile("template.3ds");
 var numMeshes = 0;
 scene.RootNode.Accept((Node node) =>
 {
@@ -46,6 +47,7 @@ You can save to any 3d file format you want.The following code snippet shows how
 
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
+Scene scene = Scene.FromFile("template.3ds");
 string output = "output.fbx";
 scene.Save(output, FileFormat.FBX7400ASCII);
 {{< /highlight >}}

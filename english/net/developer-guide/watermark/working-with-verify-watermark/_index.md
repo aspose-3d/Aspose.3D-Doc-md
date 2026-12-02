@@ -24,26 +24,25 @@ Aspose.3D for .NET uses the `DecodeWatermark` method to confirm the watermark fo
 
 {{< highlight "csharp" >}}
 // For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
+Scene scene = Scene.FromFile("output.fbx");
 string text = null;
 try
 {
     scene.RootNode.Accept((Node node) =>
     {
         var mesh = node.GetEntity<Mesh>();
-        if (mesh != null)
+        if (mesh != null && text == null)
         {
             text = Watermark.DecodeWatermark(mesh, "1234");
-            if (text != null)
-                return false;
         }
-        return true;
+        return text == null;
     });
 }
 catch (UnauthorizedAccessException)
 {
-    return "Password error";
+    text = "Password error";
 }
-return text;
+Console.WriteLine(text);
 {{< /highlight >}}
 
 # **Document Confirmation**
