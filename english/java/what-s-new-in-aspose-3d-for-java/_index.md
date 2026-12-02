@@ -8,6 +8,29 @@ url: /java/what-s-new-in-aspose-3d-for-java/
 
 This page describes the most interesting new Aspose.3D features introduced in recent releases.
 
+## Aspose.3D for Java 26.8
+* URDF import and export support — Unified Robot Description Format used by ROS and robotics simulators, see [working with URDF format](/3d/java/working-with-urdf-format/)
+* Meshoptimizer integration: `Mesh.optimize()` eliminates duplicated control points to reduce memory usage, see [validate and optimize meshes](/3d/java/validate-and-optimize-meshes/)
+
+## Aspose.3D for Java 26.7
+* Siemens JT 10 import and export support, see [working with Siemens JT format](/3d/java/working-with-siemens-jt-format/)
+* `JtLoadOptions.setLevelOfDetail()` selects which level-of-detail mesh to load from JT files that contain multiple LOD meshes
+
+## Aspose.3D for Java 26.6
+* Anti-aliasing support in the renderer
+* `VertexElementBoolsTemplate` replaces the removed `VertexElementVector4`
+
+## Aspose.3D for Java 26.4
+* More animation information exposed: `BindPoint.Channels`, `Property.BindPoints` and `Property.Owner` let you enumerate the animation channels that target a property
+
+## Aspose.3D for Java 25.12
+* `Metered.IsMeteredLicensed()` checks whether the metered license is active
+* Reduced memory consumption of control points
+
+## Aspose.3D for Java 25.11
+* `VertexElementFVector` replaces `VertexElementVector4` (float components, on-demand extension) — significantly lower memory footprint for large 3D files
+* Memory consumption improvements for `PolygonList`, `PolygonIndicesList`, `Vector4List` and `VertexElement` when loading large files
+
 ## Aspose.3D for Java 25.9
 * Improve USD support, add list ops and ‘over’ definition support
 * Implement full ListOps support in USDC/USDA
