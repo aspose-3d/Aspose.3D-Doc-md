@@ -96,3 +96,20 @@ opt = ObjSaveOptions()
 opt.point_cloud = True
 scene.save("ScenePointCloud.obj", opt)
 {{< /highlight >}}
+
+## **Import a Point Cloud from XYZ Files**
+
+The XYZ format stores one `x y z` line per point — the common exchange format for laser scans. Aspose.3D loads an XYZ file directly into a `PointCloud` entity, and can save one back:
+
+{{< highlight "python" >}}
+from aspose import pycore
+
+# Load a point cloud from an XYZ file
+scene = Scene.from_file("cloud.xyz")
+cloud = pycore.as_of(scene.root_node.child_nodes[0].entity, PointCloud)
+print(len(cloud.control_points), "points loaded")
+
+# Point clouds can be saved back to XYZ (also available: PCD / PCD binary)
+scene.save("cloud-out.xyz", FileFormat.XYZ)
+{{< /highlight >}}
+
