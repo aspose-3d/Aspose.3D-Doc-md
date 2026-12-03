@@ -6,21 +6,34 @@ url: /net/convert-all-polygons-to-triangles-in-3d-model/
 description: Using Aspose.3D for .NET API, developers can convert all polygons to triangles in any supported 3D file.
 ---
 
-{{% alert color="primary" %}}
-
-Using [Aspose.3D for .NET](http://products.aspose.com/3d/net) API, developers can convert all polygons to triangles in any supported 3D file.
-
-{{% /alert %}}
 ## **Convert All Polygons to Triangles**
-We have added another overload of `Triangulate` method in the [`PolygonModifier`](https://reference.aspose.com/3d/net/aspose.threed.entities/polygonmodifier) class which takes a [`Scene`](https://reference.aspose.com/3d/net/aspose.threed/scene) class object as a parameter as shown in this code example:
+
+The `Triangulate` method of the `PolygonModifier` class converts an n-sided polygon mesh into a triangle mesh. Triangulation is useful for real-time graphics because the triangle is the only primitive GPUs rasterize natively — non-triangular data gets triangulated again in the driver, which is inefficient at render time.
+
+Triangulate each mesh of the scene and replace the node's entity with the triangulated copy:
 
 {{< highlight "csharp" >}}
-// For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Load an existing 3D file
 Scene scene = Scene.FromFile("document.fbx");
-// Triangulate a scene
-PolygonModifier.Triangulate(scene);
+// Triangulate all meshes of the scene
+scene.RootNode.Accept(node =>
+{
+    Mesh mesh = node.GetEntity<Mesh>();
+    if (mesh != null)
+    {
+        // Triangulate the mesh
+        Mesh newMesh = PolygonModifier.Triangulate(mesh);
+        // Replace the old mesh
+        node.Entity = newMesh;
+    }
+    return true;
+});
 // Save 3D scene
-scene.Save("triangulated_out.fbx");
-
+scene.Save("triangulated_out.fbx", FileFormat.FBX7400ASCII);
 {{< /highlight >}}
+
+{{% alert color="primary" %}}
+
+Triangulation rewrites the polygon index data — normals/UVs and other per-vertex elements are dropped by the procedure, so triangulate before you generate them (see [Generate Normal Data](/3d/net/generate-normal-data-for-all-meshes-in-a-3d-file/)).
+
+{{% /alert %}}
