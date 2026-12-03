@@ -15,10 +15,9 @@ Using [Aspose.3D for .NET](http://products.aspose.com/3d/net) API, developers ca
 We have added two BuildTangentBinormal methods in the [`PolygonModifier`](https://reference.aspose.com/3d/net/aspose.threed.entities/polygonmodifier) class. One method takes the [`Scene`](https://reference.aspose.com/3d/net/aspose.threed/scene) class object as a parameter and another one takes the [`Mesh`](https://reference.aspose.com/3d/net/aspose.threed.entities/mesh) class object as a parameter as shown in this code example:
 
 {{< highlight "csharp" >}}
-// For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 // Load an existing 3D file
-Scene scene = Scene.FromFile("test.fbx"  /* data file */ + ("document.fbx"));
-// Triangulate a scene
+Scene scene = Scene.FromFile("document.fbx");
+// Build tangent and binormal data for all meshes of the scene
 PolygonModifier.BuildTangentBinormal(scene);
 // Save 3D scene
 scene.Save("BuildTangentAndBinormalData_out.fbx", FileFormat.FBX7400ASCII);
