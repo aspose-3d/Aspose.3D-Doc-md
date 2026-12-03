@@ -86,3 +86,18 @@ ObjSaveOptions opt = new ObjSaveOptions();
 opt.PointCloud = true;
 scene.Save("ScenePointCloud.obj", opt);
 {{< /highlight >}}
+
+## **Import a Point Cloud from XYZ Files**
+
+The XYZ format stores one `x y z` line per point — the common exchange format for laser scans. Aspose.3D loads an XYZ file directly into a `PointCloud` entity, and can save one back:
+
+{{< highlight "csharp" >}}
+// Load a point cloud from an XYZ file
+Scene scene = Scene.FromFile("cloud.xyz");
+PointCloud cloud = (PointCloud)scene.RootNode.ChildNodes[0].Entity;
+Console.WriteLine("{0} points loaded", cloud.ControlPoints.Count);
+
+// Point clouds can be saved back to XYZ (also available: PCD / PCD binary)
+scene.Save("cloud-out.xyz", FileFormat.Xyz);
+{{< /highlight >}}
+

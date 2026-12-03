@@ -4,6 +4,7 @@ type: docs
 linkTitle: "glTF Mesh Features"
 description: "This documentation page demonstrates how to create a glTF file with EXT_mesh_features using Aspose.3D for .NET."
 weight: 10
+url: /net/gltf-mesh-features/
 ---
 
 # Creating glTF Files with EXT_mesh_features
@@ -14,7 +15,7 @@ This sample demonstrates how to create a glTF file with EXT_mesh_features extens
 
 The following C# code creates a mesh with control points and polygons, then adds feature IDs to the control points before saving to a glTF file:
 
-```csharp
+{{< highlight "csharp" >}}
 // This sample will create a glTF file with EXT_mesh_features
 // First we create a mesh
 var mesh = new Mesh();
@@ -45,8 +46,8 @@ mesh.CreatePolygon(4, 6, 7);  // Triangle 4-6-7
 // This will associate feature IDs with control points
 var featureId = (VertexElementUserData)mesh.CreateElement(
     VertexElementType.UserData,  // Element type
-    MappingMode.ControlPoint,   // Apply to control points
-    ReferenceMode.Direct        // Direct mapping (not indexed)
+    MappingMode.ControlPoint,    // Apply to control points
+    ReferenceMode.Direct         // Direct mapping (not indexed)
 );
 
 // Assign feature IDs to each control point
@@ -59,9 +60,10 @@ featureId.Name = "_FEATURE_ID_0";
 
 // Save the mesh to a glTF Binary (GLB) file
 // The exporter will automatically generate the EXT_mesh_features extension data
-// Using a relative path for the output file
-(new Scene(mesh)).Save("mesh_feature.glb");
-```
+new Scene(mesh).Save("mesh_feature.glb");
+{{< /highlight >}}
+
+The exported GLB declares the extension — its JSON chunk contains `"extensionsUsed" : ["EXT_mesh_features"]` — and stores the feature IDs so glTF-aware tools can group the mesh geometry by feature.
 
 ## Key Concepts
 
@@ -85,6 +87,5 @@ featureId.Name = "_FEATURE_ID_0";
 - Saving to GLB format preserves all features including EXT_mesh_features
 - Aspose.3D automatically handles the extension generation
 - The resulting file contains metadata about the mesh features
-- Using relative paths makes the code more portable and easier to run in different environments
 
 This example demonstrates how Aspose.3D can be used to create glTF files that utilize the EXT_mesh_features extension for advanced 3D data representation.
