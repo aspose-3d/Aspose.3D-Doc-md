@@ -28,4 +28,4 @@ BoundingBox sceneBox = scene.RootNode.GetBoundingBox();
 Console.WriteLine("scene center: {0}, scene size: {1}", sceneBox.Center, sceneBox.Size);
 {{< /highlight >}}
 
-The `BoundingBox` struct also exposes `Scale` (the magnitude of the size vector) and the `Extent` flag, which reports whether the box is `Null` (no geometry) or `Infinite`.
+The `BoundingBox` struct also exposes `Scale` — the absolute largest coordinate value of any contained point — and the `Extent` flag, which reports whether the box is `Null` (no geometry) or `Infinite`.

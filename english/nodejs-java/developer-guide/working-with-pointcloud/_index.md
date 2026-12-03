@@ -90,3 +90,18 @@ var opt = new aspose.threed.ObjSaveOptions();
 opt.setPointCloud(true);
 scene.save("ScenePointCloud.obj", opt);
 {{< /highlight >}}
+
+## **Import a Point Cloud from XYZ Files**
+
+The XYZ format stores one `x y z` line per point — the common exchange format for laser scans. Aspose.3D loads an XYZ file directly into a `PointCloud` entity, and can save one back:
+
+{{< highlight "java" >}}
+// Load a point cloud from an XYZ file
+var scene = aspose.threed.Scene.fromFile("cloud.xyz");
+var cloud = scene.getRootNode().getChildNodes().get(0).getEntity();
+console.log(cloud.getControlPoints().size() + " points loaded");
+
+// Point clouds can be saved back to XYZ (also available: PCD / PCD binary)
+scene.save("cloud-out.xyz", aspose.threed.FileFormat.XYZ);
+{{< /highlight >}}
+
