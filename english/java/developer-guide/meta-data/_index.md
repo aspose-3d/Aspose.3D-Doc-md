@@ -10,3 +10,4 @@ Aspose.3D lets you attach and inspect metadata of 3D scenes.
 
 - [Manipulate custom properties of a 3D Scene](/3d/java/manipulate-custom-properties-of-a-3d-scene/)
 - [Add an Asset Information to Scene](/3d/java/add-an-asset-information-to-scene/)
+- [glTF Mesh Features Example](/3d/java/gltf-mesh-features/)

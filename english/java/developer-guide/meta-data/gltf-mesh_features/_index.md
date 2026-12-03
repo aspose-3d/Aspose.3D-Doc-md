@@ -4,6 +4,7 @@ type: docs
 linkTitle: "glTF Mesh Features"
 description: "This documentation page demonstrates how to create a glTF file with EXT_mesh_features using Aspose.3D for Java."
 weight: 10
+url: /java/gltf-mesh-features/
 ---
 
 # Creating glTF Files with EXT_mesh_features
