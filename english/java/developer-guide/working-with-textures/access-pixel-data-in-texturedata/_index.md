@@ -2,7 +2,7 @@
 title: Access pixel data in TextureData
 type: docs
 weight: 7
-url: /java/access-pixel-data-in-texturedata
+url: /java/access-pixel-data-in-texturedata/
 description: Read or write pixel data in TextureData
 ---
 
