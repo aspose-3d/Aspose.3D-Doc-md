@@ -23,11 +23,11 @@ from aspose.threed.entities import PolygonModifier, SplitMeshPolicy
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-input = "data-dir"  + "test.fbx"
+input = "test.fbx"
 #  Load a 3D file
-scene = Scene(input)
+scene = Scene.from_file(input)
 #  Split all meshes
-PolygonModifier.split_mesh(scene, SplitMeshPolicy.CLONE_DATA)
+PolygonModifier.split_mesh(scene.root_node, SplitMeshPolicy.CLONE_DATA, False, True)
 #  Save file
 output = "out"  + "test-splitted.fbx"
 scene.save(output, FileFormat.FBX7500ASCII)
