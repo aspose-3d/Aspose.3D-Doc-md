@@ -6,6 +6,12 @@ url: /python-net/save-3d-meshes-in-custom-binary-format/
 description: Using Aspose.3D for Python via .NET API, developers can open any supported 3D file, and then write meshes in the custom binary file.
 ---
 
+{{% alert color="warning" %}}
+
+**Python wheel limitation:** the binary node serialization used by this feature (`Node.accept`) is not exposed in the Python wheel, so the snippets below cannot run from Python at the moment — see the .NET/Java documentation for this workflow.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 Using [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/), developers can open any supported 3D file, and then write meshes in the binary file.
@@ -22,9 +28,9 @@ from aspose.threed.utilities import Vector3
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  Load a 3D file into Aspose.3D
 scene = Scene.from_file("document.fbx")
-box = scene.root_node.create_child_node("box", Box()).transform
-box.scale = Vector3(12, 12, 12)
-box.translation = Vector3(10, 0, 0)
+box = scene.root_node.create_child_node("box", Box())
+box.transform.scaling = Vector3(12.0, 12.0, 12.0)
+box.transform.translation = Vector3(10.0, 0.0, 0.0)
 #  Serialize the node into binary file
 with open("out" + "customData", "wb") as output:
     scene.root_node.accept(output, "3d")

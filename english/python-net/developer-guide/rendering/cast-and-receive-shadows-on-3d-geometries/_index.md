@@ -6,6 +6,12 @@ url: /python-net/cast-and-receive-shadows-on-3d-geometries/
 description: Generally, some 3D file formats can store shadow related settings in geometry like FBX. Using Aspose.3D for Python via .NET, developers can render an image by mapping shadows from the viewpoint of a light source. The image quality depends on the light source, elevation angle and distance between the camera and geometric objects.
 ---
 
+{{% alert color="warning" %}}
+
+**Python wheel limitation:** rendering to an image file needs the native `libSkiaSharp`, which the Linux Python wheel does not currently ship — the final image encoding step fails with `DllNotFoundException` (see the [pixel data](/3d/python-net/access-pixel-data-in-texturedata/) page note). Render-into-`TextureData` works for the in-memory path.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 Generally, some 3D file formats can store shadow related settings in geometry like FBX. Using [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/), developers can render an image by mapping shadows from the viewpoint of a light source. The image quality depends on the light source, elevation angle and distance between the camera and geometric objects.

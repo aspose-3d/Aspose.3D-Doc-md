@@ -6,6 +6,12 @@ url: /python-net/working-with-vrml-format/
 description: Aspose.3D for Python via .NET allows working with VRML version 1.0. VRML file format has been added to the FileFormat class. Aspose.3D can auto detect the format, so the FileFormat is usually ignored in Open method. The following code snippet shows how open VRML file format.
 ---
 
+{{% alert color="warning" %}}
+
+**Python wheel limitation:** the VRML importer is not currently registered in the Python wheel — opening a `.wrl` file fails with `Can't handle this file format` from Python (the .NET/Java APIs open it fine).
+
+{{% /alert %}}
+
 {{% alert color="primary" %}} 
 
 This feature is supported by version 19.4 or greater.
@@ -21,5 +27,5 @@ from aspose.threed import Scene
 #  Create a Scene
 scene = Scene()
 #  Open Virtual Reality Modeling Language (VRML) file format
-scene.open("data-dir"  + "test.wrl")
+scene.open("test.wrl")
 {{< /highlight >}}

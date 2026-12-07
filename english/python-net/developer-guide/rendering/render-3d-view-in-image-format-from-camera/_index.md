@@ -6,6 +6,12 @@ url: /python-net/render-3d-view-in-image-format-from-camera/
 description: Using Aspose.3D for Python via .NET, developers can render an image to view a realistic image of 3D model, with or without the enhanced background, textures, shadows and also adjust the image size.
 ---
 
+{{% alert color="warning" %}}
+
+**Python wheel limitation:** rendering to an image file needs the native `libSkiaSharp`, which the Linux Python wheel does not currently ship — the final image encoding step fails with `DllNotFoundException` (see the [pixel data](/3d/python-net/access-pixel-data-in-texturedata/) page note). Render-into-`TextureData` works for the in-memory path.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 Using [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/), developers can render an image to view a realistic image of 3D model, with or without the enhanced background, textures, shadows and also adjust the image size.
