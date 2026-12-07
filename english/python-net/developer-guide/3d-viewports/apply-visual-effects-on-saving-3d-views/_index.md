@@ -33,17 +33,17 @@ from aspose.threed.utilities import RelativeRectangle, Vector3
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  Load an existing 3D scene
-scene = Scene("data-dir"  + "scene.obj")
+scene = Scene.from_file("scene.obj")
 #  Create an instance of the camera
 camera = Camera()
-scene.root_node.create_child_node("camera", camera).transform.translation = Vector3(2, 44, 66)
+scene.root_node.create_child_node("camera", camera).transform.translation = Vector3(2.0, 44.0, 66.0)
 #  Set the target
-camera.look_at = Vector3(50, 12, 0)
+camera.look_at = Vector3(50.0, 12.0, 0.0)
 light = Light()
 light.color = Vector3(Color.white)
 light.light_type = LightType.POINT
 #  Create a light
-scene.root_node.create_child_node("light", light).transform.translation = Vector3(26, 57, 43)
+scene.root_node.create_child_node("light", light).transform.translation = Vector3(26.0, 57.0, 43.0)
 #  The CreateRenderer will create a hardware OpenGL-backend renderer, more renderer will be added in the future
 #  And some internal initializations will be done.
 #  When renderer left using by scope, unmanaged hardware resources will also be disposed
@@ -59,7 +59,7 @@ with Renderer.create_renderer() as renderer:
     with renderer.render_factory.create_render_texture(RenderParameters(), 1, 1024, 1024) as rt:
         rectangle = RelativeRectangle()
         rectangle.scale_width = 1.0
-        rectangle.scale_height = 1 .0
+        rectangle.scale_height = 1.0
         #  This render target has one viewport to render, the viewport occupies 100% width and 100% height
         vp = rt.create_viewport(camera, rectangle)
         #  Render to target and save the target texture to external file

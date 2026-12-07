@@ -33,21 +33,21 @@ from aspose.threed.utilities import RelativeRectangle, Vector3
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
 #  load a scene
-scene = Scene("data-dir"  + "VirtualCity.glb")
+scene = Scene.from_file("VirtualCity.glb")
 camera = Camera(ProjectionType.PERSPECTIVE)
 camera.near_plane = 0.1
 camera.far_plane = 200.0
 camera.rotation_mode = RotationMode.FIXED_DIRECTION
 #  create a camera for capturing a cube map
 cam = camera
-cam.transform.translation = Vector3(5, 6, 0)
+cam.transform.translation = Vector3(5.0, 6.0, 0.0)
 #  create two lights to illuminate the scene
 light = Light()
 light.light_type = LightType.POINT
-scene.root_node.create_child_node(light).transform.translation = Vector3(-10, 7, -10)
+scene.root_node.create_child_node(light).transform.translation = Vector3(-10.0, 7.0, -10.0)
 light2 = Light()
 light2.color = Vector3(Color.cadet_blue)
-scene.root_node.create_child_node(light2).transform.translation = Vector3(49, 0, 49)
+scene.root_node.create_child_node(light2).transform.translation = Vector3(49.0, 0.0, 49.0)
 #  create a renderer
 with Renderer.create_renderer() as renderer:
     #  Create a cube map render target with depth texture, depth is required when rendering a scene.
