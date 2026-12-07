@@ -26,7 +26,7 @@ options.password = "password".encode("utf-8")
 #  Use loading options and apply password
 opt = options
 #  Open scene
-scene.open("data-dir"  + "House_Design.pdf", opt)
+scene.open("House_Design.pdf", opt)
 {{< /highlight >}}
 ## **Extract All Raw 3D Contents from a PDF**
 The `extract` method of the [`PdfFormat`](https://reference.aspose.com/3d/net/aspose.threed.formats/pdfformat) class allows to extract 3D contents from a PDF file. Developers may iterate through the contents, and save them into separate files as shown in this code example:
@@ -38,7 +38,7 @@ from aspose.threed import FileFormat
 #  The path to the documents directory.
 password = None
 #  Extract 3D contents
-contents = FileFormat.PDF.extract("data-dir" + "House_Design.pdf", password)
+contents = FileFormat.PDF.extract("House_Design.pdf", password)
 i = 1
 #  Iterate through contents and save in separate 3D files
 for content in contents:
@@ -55,7 +55,7 @@ from aspose.threed import FileFormat
 
 #  For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 password = None
-scenes = FileFormat.PDF.extract_scene("data-dir" + "House_Design.pdf", password)
+scenes = FileFormat.PDF.extract_scene("House_Design.pdf", password)
 i = 1
 #  Iterate through scenes and save in 3D files
 for scene in scenes:

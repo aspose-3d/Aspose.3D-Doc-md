@@ -15,14 +15,14 @@ The code below shows how to set save options before saving a 3D file to Collada 
 from aspose.threed.formats import ColladaSaveOptions, ColladaTransformStyle
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-dataDir = "data-dir"
+dataDir = "data-dir/"
 saveColladaopts = ColladaSaveOptions()
 #  Generates indented XML document
 saveColladaopts.indented = True
 #  The style of node transformation
 saveColladaopts.transform_style = ColladaTransformStyle.MATRIX
 #  Configure lookup paths to allow importer to find external dependencies.
-saveColladaopts.lookup_paths = [[dataDir]]
+saveColladaopts.lookup_paths.append(dataDir)
 {{< /highlight >}}
 ### **Use of the Discreet3DS Save Options**
 The code below shows how to set save options before saving a 3D file to a Discreet 3DS format.
@@ -32,7 +32,7 @@ from aspose.threed.formats import Discreet3dsSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 saveOpts = Discreet3dsSaveOptions()
 #  The start base for generating new name for duplicated names.
@@ -52,7 +52,7 @@ saveOpts.gamma_corrected_color = True
 #  Use high-precise color which each color channel will use 32bit float.
 saveOpts.high_precise_color = True
 #  Configure lookup paths to allow importer to find external dependencies.
-saveOpts.lookup_paths = [[dataDir]]
+saveOpts.lookup_paths.append(dataDir)
 #  Set to master scale
 saveOpts.master_scale = 1.0
 {{< /highlight >}}
@@ -65,7 +65,7 @@ from aspose.threed.formats import FbxSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 saveOpts = FbxSaveOptions(FileFormat.FBX7500ASCII)
 #  Generates legacy material properties.
@@ -75,7 +75,7 @@ saveOpts.fold_repeated_curve_data = True
 #  Always generates material mapping information for geometries if attached node contains materials.
 saveOpts.generate_vertex_element_material = True
 #  Configure lookup paths to allow importer to find external dependencies.
-saveOpts.lookup_paths = [[dataDir]]
+saveOpts.lookup_paths.append(dataDir)
 #  Generates a video object for texture.
 saveOpts.video_for_texture = True
 {{< /highlight >}}
@@ -90,9 +90,9 @@ from aspose.threed.formats import FbxSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  Load a 3D document into Aspose.3D
-scene = Scene("data-dir"  + "document.fbx")
+scene = Scene.from_file("document.fbx")
 options = FbxSaveOptions(FileFormat.FBX7500ASCII)
-options.enable_compression = false 
+options.enable_compression = False 
 scene.save("out"  + "UncompressedDocument.fbx", options)
 
 {{< /highlight >}}
@@ -104,7 +104,7 @@ from aspose.threed.formats import ObjSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 saveObjOpts = ObjSaveOptions()
 #  Import materials from external material library file
@@ -112,7 +112,7 @@ saveObjOpts.enable_materials = True
 #  Flip to coordinate system.
 saveObjOpts.flip_coordinate_system = True
 #  Configure lookup paths to allow importer to find external dependencies.
-saveObjOpts.lookup_paths = [[dataDir]]
+saveObjOpts.lookup_paths.append(dataDir)
 #  Serialize W component in model's vertex position
 saveObjOpts.serialize_w = True
 #  Generate comments for each section
@@ -126,13 +126,13 @@ from aspose.threed.formats import StlSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 saveSTLOpts = StlSaveOptions()
 #  Flip to coordinate system.
 saveSTLOpts.flip_coordinate_system = True
 #  Configure lookup paths to allow importer to find external dependencies.
-saveSTLOpts.lookup_paths = [[dataDir]]
+saveSTLOpts.lookup_paths.append(dataDir)
 {{< /highlight >}}
 ### **Use of the U3D Save Options**
 The code below shows how to set save options before saving a document to U3D format.
@@ -141,12 +141,12 @@ The code below shows how to set save options before saving a document to U3D for
 from aspose.threed.formats import U3dSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-dataDir = "data-dir"
+dataDir = "data-dir/"
 saveU3DOpts = U3dSaveOptions()
 #  Flip to coordinate system.
 saveU3DOpts.flip_coordinate_system = True
 #  Configure lookup paths to allow importer to find external dependencies.
-saveU3DOpts.lookup_paths = [[dataDir]]
+saveU3DOpts.lookup_paths.append(dataDir)
 {{< /highlight >}}
 ### **Use of the glTF Save Options**
 {{% alert color="primary" %}} 
@@ -201,10 +201,10 @@ scene = Scene()
 scene.root_node.create_child_node("sphere", Sphere())
 #  Initialize GltfSaveOptions
 opt = GltfSaveOptions(FileFormat.GLTF2)
-#  The JSON content of GLTF file is indented for human reading, default value is false
+#  The JSON content of GLTF file is indented for human reading, default value is False
 opt.pretty_print = True
 #  Save 3D Scene
-scene.save("data-dir"  + "prettyPrintInGltfSaveOption.gltf", opt)
+scene.save("prettyPrintInGltfSaveOption.gltf", opt)
 {{< /highlight >}}
 ### **Save Dependencies of a 3D Scene in the Real File System**
 Developers may require to save all 3D scene dependencies in the real file system. They can define the path of a local directory, save in the MemoryFileSystem object or simply discard dependencies. The FileSystem property is added in the all save option classes.
@@ -214,7 +214,7 @@ from aspose.threed import Scene
 from aspose.threed.entities import Sphere
 from aspose.threed.formats import ObjSaveOptions
 from aspose.threed.shading import PhongMaterial
-from aspose.threed.utilities import DummyFileSystem
+from aspose.threed.utilities import FileSystem
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The code example uses the DummyFileSystem, so the material files are not created.
@@ -224,7 +224,7 @@ scene = Scene()
 scene.root_node.create_child_node("sphere", Sphere()).material = PhongMaterial()
 #  Set saving options
 opt = ObjSaveOptions()
-opt.file_system = DummyFileSystem()
+opt.file_system = FileSystem.create_dummy_file_system()
 #  Save 3D scene
 scene.save("out"  + "DiscardSavingMaterial_out.obj", opt)
 
@@ -235,48 +235,29 @@ from aspose.threed import Scene
 from aspose.threed.entities import Sphere
 from aspose.threed.formats import ObjSaveOptions
 from aspose.threed.shading import PhongMaterial
-from aspose.threed.utilities import LocalFileSystem
+from aspose.threed.utilities import FileSystem
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The code example uses the LocalFileSystem class to save dependencies to the local directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize Scene object
 scene = Scene()
 #  Create a child node
 scene.root_node.create_child_node("sphere", Sphere()).material = PhongMaterial()
 #  Set saving options
 opt = ObjSaveOptions()
-opt.file_system = LocalFileSystem(dataDir)
+opt.file_system = FileSystem.create_local_file_system(dataDir)
 #  Save 3D scene
 scene.save("out"  + "SavingDependenciesInLocalDirectory_out.obj", opt)
 
 {{< /highlight >}}
 #### **Save Dependencies in the MemoryFileSystem Object**
-{{< highlight "python" >}}
-from aspose.threed import Scene
-from aspose.threed.entities import Sphere
-from aspose.threed.formats import ObjSaveOptions
-from aspose.threed.shading import PhongMaterial
-from aspose.threed.utilities import MemoryFileSystem
+{{% alert color="warning" %}}
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  The code example uses the MemoryFileSystem to intercepts the dependencies writing.
-#  Initialize Scene object
-scene = Scene()
-#  Create a child node
-scene.root_node.create_child_node("sphere", Sphere()).material = PhongMaterial()
-#  Set saving options
-opt = ObjSaveOptions()
-mfs = MemoryFileSystem()
-opt.file_system = mfs
-#  Save 3D scene
-scene.save("out"  + "SavingDependenciesInMemoryFileSystem_out.obj", opt)
-#  Get the test.mtl file content
-mtl = mfs.get_file_content("SavingDependenciesInMemoryFileSystem_out.mtl")
-with open("out"  + "Material.mtl", "wb") as f:
-    f.write(mtl)
+The Python binding does not currently expose the memory file system factory (`FileSystem.create_memory_file_system` is absent) — capturing dependency files in memory is not available from Python at the moment. The [custom file systems](/3d/python-net/use-custom-file-systems/) page lists what is available.
 
-{{< /highlight >}}
+{{% /alert %}}
+
 ### **Use of the Google Draco (.drc) Save Options**
 The code below shows how to set save options before saving a 3D model to DRC format.
 
@@ -315,14 +296,14 @@ from aspose.threed.entities import Box
 from aspose.threed.formats import RvmSaveOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-dataDir = "data-dir"
+dataDir = "data-dir/"
 scene = Scene()
 node = scene.root_node.create_child_node("Box", Box())
 node.set_property("rvm:Refno", "=3462123")
 node.set_property("rvm:Description", "This is the description of the box")
 options = RvmSaveOptions()
 options.attribute_prefix = "rvm:"
-options.export_attributes = true 
+options.export_attributes = True 
 # The RVM attribute's prefix is rvm:, all properties that starts with rvm: will be exported to .att file(the prefix will be removed)
 opt = options
 scene.save(dataDir + "test.rvm", opt)
