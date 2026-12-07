@@ -1,71 +1,80 @@
 ---
-title: دعم مجموعة IFC
+title: "دعم مجموعات IFC"
 type: docs
-linkTitle: دعم مجموعة IFC
-description: توثّق هذه الصفحة كيفية قراءة التسلسل الهرمي الدلالي من ملف IFC باستخدام Aspose.3D for .NET.
+linkTitle: "دعم مجموعات IFC"
+description: "توضح صفحة التوثيق هذه كيفية قراءة التسلسل الهرمي الدلالي من ملف IFC باستخدام Aspose.3D for .NET."
 weight: 14
-i18n_hash: 34bf3dc260d3bf202703b6f70981f703
+url: /ar/net/ifc-group/
 ---
 
-# دعم مجموعة IFC
+# دعم مجموعات IFC
 
 ## نظرة عامة
 
-مجموعة IFC هي ميزة تم تقديمها حديثًا في Aspose.3D تمكّن المطورين من العمل مع المجموعات الدلالية المعرفة في ملفات IFC. على عكس التسلسل الهرمي الهندسي التقليدي، توفر مجموعة IFC طريقة لتمثيل عناصر المبنى بتجميع ذي معنى، مما يسمح باستخراج البيانات ومعالجتها بشكل أغنى.
+مجموعات IFC ميزة جديدة في Aspose.3D تمكّن المطورين من العمل مع المجموعات الدلالية المعرَّفة في ملفات IFC. على عكس التسلسل الهرمي الهندسي التقليدي، توفر مجموعة IFC وسيلة لتمثيل عناصر البناء بتجميع ذي معنى، مما يتيح استخراج البيانات ومعالجتها بغنى أكبر.
 
 ## ما هي مجموعة IFC؟
 
-في تنسيق IFC (Industry Foundation Classes)، تُستخدم المجموعات لإنشاء تسلسل هرمي قائم على الدلالة يجمع الكيانات المرتبطة (مثل الجدران، الأبواب) تحت معرف مشترك. تعرض Aspose.3D هذه المجموعات من خلال فئة [`Group`](https://reference.aspose.com/3d/net/aspose.threed/group/) ، مما يتيح الوصول إلى اسم المجموعة، المعلومات الدلالية، والعقد الفرعية.
+في تنسيق IFC (Industry Foundation Classes)، تُستخدم المجموعات لإنشاء تسلسل هرمي قائم على الدلالات يجمع الكيانات المرتبطة (مثل الجدران والأبواب) تحت معرّف مشترك. يكشف Aspose.3D هذه المجموعات عبر الصف `Group`، مما يتيح الوصول إلى اسم المجموعة ومعلوماتها الدلالية وعقد الأبناء.
 
-## لماذا نستخدم مجموعة IFC؟
+## لماذا استخدام مجموعات IFC؟
 
-إضافة مجموعة IFC تضيف سياقًا دلاليًا إلى مخطط المشهد الهندسي البحت، مما يجعل من السهل الاستعلام، الترشيح، ومعالجة عناصر المبنى بناءً على معناها الحقيقي. يبسط ذلك مهام مثل استخراج مكونات المبنى المحددة، تطبيق تجاوزات المواد، أو إنشاء تقارير مفصلة.
+تضيف مجموعات IFC سياقاً دلالياً إلى مخطط المشهد الهندسي البحت، مما يسهل الاستعلام عن عناصر البناء وترشيحها ومعالجتها وفقاً لمعناها الواقعي. It تبسّط مهام مثل استخراج مكونات بناء محددة وتطبيق تجاوزات المواد وإنشاء تقارير مفصلة.
 
-## دعم Aspose.3D
+## الوصول إلى معلومات المجموعة
 
-توفر Aspose.3D دعمًا كاملاً لمجموعة IFC في واجهة برمجة التطبيقات .NET. توضح الأقسام التالية كيفية تمكين والعمل مع مجموعات IFC.
+بعد تحميل ملف IFC تُخزَّن المجموعات في `Library` الخاصة بالمشهد — مرّر عليها وافحص اسم كل مجموعة ومجموعاتها الفرعية وعقدها المرتبطة:
 
-### الوصول إلى معلومات المجموعة
+{{< highlight "csharp" >}}
+// Load an IFC file
+var scene = Scene.FromFile("IFC4_sample_project_rvt_2022.ifc");
 
-```csharp
-// تحميل ملف IFC
-var scene = Aspose.ThreeD.Scene.FromFile("model.ifc");
-// التكرار عبر المجموعات
-foreach(Group group in scene2.Library.Where(obj => obj is Group))
+// Iterate over groups
+foreach (Group group in scene.Library.Where(obj => obj is Group))
 {
     Console.WriteLine($"Group Name: {group.Name}");
     Console.WriteLine($" Sub Groups: {group.Groups.Count}");
     Console.WriteLine($" Associated Nodes: {group.Nodes.Count}");
 }
-```
+{{< /highlight >}}
 
-## مثال على الشيفرة
+## نموذج الكود
 
-المثال التالي من البداية إلى النهاية يقوم بتحميل ملف IFC، ويطبع التسلسل الهرمي الدلالي:
+يحمل المثال الشامل التالي ملف IFC ويطبع التسلسل الهرمي الدلالي — المجموعات العلوية أولاً ثم مجموعاتها الفرعية المتداخلة:
 
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
+using System.Linq;
 
-var scene = Scene.FromFile("sample.ifc");
-scene.Open("sample.ifc", loadOptions);
+var scene = Scene.FromFile("IFC4_sample_project_rvt_2022.ifc");
 
 void PrintGroup(Group group, string indent = "")
 {
+    Console.WriteLine($"{indent}{group.Name} (nodes: {group.Nodes.Count})");
     foreach (var child in group.Groups)
     {
-        Console.WriteLine($"{indent}{child.Name}");
         PrintGroup(child, indent + "  ");
     }
 }
 
-foreach(Group group in scene2.Library.Where(obj => obj is Group))
+foreach (Group group in scene.Library.Where(obj => obj is Group).Cast<Group>().Where(g => g.Parent == null))
 {
     PrintGroup(group);
 }
+{{< /highlight >}}
+
+لمشروع نموذجي مُصدَّر من Revit يطبع هذا بنية مجموعات النموذج، مثلاً:
+
+```
+Model Group:Array Group 2:800393 (nodes: 0)
+  Model Group:Array Group 1:800382 (nodes: 1)
+  Model Group:Array Group 1:800384 (nodes: 1)
+Model Group:Array Group 3:988384 (nodes: 1)
+...
 ```
 
-## المراجع
+{{% alert color="primary" %}}
 
-* [رابط إلى وثائق Aspose.3D الرسمية لـ IFC](/3d/net/supported-file-formats/ifc)
-* [رابط إلى `Aspose.ThreeD.Group`](https://reference.aspose.com/3d/net/aspose.threed/group/)
-* [رابط إلى مواصفات IFC](https://technical.buildingsmart.org/standards/ifc/ifc-schema-specifications/)
+يتطلب تحميل ملفات IFC رخصة صالحة — تحت قيد التجربة يرمي المحمِّل `TrialException`.
+
+{{% /alert %}}

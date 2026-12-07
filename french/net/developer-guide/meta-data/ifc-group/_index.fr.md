@@ -1,70 +1,80 @@
 ---
-title: Support du groupe IFC
+title: "Prise en charge des groupes IFC"
 type: docs
-linkTitle: Support du groupe IFC
-description: Cette page de documentation montre comment lire la hiérarchie sémantique d’un fichier IFC à l’aide d’Aspose.3D for .NET.
+linkTitle: "Prise en charge des groupes IFC"
+description: "Cette page de documentation montre comment lire la hiérarchie sémantique d'un fichier IFC avec Aspose.3D for .NET."
 weight: 14
+url: /fr/net/ifc-group/
 ---
 
-# Prise en charge du groupe IFC
+# Prise en charge des groupes IFC
 
-## Vue d'ensemble
+## Aperçu
 
-Le groupe IFC est une fonctionnalité récemment introduite dans Aspose.3D qui permet aux développeurs de travailler avec des groupes sémantiques définis dans les fichiers IFC. Contrairement à la hiérarchie géométrique traditionnelle, le groupe IFC offre un moyen de représenter les éléments du bâtiment avec un regroupement significatif, permettant une extraction et une manipulation de données plus riches.
+Les groupes IFC sont une fonctionnalité récemment introduite dans Aspose.3D qui permet aux développeurs de travailler avec des groupes sémantiques définis dans les fichiers IFC. Contrairement à la hiérarchie géométrique traditionnelle, le groupe IFC offre un moyen de représenter les éléments de bâtiment avec un regroupement significatif, permettant une extraction et une manipulation de données plus riches.
 
-## Qu’est‑ce que le groupe IFC ?
+## Qu'est-ce qu'un groupe IFC ?
 
-Dans le format IFC (Industry Foundation Classes), les groupes sont utilisés pour créer une hiérarchie basée sur la sémantique qui regroupe des entités liées (par exemple, murs, portes) sous un identifiant commun. Aspose.3D expose ces groupes via la classe [`Group`](https://reference.aspose.com/3d/net/aspose.threed/group/), permettant d’accéder au nom du groupe, aux informations sémantiques et aux nœuds enfants.
+Dans le format IFC (Industry Foundation Classes), les groupes servent à créer une hiérarchie sémantique regroupant les entités liées (murs, portes…) sous un identifiant commun. Aspose.3D expose ces groupes via la classe `Group`, permettant d'accéder au nom du groupe, à ses informations sémantiques et à ses nœuds enfants.
 
-## Pourquoi utiliser le groupe IFC ?
+## Pourquoi utiliser les groupes IFC ?
 
-L’utilisation du groupe IFC ajoute un contexte sémantique au graphe de scène purement géométrique, ce qui facilite les requêtes, le filtrage et le traitement des éléments du bâtiment en fonction de leur signification réelle. Cela simplifie des tâches telles que l’extraction de composants spécifiques du bâtiment, l’application de surcharges de matériaux ou la génération de rapports détaillés.
+Les groupes IFC ajoutent un contexte sémantique au graphe de scène autrement purement géométrique, facilitant l'interrogation, le filtrage et le traitement des éléments de bâtiment selon leur signification réelle. Ils simplifient des tâches comme l'extraction de composants de construction spécifiques, l'application de remplacements de matériaux ou la génération de rapports détaillés.
 
-## Prise en charge par Aspose.3D
+## Accéder aux informations de groupe
 
-Aspose.3D fournit une prise en charge complète du groupe IFC dans l’API .NET. Les sections suivantes montrent comment activer et travailler avec les groupes IFC.
+Après le chargement d'un fichier IFC, les groupes sont stockés dans la `Library` de la scène — parcourez-la et examinez le nom de chaque groupe, ses sous-groupes et ses nœuds associés :
 
-### Accès aux informations du groupe
+{{< highlight "csharp" >}}
+// Load an IFC file
+var scene = Scene.FromFile("IFC4_sample_project_rvt_2022.ifc");
 
-```csharp
-// Charger un fichier IFC
-var scene = Aspose.ThreeD.Scene.FromFile("model.ifc");
-// Parcourir les groupes
-foreach(Group group in scene2.Library.Where(obj => obj is Group))
+// Iterate over groups
+foreach (Group group in scene.Library.Where(obj => obj is Group))
 {
     Console.WriteLine($"Group Name: {group.Name}");
     Console.WriteLine($" Sub Groups: {group.Groups.Count}");
     Console.WriteLine($" Associated Nodes: {group.Nodes.Count}");
 }
-```
+{{< /highlight >}}
 
 ## Exemple de code
 
-L’exemple complet suivant charge un fichier IFC et affiche la hiérarchie sémantique :
+L'exemple de bout en bout suivant charge un fichier IFC et imprime la hiérarchie sémantique — d'abord les groupes de premier niveau, puis leurs sous-groupes imbriqués :
 
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
+using System.Linq;
 
-var scene = Scene.FromFile("sample.ifc");
-scene.Open("sample.ifc", loadOptions);
+var scene = Scene.FromFile("IFC4_sample_project_rvt_2022.ifc");
 
 void PrintGroup(Group group, string indent = "")
 {
+    Console.WriteLine($"{indent}{group.Name} (nodes: {group.Nodes.Count})");
     foreach (var child in group.Groups)
     {
-        Console.WriteLine($"{indent}{child.Name}");
         PrintGroup(child, indent + "  ");
     }
 }
 
-foreach(Group group in scene2.Library.Where(obj => obj is Group))
+foreach (Group group in scene.Library.Where(obj => obj is Group).Cast<Group>().Where(g => g.Parent == null))
 {
     PrintGroup(group);
 }
+{{< /highlight >}}
+
+Pour un projet exemple exporté depuis Revit, cela imprime la structure des groupes du modèle, par exemple :
+
+```
+Model Group:Array Group 2:800393 (nodes: 0)
+  Model Group:Array Group 1:800382 (nodes: 1)
+  Model Group:Array Group 1:800384 (nodes: 1)
+Model Group:Array Group 3:988384 (nodes: 1)
+...
 ```
 
-## Références
+{{% alert color="primary" %}}
 
-* [Lien vers la documentation officielle Aspose.3D IFC](/3d/net/supported-file-formats/ifc)
-* [Lien vers `Aspose.ThreeD.Group`](https://reference.aspose.com/3d/net/aspose.threed/group/)
-* [Lien vers la spécification IFC](https://technical.buildingsmart.org/standards/ifc/ifc-schema-specifications/)
+Le chargement de fichiers IFC nécessite une licence valide — sous la restriction d'essai, le chargeur lance une `TrialException`.
+
+{{% /alert %}}
