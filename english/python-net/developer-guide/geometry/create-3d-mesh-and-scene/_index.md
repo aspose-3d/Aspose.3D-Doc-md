@@ -40,10 +40,10 @@ controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vect
 The control points are not renderable, to make the cube visible, we need to define polygons in each side:
 
 {{< highlight "python" >}}
-from aspose.threed.entities import Mesh
+from aspose.threed.entities import Mesh, Box
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
+controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
 #  Initialize mesh object
 mesh = Mesh()
 #  Add control points to the mesh
@@ -65,32 +65,11 @@ mesh.create_polygon([3, 2, 6, 7 ])
 
 
 ### **Create Polygons with PolygonBuilder Class**
-We can also define polygon by vertices with `PolygonBuilder` class:
+{{% alert color="primary" %}}
 
-{{< highlight "python" >}}
-from aspose.threed.entities import Mesh, PolygonBuilder
+The `PolygonBuilder` helper class is not part of the current Python API - use the `create_polygon` method shown above to define polygons.
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
-#  Initialize mesh object
-mesh = Mesh()
-#  Add control points to the mesh
-mesh.control_points.extend(controlPoints)
-#  Indices of the vertices per each polygon
-indices = [    0, 1, 2, 3,     1, 5, 6, 2,     5, 4, 7, 6,     4, 0, 3, 7,     0, 4, 5, 1,     3, 2, 6, 7 // Top face (Y+)
-]
-vertexId = 0
-builder = PolygonBuilder(mesh)
-for face in range(6):
-    #  Start defining a new polygon
-    builder.begin()
-    for v in range(4):
-        #  The indice of vertice per each polygon
-        builder.add_vertex(indices[vertexId])
-        vertexId = vertexId + 1
-    #  Finished one polygon
-    builder.end()
-{{< /highlight >}}
+{{% /alert %}}
 
 Now it’s finished, to make the mesh visible, we need to prepare a node for it.
 ## **How to Triangulate a Mesh**
@@ -106,7 +85,7 @@ In this example, we triangulate a Mesh by importing FBX file and saved it in FBX
 
 {{< highlight "python" >}}
 from aspose.threed import Scene
-from aspose.threed.entities import Mesh, PolygonModifier
+from aspose.threed.entities import Mesh, PolygonModifier, Box
 
 # Load a scene
 scene = Scene.from_file("input.fbx")
@@ -148,7 +127,7 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Add Node to a scene

@@ -27,6 +27,7 @@ The [`Mesh`](https://reference.aspose.com/3d/net/aspose.threed.entities/mesh) cl
 {{% /alert %}}
 ## **Rotate by Quaternion**
 {{< highlight "python" >}}
+from aspose.threed.entities import Box
 from aspose.threed import FileFormat, Node, Scene
 from aspose.threed.utilities import Quaternion, Vector3
 
@@ -36,13 +37,13 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Set rotation
-cubeNode.transform.rotation = Quaternion.from_rotation(Vector3(0, 1, 0), Vector3(0.3, 0.5, 0.1))
+cubeNode.transform.rotation = Quaternion.from_rotation(Vector3(0.0, 1.0, 0.0), Vector3(0.3, 0.5, 0.1))
 #  Set translation
-cubeNode.transform.translation = Vector3(0, 0, 20)
+cubeNode.transform.translation = Vector3(0.0, 0.0, 20.0)
 #  Add cube to the scene
 scene.root_node.child_nodes.append(cubeNode)
 #  The path to the documents directory.
@@ -52,6 +53,7 @@ scene.save(output, FileFormat.FBX7500ASCII)
 {{< /highlight >}}
 ## **Rotate by Euler Angles**
 {{< highlight "python" >}}
+from aspose.threed.entities import Box
 from aspose.threed import FileFormat, Node, Scene
 from aspose.threed.utilities import Vector3
 
@@ -61,13 +63,13 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Euler angles
 cubeNode.transform.euler_angles = Vector3(0.3, 0.1, -0.5)
 #  Set translation
-cubeNode.transform.translation = Vector3(0, 0, 20)
+cubeNode.transform.translation = Vector3(0.0, 0.0, 20.0)
 #  Add cube to the scene
 scene.root_node.child_nodes.append(cubeNode)
 #  The path to the documents directory.
@@ -79,6 +81,7 @@ scene.save(output, FileFormat.FBX7500ASCII)
 We can also use Matrix directly:
 
 {{< highlight "python" >}}
+from aspose.threed.entities import Box
 from aspose.threed import FileFormat, Node, Scene
 from aspose.threed.utilities import Matrix4
 
@@ -88,12 +91,11 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Set custom translation matrix
-cubeNode.transform.transform_matrix = Matrix4(1, -0.3, 0, 0, 0.4, 1, 0.3, 0, 0, 0, 1, 0, 0, 20, 0, 1
-)
+cubeNode.transform.transform_matrix = Matrix4(1.0, -0.3, 0.0, 0.0, 0.4, 1.0, 0.3, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 20.0, 0.0, 1.0)
 #  Add cube to the scene
 scene.root_node.child_nodes.append(cubeNode)
 #  The path to the documents directory.
