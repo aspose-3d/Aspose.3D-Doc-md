@@ -2,7 +2,7 @@
 title: Add an Asset Information To Scene
 type: docs
 weight: 10
-url: /net/add-an-asset-information-to-scene
+url: /net/add-an-asset-information-to-scene/
 description: Metadata is structured information that describes, explains, locates or makes it easier to retrieve, use or manage an information resource. Aspose.3D for .NET API allows developers to define a Metadata for the scene.
 ---
 
