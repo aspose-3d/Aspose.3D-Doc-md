@@ -79,3 +79,30 @@ struct MyVertex
 `TriMesh` is immutable once built — it cannot grow like `Mesh`. Use it after your geometry is final (typically right before export or render), and keep `Mesh` while you are still editing topology.
 
 {{% /alert %}}
+
+## **Rebuild from Raw Buffers**
+
+`WriteVerticesTo` and `IndicesToArray` export a TriMesh's raw buffers; `TriMesh.FromRawData` reconstructs one from those buffers and a vertex declaration — the fast path for streaming or caching geometry without touching the `Mesh` class:
+
+{{< highlight "csharp" >}}
+// Tessellate a box into a TriMesh
+var tri = TriMesh.FromMesh(new Box().ToMesh(), true);
+
+// Export the raw vertex and index buffers
+byte[] vertices;
+using (var ms = new System.IO.MemoryStream())
+{
+    tri.WriteVerticesTo(ms);
+    vertices = ms.ToArray();
+}
+tri.IndicesToArray(out int[] indices);
+Console.WriteLine("raw buffers: {0} vertex bytes, {1} indices", vertices.Length, indices.Length);
+
+// Rebuild the TriMesh from the raw buffers, using the same vertex declaration
+var rebuilt = TriMesh.FromRawData(tri.VertexDeclaration, vertices, indices, false);
+Console.WriteLine("rebuilt: {0} vertices, {1} indices", rebuilt.VerticesCount, rebuilt.IndicesCount);
+// rebuilt: 24 vertices, 36 indices
+
+// The rebuilt mesh is a full entity - it saves like any other
+new Scene(rebuilt).Save("rebuilt.obj", FileFormat.WavefrontOBJ);
+{{< /highlight >}}

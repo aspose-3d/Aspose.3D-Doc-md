@@ -52,3 +52,29 @@ try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 `TriMesh` is immutable once built — it cannot grow like `Mesh`. Use it after your geometry is final (typically right before export or render), and keep `Mesh` while you are still editing topology.
 
 {{% /alert %}}
+
+## **Rebuild from Raw Buffers**
+
+`writeVerticesTo` and `getIntIndices` export a TriMesh's raw buffers; `TriMesh.fromRawData` reconstructs one from those buffers and a vertex declaration — the fast path for streaming or caching geometry without touching the `Mesh` class:
+
+{{< highlight "java" >}}
+// Tessellate a box into a TriMesh
+TriMesh tri = TriMesh.fromMesh(new Box().toMesh(), true);
+
+// Export the raw vertex and index buffers
+byte[] vertices;
+try (ByteArrayOutputStream ms = new ByteArrayOutputStream()) {
+    tri.writeVerticesTo(ms);
+    vertices = ms.toByteArray();
+}
+int[] indices = tri.getIntIndices();
+System.out.println(vertices.length + " vertex bytes, " + indices.length + " indices");
+
+// Rebuild the TriMesh from the raw buffers, using the same vertex declaration
+TriMesh rebuilt = TriMesh.fromRawData(tri.getVertexDeclaration(), vertices, indices, false);
+System.out.println("rebuilt: " + rebuilt.getVerticesCount() + " vertices, " + rebuilt.getIndicesCount() + " indices");
+// rebuilt: 24 vertices, 36 indices
+
+// The rebuilt mesh is a full entity - it saves like any other
+new Scene(rebuilt).save("rebuilt.obj", FileFormat.WAVEFRONTOBJ);
+{{< /highlight >}}

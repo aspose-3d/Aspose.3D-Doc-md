@@ -53,3 +53,32 @@ print(len(buf.getvalue()), "raw bytes")
 `TriMesh` is immutable once built — it cannot grow like `Mesh`. Use it after your geometry is final (typically right before export or render), and keep `Mesh` while you are still editing topology.
 
 {{% /alert %}}
+
+## **Rebuild from Raw Buffers**
+
+`write_vertices_to` and `indices_to_array` export a TriMesh's raw buffers; `TriMesh.from_raw_data` reconstructs one from those buffers and a vertex declaration — the fast path for streaming or caching geometry without touching the `Mesh` class:
+
+{{< highlight "python" >}}
+import io
+from aspose.threed import Scene
+
+# Tessellate a box into a TriMesh
+tri = TriMesh.from_mesh(Box().to_mesh(), True)
+
+# Export the raw vertex and index buffers
+buf = io.BytesIO()
+tri.write_vertices_to(buf)
+vertices = buf.getvalue()
+holder = []
+tri.indices_to_array(holder)
+indices = list(holder[0])
+print(len(vertices), "vertex bytes,", len(indices), "indices")
+
+# Rebuild the TriMesh from the raw buffers, using the same vertex declaration
+rebuilt = TriMesh.from_raw_data(tri.vertex_declaration, vertices, indices, False)
+print("rebuilt:", rebuilt.vertices_count, "vertices,", rebuilt.indices_count, "indices")
+# rebuilt: 24 vertices, 36 indices
+
+# The rebuilt mesh is a full entity - it saves like any other
+Scene(rebuilt).save("rebuilt.obj")
+{{< /highlight >}}
