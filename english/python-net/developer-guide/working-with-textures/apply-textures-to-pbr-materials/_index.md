@@ -56,7 +56,11 @@ The glTF 2.0 metallic-roughness workflow packs metallic and roughness into the *
 Like any material, a `PbrMaterial` can be enumerated to inspect the texture slots actually bound (see [Apply Textures to 3D Objects](/3d/python-net/apply-textures-to-3d-objects/)) — or the slots can be read directly by property:
 
 {{< highlight "python" >}}
-read_back = box.material
-print("albedo texture:", read_back.albedo_texture.file_name)
-print("normal texture:", read_back.normal_texture.file_name)
+from aspose import pycore
+from aspose.threed.shading import Texture
+
+# the material and its texture slots are base-typed - cast to reach the subclass members
+read_back = pycore.as_of(box.material, PbrMaterial)
+albedo_tex = pycore.as_of(read_back.albedo_texture, Texture)
+print("albedo texture:", albedo_tex.file_name)
 {{< /highlight >}}

@@ -17,7 +17,7 @@ This code example creates a box, assigns a textured `LambertMaterial` to it, and
 {{< highlight "python" >}}
 from aspose.threed import Scene, FileFormat
 from aspose.threed.entities import Box
-from aspose.threed.shading import LambertMaterial, Texture
+from aspose.threed.shading import LambertMaterial, Material, Texture
 
 scene = Scene()
 box = scene.root_node.create_child_node("box", Box())

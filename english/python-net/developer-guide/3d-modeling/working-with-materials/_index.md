@@ -61,6 +61,8 @@ The exported glTF file carries the standard `pbrMetallicRoughness` material defi
 `PbrMaterial.from_material` converts a classic material into a PBR material — the diffuse color becomes the albedo:
 
 {{< highlight "python" >}}
+from aspose.threed.shading import LambertMaterial, PbrMaterial
+
 lambert = LambertMaterial()
 lambert.diffuse_color = Vector3(0.8, 0.4, 0.2)
 
