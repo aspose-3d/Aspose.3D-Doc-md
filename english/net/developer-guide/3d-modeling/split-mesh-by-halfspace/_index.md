@@ -3,6 +3,7 @@ title: "How to Split Mesh by HalfSpace in Aspose.3D"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
 description: "Learn how to split 3D meshes using HalfSpace planes in Aspose.3D"
+url: /net/split-mesh-by-halfspace/
 weight: 10
 ---
 
@@ -19,11 +20,17 @@ A HalfSpace represents an infinite space divided by a plane. When combined with 
 - **Boolean Operations**: Used to extract mesh portions relative to the HalfSpace
 - **Positive Side**: The portion of space where the plane normal points to
 
+{{% alert color="primary" %}}
+
+Boolean operations are a licensed feature — without a valid license the operation throws `TrialException`. See [Licensing](https://docs.aspose.com/3d/net/licensing/).
+
+{{% /alert %}}
+
 ## Code Example: Splitting a Mesh with HalfSpace
 
 The following C# code demonstrates how to create a simple box mesh and split it using a HalfSpace plane:
 
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
@@ -52,54 +59,54 @@ scene.RootNode.CreateChildNode("SplitResult", splitResult);
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
 
 Console.WriteLine("Mesh split using HalfSpace completed successfully.");
-```
+{{< /highlight >}}
 
 ## Code Explanation
 
 ### Namespace Requirements
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
 using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
-```
+{{< /highlight >}}
 
 ### Defining the Cutting Plane
 1. **HalfSpace Definition**:
-   ```csharp
+   {{< highlight "csharp" >}}
    HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
-   ```
+   {{< /highlight >}}
    - The first parameter is the plane normal, `(0, 0, 1)` points to +Z
    - The second parameter is a point on the plane, so the plane is `z = 0.5`
    - The positive side of the plane is where `z > 0.5`
 
 ### Performing the Operation
-```csharp
+{{< highlight "csharp" >}}
 op.Operator = BooleanOperation.Sub;
 op.First = BooleanOperand.Of(boxNode);
 op.Second = BooleanOperand.Of(halfSpace);
 Mesh splitResult = op.ToMesh();
-```
+{{< /highlight >}}
 - The `Sub` operation with a `HalfSpace` operand returns the portion of the mesh on the positive side of the plane
 - Only the kept fragment is returned as a new mesh, the original mesh is not modified
 
 ### Saving the Result
-```csharp
+{{< highlight "csharp" >}}
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
+{{< /highlight >}}
 - Supported formats include OBJ, STL, FBX, glTF, and more
 
 ## Advanced Usage
 
 ### Getting the Other Side of the Cut
-```csharp
+{{< highlight "csharp" >}}
 // Flip the plane normal to keep the part below z = 0.5 instead
 HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
-```
+{{< /highlight >}}
 
 ### Adjusting the Cutting Plane
-```csharp
+{{< highlight "csharp" >}}
 // Different orientation - angled cut at 45 degrees in the XZ plane
 HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
-```
+{{< /highlight >}}
 
 This implementation demonstrates the core functionality of Aspose.3D's mesh splitting capabilities using HalfSpace planes, allowing for precise extraction of 3D geometry based on spatial criteria.
