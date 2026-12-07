@@ -20,7 +20,7 @@ dataDir = "data-dir"
 #  Initialize scene object
 scene = Scene()
 plane = Plane()
-plane.up = Vector3(1, 1, 3)
+plane.up = Vector3(1.0, 1.0, 3.0)
 #  Set Vector
 scene.root_node.create_child_node(plane)
 #  This will generate a plane that has customized orientation
