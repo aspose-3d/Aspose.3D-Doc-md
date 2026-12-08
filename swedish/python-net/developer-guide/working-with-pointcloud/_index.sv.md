@@ -1,118 +1,114 @@
 ---
-title: Arbeta med PointCloudName
+title: "Arbeta med PointCloud"
 type: docs
 weight: 150
 url: /sv/python-net/working-with-pointcloud/
-description: Aspose.3D for Python via .NET tillåter avkodning av en mesh från en Draco-fil direkt utan att skapa en scen med Dra- avkodningsmetoden Koformat klass.
+description: "Aspose.3D for Python via .NET låter dig koda och avkoda meshar och punktmoln med Google Draco och PLY-filer, konvertera en mesh till ett punktmoln och exportera en hel 3D-scen som ett punktmoln."
 ---
-{{% alert color="primary" %}} 
 
-Denna funktion stöds av version 19.7 eller större.
+# **Arbeta med PointCloud**
 
-{{% /alert %}} 
-#  **Avkoda mask**
-Aspose.3D for Python via .NET tillåter avkodning av en mesh från en Draco-fil direkt utan att bygga en scen med [`decode`](https://reference.aspose.com/python/3d/aspose.threed.formats.dracoformat/decode/methods/1)-metoden för [`decode`](https://reference.aspose.com/python/3d/aspose.threed.formats.dracoformat/decode/methods/1) [`DracoFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/dracoformat) klass. Följande kodsnutt visar hur denna funktionalitet ska användas:
+Ett punktmoln lagrar 3D-positioner utan någon topologi — inga kanter eller ytor, bara punkter. Aspose.3D representerar dem med entiteten `PointCloud` (en `Geometry`-underklass som bara innehåller kontrollpunkter och vertexelement) och kan både producera och läsa dem via formaten Google Draco och PLY.
 
+`FileFormat.DRACO` och `FileFormat.PLY` arbetar direkt på en entitet, så en mesh kan kodas eller avkodas utan att bygga en `Scene`.
 
+## **Koda en mesh till en Draco-fil**
 
-{{< highlight "python" >}}
-from aspose import pycore
-from aspose.threed import FileFormat
-from aspose.threed.entities import PointCloud
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-pointCloud = pycore.cast(PointCloud, FileFormat.DRACO.decode("data-dir"  + "point_cloud_no_qp.drc"))
-
-{{< /highlight >}}
-#  **Koda mesh**
-Aspose.3D for Python via .NET tillåter kodning av en sfärsmask till en Draco-fil direkt utan att skapa en scen med [`encode`](https://reference.aspose.com/python/3d/aspose.threed.formats.dracoformat/encode/methods/2) metod för [`DracoFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/dracoformat) klass. Följande kodsnutt visar hur denna funktionalitet ska användas:
-
-
-
-{{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.DRACO.encode(Sphere(), "data-dir"  + "sphere.drc")
-
-{{< /highlight >}}
-#  **Koda sfären som PointCloudName**
-Aspose.3D for Python via .NET allows encoding a sphere mesh to Draco file as a point cloud using the [`encode`](https://reference.aspose.com/python-net/3d/aspose.threed.formats.dracoformat/encode/methods/2) method of [`DracoFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/dracoformat) class. The following code snippet shows how to use this functionality:
-
-
+Detta kodexempel kodar en sfärisk mesh direkt till en Draco-fil, utan att bygga en scen:
 
 {{< highlight "python" >}}
 from aspose.threed import FileFormat
 from aspose.threed.entities import Sphere
 from aspose.threed.formats import DracoSaveOptions
 
-options = DracoSaveOptions()
-options.point_cloud = true 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.DRACO.encode(Sphere(), "data-dir"  + "sphere.drc", options)
-
+FileFormat.DRACO.encode(Sphere(), "Sphere.drc", DracoSaveOptions())
 {{< /highlight >}}
-#  **Koda mesh till PLY.**
-Aspose.3D for Python via .NET allows encoding a mesh to PLY file directly without building a scene using the [Encode](https://reference.aspose.com/python-net/3d/aspose.threed.formats.plyformat/encode/methods/1) method of [PlyFormat ](https://reference.aspose.com/net/3d/aspose.threed.formats/plyformat)class. The following code snippet shows how to use this functionality:
 
+## **Avkoda en mesh från en Draco-fil**
 
+Detta kodexempel avkodar en mesh direkt från en Draco-fil, utan att bygga en scen:
 
 {{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.PLY.encode(Sphere(), "sphere.ply")
-
+mesh = FileFormat.DRACO.decode("Sphere.drc")
 {{< /highlight >}}
-#  **Avkoda mesh från PLY.**
-Aspose.3D for Python via .NET tillåter avkodning av ett mesh/punktmoln från en PLY-fil med [`decode`](https://reference.aspose.com/python-net/3d/aspose.threed.formats.plyformat/decode/methods/1)-metoden för [`PlyFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/plyformat) klassens .. Följande kodsnutt visar hur denna funktionalitet ska användas:
 
+Avkodning returnerar alltid en `Mesh` — detta gäller även Draco-filer som skrevs som punktmoln, så behandla inte resultatet som ett `PointCloud`.
 
+## **Koda en mesh som ett punktmoln i Draco**
+
+Ställ in flaggan `point_cloud` på `DracoSaveOptions` för att sampla entitetens yta och skriva resultatet som ett punktmoln:
 
 {{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.PLY.encode(Sphere(), "sphere.ply")
-
+opt = DracoSaveOptions()
+opt.point_cloud = True
+FileFormat.DRACO.encode(Sphere(), "SpherePointCloud.drc", opt)
 {{< /highlight >}}
-#  **Exportera till PLY som PointCloud?**
-Aspose.3D for Python via .NET tillåter att exportera en scen till PLY som PointCloud med [`encode`](https://reference.aspose.com/python-net/3d/aspose.threed.formats.plyformat/encode/methods/1)-metoden i [`PlyFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/plyformat)-klassen. Följande kodsnutt visar hur denna funktionalitet ska användas:
 
-
+## **Koda en mesh till en PLY-fil**
 
 {{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
 from aspose.threed.formats import PlySaveOptions
 
-options = PlySaveOptions()
-options.point_cloud = true 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.PLY.encode(Sphere(), "data-dir"  + "sphere.ply", options)
-
+FileFormat.PLY.encode(Sphere(), "Sphere.ply", PlySaveOptions())
 {{< /highlight >}}
-#  **Exportera 3D Scene som punktmoln**
-{{% alert color="primary" %}} 
 
-Denna funktion stöds av version 19.8 eller större.
+## **Avkoda en mesh från en PLY-fil**
 
-{{% /alert %}} 
+{{< highlight "python" >}}
+mesh = FileFormat.PLY.decode("Sphere.ply")
+{{< /highlight >}}
 
-Aspose.3D for Python via .NET tillåter att en 3D scen exporteras som PointCloud med egendom [`point_cloud`](https://reference.aspose.com/python-net/3d/aspose.threed.formats/objsaveoptions/properties/pointcloud) i klassen [`ObjSaveOptions`](https://reference.aspose.com/net/3d/aspose.threed.formats/objsaveoptions). Följande kodsnutt visar hur denna funktionalitet ska användas:
+## **Exportera en mesh till PLY som ett punktmoln**
+
+Ställ in flaggan `point_cloud` på `PlySaveOptions` för att skriva entiteten som ett punktmoln i stället för en triangulerad yta:
+
+{{< highlight "python" >}}
+opt = PlySaveOptions()
+opt.point_cloud = True
+FileFormat.PLY.encode(Sphere(), "SpherePointCloud.ply", opt)
+{{< /highlight >}}
+
+## **Konvertera en mesh till ett punktmoln**
+
+Metoden `PointCloud.from_geometry` skapar ett `PointCloud` från valfri geometri. Med ett densitetsargument samplas meshens trianglar — densiteten är antalet punkter som genereras per enhetstriangel, där en enhetstriangel är triangeln med den största arean i meshen. Detta exempel konverterar en lådmesh till ett punktmoln med 84 sampelde punkter och exporterar det till OBJ som ett punktmoln:
 
 {{< highlight "python" >}}
 from aspose.threed import Scene
-from aspose.threed.entities import Sphere
+from aspose.threed.entities import Box, PointCloud
 from aspose.threed.formats import ObjSaveOptions
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-scene = Scene(Sphere())
-options = ObjSaveOptions()
-options.point_cloud = true 
-scene.save("data-dir"  + "Export3DSceneAsPointCloud.obj", options)
+cloud = PointCloud.from_geometry(Box(1.0, 8.0, 1.0).to_mesh(), 10)
+print("Points:", len(cloud.control_points))  # 84
 
+scene = Scene(cloud)
+opt = ObjSaveOptions()
+opt.point_cloud = True
+scene.save("Cloud.obj", opt)
+{{< /highlight >}}
+
+## **Exportera en 3D-scen som ett punktmoln**
+
+En hel scen kan exporteras som ett punktmoln med egenskapen `point_cloud` på `ObjSaveOptions` — varje entitets yta samplas till punkter:
+
+{{< highlight "python" >}}
+scene = Scene(Sphere())
+opt = ObjSaveOptions()
+opt.point_cloud = True
+scene.save("ScenePointCloud.obj", opt)
+{{< /highlight >}}
+
+## **Importera ett punktmoln från XYZ-filer**
+
+XYZ-formatet lagrar en `x y z`-rad per punkt — det vanliga utbytesformatet för laserskanningar. Aspose.3D läser in en XYZ-fil direkt som en `PointCloud`-entitet och kan spara en tillbaka:
+
+{{< highlight "python" >}}
+from aspose import pycore
+
+# Load a point cloud from an XYZ file
+scene = Scene.from_file("cloud.xyz")
+cloud = pycore.as_of(scene.root_node.child_nodes[0].entity, PointCloud)
+print(len(cloud.control_points), "points loaded")
+
+# Point clouds can be saved back to XYZ (also available: PCD / PCD binary)
+scene.save("cloud-out.xyz", FileFormat.XYZ)
 {{< /highlight >}}

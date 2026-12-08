@@ -1,118 +1,114 @@
 ---
-title: Working مع oointCبصوت عال
+title: "العمل مع PointCloud"
 type: docs
 weight: 150
 url: /ar/python-net/working-with-pointcloud/
-description: يسمح Aspose.3D for Python via .NET بفك تشفير شبكة من ملف Draco مباشرةً دون إنشاء مشهد باستخدام طريقة فك شفرة فئة DracoFormat.
+description: "يتيح Aspose.3D for Python via .NET ترميز وفك ترميز الشبكات وسحب النقاط باستخدام Google Draco وملفات PLY، وتحويل شبكة إلى سحابة نقاط، وتصدير مشهد ثلاثي الأبعاد كامل كسحابة نقاط."
 ---
-{{% alert color="primary" %}} 
 
-Tويدعم ميزة له من قبل الإصدار 19.7 أو أكبر.
+# **العمل مع PointCloud**
 
-{{% /alert %}} 
-#  **Dإيكودي إيش**
-يسمح Aspose.3D for Python via .NET بفك تشفير شبكة من ملف Draco مباشرةً دون إنشاء مشهد باستخدام طريقة [`decode`](https://reference.aspose.com/python/3d/aspose.threed.formats.dracoformat/decode/methods/1) لفئة [`DracoFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/dracoformat). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
+تخزّن سحابة النقاط مواقع ثلاثية الأبعاد دون أي طوبولوجيا — لا حواف ولا أوجه، فقط نقاط. تمثّلها Aspose.3D بكيان `PointCloud` (فئة فرعية من `Geometry` تحمل نقاط التحكم وعناصر الرؤوس فقط)، ويمكنها توليدها وقراءتها عبر صيغتي Google Draco وPLY.
 
+يعمل `FileFormat.DRACO` و`FileFormat.PLY` مباشرة على الكيان، لذا يمكن ترميز شبكة أو فك ترميزها دون بناء `Scene`.
 
+## **ترميز شبكة في ملف Draco**
 
-{{< highlight "python" >}}
-from aspose import pycore
-from aspose.threed import FileFormat
-from aspose.threed.entities import PointCloud
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-pointCloud = pycore.cast(PointCloud, FileFormat.DRACO.decode("data-dir"  + "point_cloud_no_qp.drc"))
-
-{{< /highlight >}}
-#  **Encode esh sh**
-يسمح Aspose.3D for Python via .NET بتشفير شبكة كروية إلى ملف Draco مباشرةً دون إنشاء مشهد باستخدام طريقة [`encode`](https://reference.aspose.com/python/3d/aspose.threed.formats.dracoformat/encode/methods/2) لفئة [`DracoFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/dracoformat). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
-
-
-
-{{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.DRACO.encode(Sphere(), "data-dir"  + "sphere.drc")
-
-{{< /highlight >}}
-#  **Encode Sphere كما PointCبصوت عال**
-يسمح Aspose.3D for Python via .NET بتشفير شبكة كروية إلى ملف Draco كسحابة نقاط باستخدام طريقة [`encode`](https://reference.aspose.com/python-net/3d/aspose.threed.formats.dracoformat/encode/methods/2) لفئة [`DracoFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/dracoformat). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
-
-
+يترمّز هذا المثال شبكة كرة مباشرة في ملف Draco دون بناء مشهد:
 
 {{< highlight "python" >}}
 from aspose.threed import FileFormat
 from aspose.threed.entities import Sphere
 from aspose.threed.formats import DracoSaveOptions
 
-options = DracoSaveOptions()
-options.point_cloud = true 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.DRACO.encode(Sphere(), "data-dir"  + "sphere.drc", options)
-
+FileFormat.DRACO.encode(Sphere(), "Sphere.drc", DracoSaveOptions())
 {{< /highlight >}}
-#  **ترميز شبكة إلى PLY**
-يسمح Aspose.3D for Python via .NET بتشفير شبكة إلى ملف PLY مباشرةً دون إنشاء مشهد باستخدام طريقة [Encode](https://reference.aspose.com/python-net/3d/aspose.threed.formats.plyformat/encode/methods/1) لفئة [PlyFormat](https://reference.aspose.com/net/3d/aspose.threed.formats/plyformat). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
 
+## **فك ترميز شبكة من ملف Draco**
 
+يفكّ هذا المثال ترميز شبكة من ملف Draco مباشرة دون بناء مشهد:
 
 {{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.PLY.encode(Sphere(), "sphere.ply")
-
+mesh = FileFormat.DRACO.decode("Sphere.drc")
 {{< /highlight >}}
-#  **شبكة فك شفرة من PLY**
-يسمح Aspose.3D for Python via .NET بفك تشفير سحابة شبكية/نقاط من ملف PLY باستخدام طريقة [`decode`](https://reference.aspose.com/python-net/3d/aspose.threed.formats.plyformat/decode/methods/1) لفئة [`PlyFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/plyformat). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
 
+يعيد فك الترميز دائمًا `Mesh` — بما في ذلك ملفات Draco المكتوبة كسحب نقاط، لذا لا تعامل النتيجة على أنها `PointCloud`.
 
+## **ترميز شبكة كسحابة نقاط في Draco**
+
+اضبط علم `point_cloud` على `DracoSaveOptions` لأخذ عينات من سطح الكيان وكتابة النتيجة كسحابة نقاط:
 
 {{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
-
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.PLY.encode(Sphere(), "sphere.ply")
-
+opt = DracoSaveOptions()
+opt.point_cloud = True
+FileFormat.DRACO.encode(Sphere(), "SpherePointCloud.drc", opt)
 {{< /highlight >}}
-#  **تصدير إلى PLY مثل pottcloud**
-يسمح Aspose.3D for Python via .NET بتصدير مشهد إلى PLY كنمط PointCloud باستخدام طريقة [`encode`](https://reference.aspose.com/python-net/3d/aspose.threed.formats.plyformat/encode/methods/1) لفئة [`PlyFormat`](https://reference.aspose.com/net/3d/aspose.threed.formats/plyformat). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
 
-
+## **ترميز شبكة في ملف PLY**
 
 {{< highlight "python" >}}
-from aspose.threed import FileFormat
-from aspose.threed.entities import Sphere
 from aspose.threed.formats import PlySaveOptions
 
-options = PlySaveOptions()
-options.point_cloud = true 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-FileFormat.PLY.encode(Sphere(), "data-dir"  + "sphere.ply", options)
-
+FileFormat.PLY.encode(Sphere(), "Sphere.ply", PlySaveOptions())
 {{< /highlight >}}
-#  **تصدير مشهد 3D كسحابة نقطة**
-{{% alert color="primary" %}} 
 
-Tويدعم ميزة له من قبل الإصدار 19.8 أو أكبر.
+## **فك ترميز شبكة من ملف PLY**
 
-{{% /alert %}} 
+{{< highlight "python" >}}
+mesh = FileFormat.PLY.decode("Sphere.ply")
+{{< /highlight >}}
 
-يسمح Aspose.3D for Python via .NET بتصدير مشهد 3D مثل potcloud باستخدام خاصية [`point_cloud`](https://reference.aspose.com/python-net/3d/aspose.threed.formats/objsaveoptions/properties/pointcloud) من فئة [`ObjSaveOptions`](https://reference.aspose.com/net/3d/aspose.threed.formats/objsaveoptions). يوضح مقتطف الكود التالي كيفية استخدام هذه الوظيفة:
+## **تصدير شبكة إلى PLY كسحابة نقاط**
+
+اضبط علم `point_cloud` على `PlySaveOptions` لكتابة الكيان كسحابة نقاط بدلًا من سطح مثلث:
+
+{{< highlight "python" >}}
+opt = PlySaveOptions()
+opt.point_cloud = True
+FileFormat.PLY.encode(Sphere(), "SpherePointCloud.ply", opt)
+{{< /highlight >}}
+
+## **تحويل شبكة إلى سحابة نقاط**
+
+ينشئ التابع `PointCloud.from_geometry` سحابة نقاط `PointCloud` من أي هندسة. مع وسيط الكثافة تُؤخذ عينات من مثلثات الشبكة — الكثافة هي عدد النقاط المولَّدة لكل مثلث وحدة، حيث مثلث الوحد هو المثلث صاحب أكبر مساحة في الشبكة. يحوّل هذا المثال شبكة صندوق إلى سحابة من 84 نقطة مأخوذة بالعيّنة ويصدّرها إلى OBJ كسحابة نقاط:
 
 {{< highlight "python" >}}
 from aspose.threed import Scene
-from aspose.threed.entities import Sphere
+from aspose.threed.entities import Box, PointCloud
 from aspose.threed.formats import ObjSaveOptions
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-scene = Scene(Sphere())
-options = ObjSaveOptions()
-options.point_cloud = true 
-scene.save("data-dir"  + "Export3DSceneAsPointCloud.obj", options)
+cloud = PointCloud.from_geometry(Box(1.0, 8.0, 1.0).to_mesh(), 10)
+print("Points:", len(cloud.control_points))  # 84
 
+scene = Scene(cloud)
+opt = ObjSaveOptions()
+opt.point_cloud = True
+scene.save("Cloud.obj", opt)
+{{< /highlight >}}
+
+## **تصدير مشهد ثلاثي الأبعاد كسحابة نقاط**
+
+يمكن تصدير مشهد كامل كسحابة نقاط عبر خاصية `point_cloud` في `ObjSaveOptions` — يُؤخذ سطح كل كيان بالعيّنة في نقاط:
+
+{{< highlight "python" >}}
+scene = Scene(Sphere())
+opt = ObjSaveOptions()
+opt.point_cloud = True
+scene.save("ScenePointCloud.obj", opt)
+{{< /highlight >}}
+
+## **استيراد سحابة نقاط من ملفات XYZ**
+
+يخزّن صيغة XYZ سطر `x y z` واحدًا لكل نقطة — وهي صيغة التداول الشائعة لمسح الليزر. تحمّل Aspose.3D ملف XYZ مباشرة في كيان `PointCloud`، ويمكنها حفظه مرة أخرى:
+
+{{< highlight "python" >}}
+from aspose import pycore
+
+# Load a point cloud from an XYZ file
+scene = Scene.from_file("cloud.xyz")
+cloud = pycore.as_of(scene.root_node.child_nodes[0].entity, PointCloud)
+print(len(cloud.control_points), "points loaded")
+
+# Point clouds can be saved back to XYZ (also available: PCD / PCD binary)
+scene.save("cloud-out.xyz", FileFormat.XYZ)
 {{< /highlight >}}
