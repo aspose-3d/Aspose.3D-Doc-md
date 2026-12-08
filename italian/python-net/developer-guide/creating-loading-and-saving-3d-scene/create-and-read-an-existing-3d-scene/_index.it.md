@@ -22,8 +22,7 @@ import aspose.threed as a3d
 # Create an object of the Scene class
 scene = a3d.Scene()
 # Save 3D scene document
-scene.Save("document.fbx", a3d.FileFormat.FBX7500ASCII)
-
+scene.save("document.fbx", a3d.FileFormat.FBX7500ASCII)
 {{< /highlight >}}
 ##  **Lettura di una scena da 3D**
 Utilizzando Aspose.3D API, gli sviluppatori possono caricare tutti i documenti 3D supportati. I costruttori disponibili del**Scena**La classe consente di farlo e accettano una stringa di percorso di file valida. I formati di file leggibili supportati sono i seguenti:
@@ -59,9 +58,7 @@ import aspose.threed as a3d
 # The path to the documents directory.
 
 # Initialize a Scene class object
-scene = Scene()
+scene = a3d.Scene()
 # Load an existing 3D document
 scene.open("document.fbx")
-
-
 {{< /highlight >}}

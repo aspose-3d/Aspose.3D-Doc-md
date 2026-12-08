@@ -19,10 +19,9 @@ from aspose.threed.entities import PolygonModifier
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  Load an existing 3D file
-scene = Scene("data-dir"  + "document.fbx")
+scene = Scene.from_file("document.fbx")
 #  Triangulate a scene
 PolygonModifier.build_tangent_binormal(scene)
 #  Save 3D scene
 scene.save("out"  + "BuildTangentAndBinormalData_out.fbx", FileFormat.FBX7400ASCII)
-
 {{< /highlight >}}

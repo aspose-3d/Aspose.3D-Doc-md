@@ -22,8 +22,7 @@ import aspose.threed as a3d
 # Create an object of the Scene class
 scene = a3d.Scene()
 # Save 3D scene document
-scene.Save("document.fbx", a3d.FileFormat.FBX7500ASCII)
-
+scene.save("document.fbx", a3d.FileFormat.FBX7500ASCII)
 {{< /highlight >}}
 ##  **正在读取 3D 场景**
 使用 Aspose.3D API，开发人员可以加载所有受支持的 3D 文档。的可用构造函数**场景**类允许这样做，他们接受有效的文件路径字符串。支持的可读文件格式如下:
@@ -59,9 +58,7 @@ import aspose.threed as a3d
 # The path to the documents directory.
 
 # Initialize a Scene class object
-scene = Scene()
+scene = a3d.Scene()
 # Load an existing 3D document
 scene.open("document.fbx")
-
-
 {{< /highlight >}}

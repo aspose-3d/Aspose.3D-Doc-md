@@ -25,8 +25,7 @@ options.password = "password".encode("utf-8")
 #  Use loading options and apply password
 opt = options
 #  Open scene
-scene.open("data-dir"  + "House_Design.pdf", opt)
-
+scene.open("House_Design.pdf", opt)
 {{< /highlight >}}
 ##  **Extrahieren Sie alle Roh-3D-Inhalte aus einem PDF**
 Die `extract`-Methode der [`PdfFormat`](https://reference.aspose.com/3d/net/aspose.threed.formats/pdfformat)-Klasse ermöglicht es, 3D-Inhalte aus einer PDF-Datei zu extrahieren. Entwickler können den Inhalt durchgehen und ihn in den separaten Dateien speichern, wie in diesem Code beispiel gezeigt:
@@ -34,19 +33,18 @@ Die `extract`-Methode der [`PdfFormat`](https://reference.aspose.com/3d/net/aspo
 {{< highlight "python" >}}
 from aspose.threed import FileFormat
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
+#  For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
 password = None
 #  Extract 3D contents
-contents = FileFormat.PDF.extract("data-dir"  + "House_Design.pdf", password)
+contents = FileFormat.PDF.extract("House_Design.pdf", password)
 i = 1
-#  Iterate through the contents and in separate 3D files
+#  Iterate through contents and save in separate 3D files
 for content in contents:
-    fileName = "3d-"  + str(i)
+    fileName = "3d-" + str(i)
     i = i + 1
     with open(fileName, "wb") as f:
         f.write(content)
-
 {{< /highlight >}}
 ##  **Extrahieren Sie alle 3D-Szenen und speichern Sie sie in unterstützten 3D-Formaten**
 Die `extract_scene`-Methode der `PdfFormat`-Klasse ermöglicht es, 3D-Szenen aus einer PDF-Datei zu extrahieren. Entwickler können die Szenen durchgehen und sie in den unterstützten 3D-Dateiformaten speichern, wie in diesem Code beispiel gezeigt:
@@ -54,16 +52,15 @@ Die `extract_scene`-Methode der `PdfFormat`-Klasse ermöglicht es, 3D-Szenen aus
 {{< highlight "python" >}}
 from aspose.threed import FileFormat
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
+#  For complete examples and data files, please go to https://github.com/aspose-3d/Aspose.3D-for-.NET
 password = None
-scenes = FileFormat.PDF.extract_scene("data-dir"  + "House_Design.pdf", password)
+scenes = FileFormat.PDF.extract_scene("House_Design.pdf", password)
 i = 1
-#  Iterate through the scenes and save in 3D files
+#  Iterate through scenes and save in 3D files
 for scene in scenes:
-    fileName = "3d-"  + str(i) + ".fbx"
+    fileName = "3d-" + str(i) + ".fbx"
     i = i + 1
-    scene.save("out"  + fileName, FileFormat.FBX7400ASCII)
-
+    scene.save("out" + fileName, FileFormat.FBX7400ASCII)
 {{< /highlight >}}
 
 {{% alert color="primary" %}}

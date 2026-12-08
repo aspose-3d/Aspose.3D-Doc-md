@@ -15,7 +15,6 @@ Aspose.3D for Python via .NET provides `Html5SaveOptions` class to save a save 3
 
 
 {{< highlight "python" >}}
-from aspose.pydrawing import Color
 from aspose.threed import Scene
 from aspose.threed.entities import Cylinder, Light, LightType
 from aspose.threed.formats import Html5SaveOptions
@@ -28,21 +27,20 @@ scene = Scene()
 #  Create a child node
 node = scene.root_node.create_child_node(Cylinder())
 material = LambertMaterial()
-material.diffuse_color = Vector3(Color.chartreuse)
+material.diffuse_color = Vector3(0.498, 1.0, 0.0)
 #  Set child node properites
 node.material = material
 light = Light()
 light.light_type = LightType.POINT
-scene.root_node.create_child_node(light).transform.translation = Vector3(10, 0, 10)
+scene.root_node.create_child_node(light).transform.translation = Vector3(10.0, 0.0, 10.0)
 #  Create a Html5SaveOptions
 opt = Html5SaveOptions()
-# Turn off the grid
+#  Turn off grid
 opt.show_grid = False
-# Turn off the user interface
+#  Turn off user interface
 opt.show_ui = False
 #  Save 3D to HTML5
-scene.save("data-dir"  + "D:\\HtmlSaveOption.html", opt)
-
+scene.save("Document.html", opt)
 {{< /highlight >}}
 
 {{% alert color="primary" %}} 

@@ -16,10 +16,9 @@ from aspose.threed.utilities import Vector3
 #  Initialize node
 n = Node()
 #  Get Geometric Translation
-n.transform.geometric_translation = Vector3(10, 0, 0)
+n.transform.geometric_translation = Vector3(10.0, 0.0, 0.0)
 #  The first Console.WriteLine will output the transform matrix that includes the geometric transformation
 #  while the second one will not.
 print(n.evaluate_global_transform(True))
 print(n.evaluate_global_transform(False))
-
 {{< /highlight >}}

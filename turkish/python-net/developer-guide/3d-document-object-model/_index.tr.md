@@ -88,14 +88,14 @@ Bir vertex elemanını manuel olarak oluşturabilir ve bunun için veri atayabil
 
 {{< highlight "python" >}}
 from aspose import pycore
-from aspose.threed.entities import MappingMode, ReferenceMode, VertexElementNormal, VertexElementType
-from aspose.threed.utilities import Vector4
+from aspose.threed.entities import MappingMode, ReferenceMode, VertexElementNormal, VertexElementType, Box
+from aspose.threed.utilities import FVector4
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  Raw normal data
-normals = [Vector4(-0.577350258, -0.577350258, 0.577350258, 1.0), Vector4(0.577350258, -0.577350258, 0.577350258, 1.0), Vector4(0.577350258, 0.577350258, 0.577350258, 1.0), Vector4(-0.577350258, 0.577350258, 0.577350258, 1.0), Vector4(-0.577350258, -0.577350258, -0.577350258, 1.0), Vector4(0.577350258, -0.577350258, -0.577350258, 1.0), Vector4(0.577350258, 0.577350258, -0.577350258, 1.0), Vector4(-0.577350258, 0.577350258, -0.577350258, 1.0)]
+normals = [FVector4(-0.577350258, -0.577350258, 0.577350258, 1.0), FVector4(0.577350258, -0.577350258, 0.577350258, 1.0), FVector4(0.577350258, 0.577350258, 0.577350258, 1.0), FVector4(-0.577350258, 0.577350258, 0.577350258, 1.0), FVector4(-0.577350258, -0.577350258, -0.577350258, 1.0), FVector4(0.577350258, -0.577350258, -0.577350258, 1.0), FVector4(0.577350258, 0.577350258, -0.577350258, 1.0), FVector4(-0.577350258, 0.577350258, -0.577350258, 1.0)]
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 normal = mesh.create_element(VertexElementType.NORMAL, MappingMode.CONTROL_POINT, ReferenceMode.DIRECT)
 elementNormal = pycore.as_of(normal, VertexElementNormal) if pycore.is_assignable(normal, VertexElementNormal) else None
 #  Copy the data to the vertex element
@@ -127,17 +127,17 @@ Aşağıdaki kod örneği, belirtilen yarıçaplı bir küre nasıl oluşturulac
 
 {{< highlight "python" >}}
 from aspose.threed import FileFormat, Scene
-from aspose.threed.entities import Sphere
+from aspose.threed.entities import Sphere, Box
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  Create a Scene
 scene = Scene()
 sphere = Sphere()
-sphere.radius = 10 .0
+sphere.radius = 10.0
 #  Set Sphere Radius (Using Radius property you can get or set radius of Sphere)
 scene.root_node.create_child_node(sphere)
 #  Save scene
-scene.save("data-dir"  + "sphere.obj", FileFormat.WAVEFRONT_OBJ)
+scene.save("sphere.obj", FileFormat.WAVEFRONT_OBJ)
 
 {{< /highlight >}}
 
@@ -158,7 +158,7 @@ Aşağıdaki kod örneği, bir metin profilinden doğrusal bir ekstrüzyon nası
 
 {{< highlight "python" >}}
 from aspose.threed import Scene
-from aspose.threed.entities import LinearExtrusion
+from aspose.threed.entities import LinearExtrusion, Box
 from aspose.threed.profiles import FontFile, Text
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
@@ -167,12 +167,11 @@ font = FontFile.parse(open(r"test-font.otf", "rb").read())
 text = Text()
 text.font = font
 text.content = "Hello World"
-text.font_size = 10
-.0
+text.font_size = 10.0
 #  Create a Text profile
 text = text
 #  Extrude the profile to give it a thickness.
-linear = LinearExtrusion(text, 10).to_mesh()
+linear = LinearExtrusion(text, 10.0).to_mesh()
 #  create a scene from the mesh and save it to stl file
 scene = Scene(linear)
 scene.save(r"test.stl")

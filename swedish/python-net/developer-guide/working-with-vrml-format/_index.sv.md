@@ -20,6 +20,5 @@ from aspose.threed import Scene
 #  Create a Scene
 scene = Scene()
 #  Open Virtual Reality Modeling Language (VRML) file format
-scene.open("data-dir"  + "test.wrl")
-
+scene.open("test.wrl")
 {{< /highlight >}}

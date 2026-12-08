@@ -19,19 +19,36 @@ Aspose.3D for Python via .NET 提供管理几何图形上的法线和UV。网格
 
 {{< highlight "python" >}}
 from aspose import pycore
-from aspose.threed.entities import MappingMode, ReferenceMode, VertexElementNormal, VertexElementType
-from aspose.threed.utilities import Vector4
+from aspose.threed.entities import Mesh, PolygonBuilder, MappingMode, ReferenceMode, VertexElementType, VertexElementNormal
+from aspose.threed.utilities import Vector4, FVector4
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  Raw normal data
-normals = [Vector4(-0.577350258, -0.577350258, 0.577350258, 1.0), Vector4(0.577350258, -0.577350258, 0.577350258, 1.0), Vector4(0.577350258, 0.577350258, 0.577350258, 1.0), Vector4(-0.577350258, 0.577350258, 0.577350258, 1.0), Vector4(-0.577350258, -0.577350258, -0.577350258, 1.0), Vector4(0.577350258, -0.577350258, -0.577350258, 1.0), Vector4(0.577350258, 0.577350258, -0.577350258, 1.0), Vector4(-0.577350258, 0.577350258, -0.577350258, 1.0)]
-#  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+# Build the cube mesh with the polygon builder
+control_points = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
+# Initialize mesh object
+mesh = Mesh()
+# Add control points to the mesh
+mesh.control_points.extend(control_points)
+# Indices of the vertices per each polygon
+indices = [0, 1, 2, 3, 1, 5, 6, 2, 5, 4, 7, 6, 4, 0, 3, 7, 0, 4, 5, 1, 3, 2, 6, 7]
+vertex_id = 0
+builder = PolygonBuilder(mesh)
+for face in range(6):
+    # Start defining a new polygon
+    builder.begin()
+    for v in range(4):
+        # The index of the vertex per each polygon
+        builder.add_vertex(indices[vertex_id])
+        vertex_id += 1
+    # Finished one polygon
+    builder.end()
+
+# Raw normal data
+normals = [FVector4(-0.577350258, -0.577350258, 0.577350258), FVector4(0.577350258, -0.577350258, 0.577350258), FVector4(0.577350258, 0.577350258, 0.577350258), FVector4(-0.577350258, 0.577350258, 0.577350258), FVector4(-0.577350258, -0.577350258, -0.577350258), FVector4(0.577350258, -0.577350258, -0.577350258), FVector4(0.577350258, 0.577350258, -0.577350258), FVector4(-0.577350258, 0.577350258, -0.577350258)]
+# Create a normal vertex element mapped to the control points
 normal = mesh.create_element(VertexElementType.NORMAL, MappingMode.CONTROL_POINT, ReferenceMode.DIRECT)
-elementNormal = pycore.as_of(normal, VertexElementNormal) if pycore.is_assignable(normal, VertexElementNormal) else None
-#  Copy the data to the vertex element
-elementNormal.data.extend(normals)
-
+element_normal = pycore.as_of(normal, VertexElementNormal) if pycore.is_assignable(normal, VertexElementNormal) else None
+# Copy the data to the vertex element
+element_normal.data.extend(normals)
 {{< /highlight >}}
 
 8个法线向量直接映射到8个控制点，在接下来的例子中，我们将演示一个更复杂的场景。
@@ -48,23 +65,40 @@ Aspose.3D 提供5种映射模式:
 
 
 {{< highlight "python" >}}
-from aspose.threed.entities import MappingMode, ReferenceMode, TextureMapping
-from aspose.threed.utilities import Vector4
+from aspose import pycore
+from aspose.threed.entities import Mesh, PolygonBuilder, MappingMode, ReferenceMode, TextureMapping, VertexElementUV
+from aspose.threed.utilities import Vector4, FVector4
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  UVs
-uvs = [Vector4(0.0, 1.0, 0.0, 1.0), Vector4(1.0, 0.0, 0.0, 1.0), Vector4(0.0, 0.0, 0.0, 1.0), Vector4(1.0, 1.0, 0.0, 1.0)]
-#  Indices of the uvs per each polygon
-uvsId = [    0, 1, 3, 2, 2, 3, 5, 4, 4, 5, 7, 6, 6, 7, 9, 8, 1, 10, 11, 3, 12, 0, 2, 13
-]
-#  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
-#  Create UVset
-elementUV = mesh.create_element_uv(TextureMapping.DIFFUSE, MappingMode.POLYGON_VERTEX, ReferenceMode.INDEX_TO_DIRECT)
-#  Copy the data to the UV vertex element
-elementUV.data.extend(uvs)
-elementUV.indices.extend(uvsId)
+# Build the cube mesh with the polygon builder
+control_points = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
+# Initialize mesh object
+mesh = Mesh()
+# Add control points to the mesh
+mesh.control_points.extend(control_points)
+# Indices of the vertices per each polygon
+indices = [0, 1, 2, 3, 1, 5, 6, 2, 5, 4, 7, 6, 4, 0, 3, 7, 0, 4, 5, 1, 3, 2, 6, 7]
+vertex_id = 0
+builder = PolygonBuilder(mesh)
+for face in range(6):
+    # Start defining a new polygon
+    builder.begin()
+    for v in range(4):
+        # The index of the vertex per each polygon
+        builder.add_vertex(indices[vertex_id])
+        vertex_id += 1
+    # Finished one polygon
+    builder.end()
 
+# UVs
+uvs = [FVector4(0.0, 1.0, 0.0, 1.0), FVector4(1.0, 0.0, 0.0, 1.0), FVector4(0.0, 0.0, 0.0, 1.0), FVector4(1.0, 1.0, 0.0, 1.0)]
+# Indices of the uvs per each polygon
+uvs_id = [0, 1, 3, 2, 2, 3, 5, 4, 4, 5, 7, 6, 6, 7, 9, 8, 1, 10, 11, 3, 12, 0, 2, 13]
+# Create UV set
+element_uv = mesh.create_element_uv(TextureMapping.DIFFUSE, MappingMode.POLYGON_VERTEX, ReferenceMode.INDEX_TO_DIRECT)
+element_uv = pycore.as_of(element_uv, VertexElementUV) if pycore.is_assignable(element_uv, VertexElementUV) else None
+# Copy the data to the UV vertex element
+element_uv.data.extend(uvs)
+element_uv.indices.extend(uvs_id)
 {{< /highlight >}}
 ##  **将材质添加到 3D 个对象**
 Aspose.3D for Python via .NET 允许开发人员使用着色算法进行精确的着色和高光。Phong有几个地图输入，我们可以用它来屏蔽节点的效果。基于物理的渲染 (PBR) 考虑了对象的一些物理属性，这种方法提供了真实世界中材质的外观。
@@ -72,46 +106,61 @@ Aspose.3D for Python via .NET 允许开发人员使用着色算法进行精确�
 当UV坐标准备使用时，我们可以通过使用材料在网格表面上施加纹理。只有顶点颜色不能描述表面的细节，这就是材料的用途。以下是将Phong材质附加到多维数据集节点的示例:
 
 {{< highlight "python" >}}
-from aspose.pydrawing import Color
 from aspose.threed import FileFormat, Node, Scene
+from aspose.threed.entities import Mesh, PolygonBuilder
 from aspose.threed.shading import PhongMaterial, Texture
-from aspose.threed.utilities import Vector3
+from aspose.threed.utilities import Vector3, Vector4
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  Initialize scene object
+# Initialize scene object
 scene = Scene()
-#  Initialize cube node object
-cubeNode = Node("cube")
-#  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
-#  Point node to the mesh
-cubeNode.entity = mesh
-#  Add cube to the scene
-scene.root_node.child_nodes.append(cubeNode)
-#  Initiallize PhongMaterial object
-mat = PhongMaterial()
-#  Initiallize Texture object
-diffuse = Texture()
-#  The path to the documents directory.
-#  Set local file path
-diffuse.file_name = "out"  + "surface.dds"
-#  Set Texture of the material
-mat.set_texture("DiffuseColor", diffuse)
-#  Embed raw content data to FBX (only for FBX and optional)
-#  Set file name
-diffuse.file_name = "embedded-texture.png"
-#  Set binary content
-diffuse.content = open("data-dir"  + "aspose-logo.jpg", "rb").read()
-#  Set color
-mat.specular_color = Vector3(Color.red)
-#  Set brightness
-mat.shininess = 100.0
-#  Set material property of the cube object
-cubeNode.material = mat
-output = "out"  + "MaterialToCube.fbx"
-#  Save 3D scene in the supported file formats
-scene.save(output, FileFormat.FBX7400ASCII)
+# Initialize cube node object
+cube_node = Node("cube")
 
+# Build the cube mesh with the polygon builder
+control_points = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
+# Initialize mesh object
+mesh = Mesh()
+# Add control points to the mesh
+mesh.control_points.extend(control_points)
+# Indices of the vertices per each polygon
+indices = [0, 1, 2, 3, 1, 5, 6, 2, 5, 4, 7, 6, 4, 0, 3, 7, 0, 4, 5, 1, 3, 2, 6, 7]
+vertex_id = 0
+builder = PolygonBuilder(mesh)
+for face in range(6):
+    # Start defining a new polygon
+    builder.begin()
+    for v in range(4):
+        # The index of the vertex per each polygon
+        builder.add_vertex(indices[vertex_id])
+        vertex_id += 1
+    # Finished one polygon
+    builder.end()
+
+# Point node to the mesh
+cube_node.entity = mesh
+# Add cube to the scene
+scene.root_node.child_nodes.append(cube_node)
+# Initialize PhongMaterial object
+mat = PhongMaterial()
+# Initialize Texture object
+diffuse = Texture()
+# Set local file path
+diffuse.file_name = "surface.dds"
+# Set Texture of the material
+mat.set_texture("DiffuseColor", diffuse)
+# Embed raw content data to FBX (only for FBX and optional)
+# Set file name
+diffuse.file_name = "embedded-texture.png"
+# Set binary content
+diffuse.content = open("aspose-logo.jpg", "rb").read()
+# Set color, red in this example
+mat.specular_color = Vector3(1.0, 0.0, 0.0)
+# Set brightness
+mat.shininess = 100.0
+# Set material property of the cube object
+cube_node.material = mat
+# Save 3D scene in the supported file formats
+scene.save("MaterialToCube.fbx", FileFormat.FBX7400ASCII)
 {{< /highlight >}}
 
 我们指定了漫射纹理映射和带有光泽参数的镜面颜色。
@@ -122,30 +171,24 @@ PBR在游戏引擎视觉效果中起着关键作用，它通过衰减亮度和�
 
 ```py
 import aspose.threed as a3d
-# initialize a scene
 
+# Initialize a scene
 scene = a3d.Scene()
 
-# initialize PBR material object
-
+# Initialize PBR material object
 mat = a3d.shading.PbrMaterial()
 
-# an almost metal material
-
+# An almost metal material
 mat.metallic_factor = 0.9
 
-# material surface is very rough
+# Material surface is very rough
+mat.roughness_factor = 0.9
 
-mat.roughness_factor = 0.9;
+# Create a box to which the material will be applied
+box_node = scene.root_node.create_child_node("box", a3d.entities.Box())
 
-# create a box to which the material will be applied
+box_node.material = mat
 
-boxNode = scene.root_node.create_child_node("box", a3d.entities.Box())
-
-boxNode.material = mat
-
-# save 3d scene into STL format
-
+# Save 3D scene into STL format
 scene.save("PBR_Material_Box_Out.stl", a3d.FileFormat.STLASCII)
-
 ```

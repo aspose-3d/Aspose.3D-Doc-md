@@ -17,64 +17,47 @@ Este ejemplo de código captura una ventana gráfica de 3D Scene y la representa
 
 {{< highlight "python" >}}
 from aspose import pycore
-from aspose.pydrawing import Color
-from aspose.pydrawing.imaging import ImageFormat
+from aspose.pydrawing import Color, ImageFormat
 from aspose.threed import Scene
-from aspose.threed.entities import Camera, Light, LightType
+from aspose.threed.entities import Camera, Light, LightType, ProjectionType, RotationMode
 from aspose.threed.render import ITexture2D, RenderParameters, Renderer
 from aspose.threed.utilities import RelativeRectangle, Vector3
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  Load an existing 3D scene
-scene = Scene("data-dir"  + "scene.obj")
-#  Create an instance of the camera
-camera = Camera()
-scene.root_node.create_child_node("camera", camera).transform.translation = Vector3(2, 44, 66)
-#  Set the target
-camera.look_at = Vector3(50, 12, 0)
+#  The path to the documents directory.
+#  load a scene
+scene = Scene.from_file("VirtualCity.glb")
+camera = Camera(ProjectionType.PERSPECTIVE)
+camera.near_plane = 0.1
+camera.far_plane = 200.0
+camera.rotation_mode = RotationMode.FIXED_DIRECTION
+#  create a camera for capturing a cube map
+cam = camera
+cam.transform.translation = Vector3(5.0, 6.0, 0.0)
+#  create two lights to illuminate the scene
 light = Light()
-light.color = Vector3(Color.white)
 light.light_type = LightType.POINT
-#  Create a light
-scene.root_node.create_child_node("light", light).transform.translation = Vector3(26, 57, 43)
-#  The CreateRenderer will create a hardware OpenGL-backend renderer
-#  And some internal initializations will be done.
-#  When the renderer left using the scope, the unmanaged hardware resources will also be disposed
+scene.root_node.create_child_node(light).transform.translation = Vector3(-10.0, 7.0, -10.0)
+light2 = Light()
+light2.color = Vector3(Color.cadet_blue)
+scene.root_node.create_child_node(light2).transform.translation = Vector3(49.0, 0.0, 49.0)
+#  create a renderer
 with Renderer.create_renderer() as renderer:
-    renderer.enable_shadows = False
-    #  Create a new render target that renders the scene to texture(s)
-    #  Use default render parameters
-    #  And one output targets
-    #  Size is 1024 x 1024
-    #  This render target can have multiple render output textures, but here we only need one output.
-    #  The other textures and depth textures are mainly used by deferred shading in the future.
-    #  But you can also access the depth texture through IRenderTexture.DepthTeture
-    #  Use CreateRenderWindow method to render in window, like:
-    #  Window = renderer.RenderFactory.CreateRenderWindow(new RenderParameters(), Handle);
-    with renderer.render_factory.create_render_texture(RenderParameters(), 1, 1024, 1024) as rt:
-        rectangle = RelativeRectangle()
-        rectangle.scale_width = 1.0
-        rectangle.scale_height = 1 .0
-        #  This render target has one viewport to render, the viewport occupies the 100% width and 100% height
-        vp = rt.create_viewport(camera, rectangle)
-        #  Render the target and save the target texture to external file
-        renderer.render(rt)
-        pycore.cast(ITexture2D, rt.targets[0]).save("out"  + "file-1viewports_out.png", ImageFormat.png)
-        rectangle2 = RelativeRectangle()
-        rectangle2.scale_width = 0.5
-        rectangle2.scale_height = 1 .0
-        #  Now let's change the previous viewport only uses the half left side(50% width and 100% height)
-        vp.area = rectangle2
-        rectangle3 = RelativeRectangle()
-        rectangle3.scale_x = 0.5
-        rectangle3.scale_width = 0.5
-        rectangle3.scale_height = 1 .0
-        #  And create a new viewport that occupies the 50% width and 100% height and starts from 50%
-        #  Both of them are using the same camera, so the rendered content should be the same
-        rt.create_viewport(camera, rectangle3)
-        #  But this time let's increase the field of view of the camera to 90 degree so it can see more part of the scene
-        camera.field_of_view = 90.0
-        renderer.render(rt)
-        pycore.cast(ITexture2D, rt.targets[0]).save("out"  + "file-2viewports_out.png", ImageFormat.png)
-
+    #  Create a cube map render target with depth texture, depth is required when rendering a scene.
+    rt = renderer.render_factory.create_cube_render_texture(RenderParameters(False), 512, 512)
+    #  create a 2D texture render target with no depth texture used for image processing
+    final = renderer.render_factory.create_render_texture(RenderParameters(False), 32, 0), 1024 * 3, 1024)
+    #  a viewport is required on a render target
+    rt.create_viewport(cam, RelativeRectangle.from_scale(0, 0, 1, 1))
+    renderer.render(rt)
+    #  execute fisheye projection post-processing with the previous rendered cube map as input
+    fisheye = renderer.get_post_processing("fisheye")
+    #  fisheye can have field of view more than 180 degree, so a cube map with all direction is required.
+    fisheye.find_property("fov").value = 360.0
+    #  Specify the cube map rendered from the scene as this post processing's input
+    fisheye.input = rt.targets[0]
+    #  Execute the post processing effect and save the result to render target final
+    renderer.execute(fisheye, final)
+    #  save the texture into disk
+    pycore.cast(ITexture2D, final.targets[0]).save("out"  + "fisheye.png", ImageFormat.png)
 {{< /highlight >}}

@@ -21,10 +21,9 @@ from aspose.threed.entities import Sphere
 #  Create a Scene
 scene = Scene()
 sphere = Sphere()
-sphere.radius = 10 .0
+sphere.radius = 10.0
 #  Set Sphere Radius (Using Radius property you can get or set radius of Sphere)
 scene.root_node.create_child_node(sphere)
 #  Save scene
-scene.save("data-dir"  + "sphere.obj", FileFormat.WAVEFRONT_OBJ)
-
+scene.save("sphere.obj", FileFormat.WAVEFRONT_OBJ)
 {{< /highlight >}}

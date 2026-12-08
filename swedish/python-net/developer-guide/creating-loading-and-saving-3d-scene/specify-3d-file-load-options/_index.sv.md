@@ -15,17 +15,16 @@ from aspose.threed.formats import Discreet3dsLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 loadOpts = Discreet3dsLoadOptions()
-#  Sets wheather to use the transformation defined in the first frame of animation track.
+#  Sets whether to use transformation defined in the first frame of the animation track.
 loadOpts.apply_animation_transform = True
 #  Flip the coordinate system
 loadOpts.flip_coordinate_system = True
 #  Prefer to use gamma-corrected color if a 3ds file provides both original color and gamma-corrected color.
 loadOpts.gamma_corrected_color = True
-#  Configure the look up paths to allow importer to find external dependencies.
-loadOpts.lookup_paths = [[dataDir]]
-
+#  Configure look up paths to allow importer to find external dependencies.
+loadOpts.lookup_paths.append(dataDir)
 {{< /highlight >}}
 ###  **Användning av Obj-lastalternativ**
 Koden nedan visar hur laddningsalternativ ska ställas innan du laddar en 3D Obj-fil.
@@ -35,7 +34,7 @@ from aspose.threed.formats import ObjLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 loadObjOpts = ObjLoadOptions()
 #  Import materials from external material library file
@@ -44,7 +43,6 @@ loadObjOpts.enable_materials = True
 loadObjOpts.flip_coordinate_system = True
 #  Configure the look up paths to allow importer to find external dependencies.
 loadObjOpts.lookup_paths.append(dataDir)
-
 {{< /highlight >}}
 ###  **Användning av laddandealternativ för STLName**
 Koden nedan visar hur laddningsalternativ ska ställas innan du laddar en STL-fil.
@@ -54,14 +52,13 @@ from aspose.threed.formats import StlLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 loadSTLOpts = StlLoadOptions()
-#  Flip the coordinate system.
+#  Flip to coordinate system.
 loadSTLOpts.flip_coordinate_system = True
-#  Configure the look up paths to allow importer to find external dependencies.
-loadSTLOpts.lookup_paths = [[dataDir]]
-
+#  Configure look up paths to allow importer to find external dependencies.
+loadSTLOpts.lookup_paths.append(dataDir)
 {{< /highlight >}}
 ###  **Användning av laddandealternativ för U3DName**
 Koden nedan visar hur laddningsalternativ ska ställas innan du laddar en U3D-fil.
@@ -71,14 +68,13 @@ from aspose.threed.formats import U3dLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize an object
 loadU3DOpts = U3dLoadOptions()
-#  Flip the coordinate system.
+#  Flip to coordinate system.
 loadU3DOpts.flip_coordinate_system = True
-#  Configure the look up paths to allow importer to find external dependencies.
-loadU3DOpts.lookup_paths = [[dataDir]]
-
+#  Configure look up paths to allow importer to find external dependencies.
+loadU3DOpts.lookup_paths.append(dataDir)
 {{< /highlight >}}
 ###  **Användning av laddandealternativ för glTFName**
 Koden nedan visar hur laddningsalternativ ska ställas innan du laddar en glTF-fil.
@@ -89,15 +85,14 @@ from aspose.threed.formats import GltfLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
 #  The path to the documents directory.
-dataDir = "data-dir"
+dataDir = "data-dir/"
 #  Initialize Scene class object
 scene = Scene()
 #  Set load options
 loadOpt = GltfLoadOptions()
-#  The default value is true, usually we don't need to change it. Aspose.3D will automatically flip the V/T texture coordinate during load and save.
+#  The default value is True, usually we don't need to change it. Aspose.3D will automatically flip to V/T texture coordinate during load and save.
 loadOpt.flip_tex_coord_v = True
 scene.open(dataDir + "Duck.gltf", loadOpt)
-
 {{< /highlight >}}
 ###  **Användning av Ply-lastalternativ**
 Koden nedan visar hur laddningsalternativ ska anges innan du laddar en PLY-modell.
@@ -107,17 +102,16 @@ from aspose.threed import Scene
 from aspose.threed.formats import PlyLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  the path to the documents directory.
-dataDir = "data-dir"
+#  path to the documents directory.
+dataDir = "data-dir/"
 #  initialize Scene class object
 scene = Scene()
 #  initialize an object
 loadPLYOpts = PlyLoadOptions()
-#  Flip the coordinate system.
+#  Flip to coordinate system.
 loadPLYOpts.flip_coordinate_system = True
 #  load 3D Ply model
-scene.open("data-dir"  + "vase-v2.ply", loadPLYOpts)
-
+scene.open("vase-v2.ply", loadPLYOpts)
 {{< /highlight >}}
 ###  **Användning av DirectX X-lastalternativ**
 Koden nedan visar hur man ställer in laddningsalternativ innan man laddar en DirectX-fil.
@@ -127,17 +121,16 @@ from aspose.threed import FileContentType, Scene
 from aspose.threed.formats import XLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-#  the path to the documents directory.
-dataDir = "data-dir"
+#  path to the documents directory.
+dataDir = "data-dir/"
 #  initialize Scene class object
 scene = Scene()
 #  initialize an object
 loadXOpts = XLoadOptions(FileContentType.ASCII)
-#  flip the coordinate system.
+#  flip to coordinate system.
 loadXOpts.flip_coordinate_system = True
 #  load 3D X file
-scene.open("data-dir"  + "warrior.x", loadXOpts)
-
+scene.open("warrior.x", loadXOpts)
 {{< /highlight >}}
 ###  **Use RVM load options**
 **C#**
@@ -172,14 +165,13 @@ from aspose.threed import Scene
 from aspose.threed.formats import FbxLoadOptions
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-dataDir = "data-dir"
-# This will output all properties defined in GlobalSettings in FBX file.
+dataDir = "data-dir/"
+#  This will output all properties defined in GlobalSettings in FBX file.
 scene = Scene()
 options = FbxLoadOptions()
-options.keep_builtin_global_settings = true 
+options.keep_builtin_global_settings = True
 opt = options
 scene.open(dataDir + "test.FBX", opt)
 for property in scene.root_node.asset_info.properties:
     print(property)
-
 {{< /highlight >}}

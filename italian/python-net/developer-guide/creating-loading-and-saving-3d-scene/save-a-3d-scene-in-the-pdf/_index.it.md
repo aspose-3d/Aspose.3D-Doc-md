@@ -22,18 +22,21 @@ Il metodo Salva della classe `Scene` consente di salvare una scena 3D nel format
 {{< highlight "python" >}}
 from aspose.threed import Scene
 from aspose.threed.entities import Cylinder
+from aspose.threed.formats import PdfLightingScheme, PdfRenderMode, PdfSaveOptions
 from aspose.threed.shading import PhongMaterial
-from aspose.threed.formats import PdfSaveOptions, PdfLightingScheme, PdfRenderMode
-# Create a new scene
+from aspose.threed.utilities import Vector3
+
+#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
+#  Create a new scene
 scene = Scene()
-# Create a cylinder child node
-cylinder = scene.root_node.create_child_node("cylinder", Cylinder())
-cylinder.material = PhongMaterial()
-# Set rendering mode and lighting scheme
+material = PhongMaterial()
+material.diffuse_color = Vector3(0.0, 0.545, 0.545)
+#  Create a cylinder child node
+scene.root_node.create_child_node("cylinder", Cylinder()).material = material
+#  Set rendering mode and lighting scheme
 opt = PdfSaveOptions()
 opt.lighting_scheme = PdfLightingScheme.CAD
 opt.render_mode = PdfRenderMode.SHADED_ILLUSTRATION
-# Save in the PDF format
-scene.save("output_out.pdf", opt)
-
+#  Save in the PDF format
+scene.save("output.pdf", opt)
 {{< /highlight >}}
