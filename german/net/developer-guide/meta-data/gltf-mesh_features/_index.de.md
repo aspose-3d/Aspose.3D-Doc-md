@@ -1,90 +1,91 @@
 ---
-title: glTF Mesh Features Beispiel
+title: "glTF-Mesh-Features-Beispiel"
 type: docs
-linkTitle: glTF Mesh Features
-description: "Diese Dokumentationsseite demonstriert, wie man eine glTF-Datei mit EXT_mesh_features unter Verwendung von Aspose.3D für .NET erstellt."
+linkTitle: "glTF-Mesh-Features"
+description: "Diese Seite zeigt, wie man mit Aspose.3D for .NET eine glTF-Datei mit EXT_mesh_features erstellt."
 weight: 10
+url: /de/net/gltf-mesh-features/
 ---
 
-# Erstellen von glTF-Dateien mit EXT_mesh_features
+# glTF-Dateien mit EXT_mesh_features erstellen
 
-Dieses Beispiel demonstriert, wie eine glTF-Datei mit der Erweiterung EXT_mesh_features mithilfe der Aspose.3D API erstellt wird.
+Dieses Beispiel zeigt, wie man mit der Aspose.3D-API eine glTF-Datei mit der Erweiterung EXT_mesh_features erstellt.
 
-## Code-Erklärung
+## Codeerklärung
 
-Der folgende C#-Code erstellt ein Mesh mit Kontrollpunkten und Polygonen und fügt dann Feature-IDs zu den Kontrollpunkten hinzu, bevor es in einer glTF-Datei gespeichert wird:
+Der folgende C#-Code erzeugt ein Mesh mit Kontrollpunkten und Polygonen, fügt dann den Kontrollpunkten Feature-IDs hinzu, bevor es in eine glTF-Datei speichert:
 
-```csharp
-// Dieses Beispiel erstellt eine glTF-Datei mit EXT_mesh_features
-// Zuerst erstellen wir ein Mesh
+{{< highlight "csharp" >}}
+// This sample will create a glTF file with EXT_mesh_features
+// First we create a mesh
 var mesh = new Mesh();
 
-// Kontrollpunkte (Eckpunkte) zum Mesh hinzufügen
-// Der erste Satz von vier Punkten erstellt ein Quadrat in der XY-Ebene bei y=1
-mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // Punkt 0
-mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // Punkt 1
-mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // Punkt 2
-mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // Punkt 3
+// Add control points (vertices) to the mesh
+// The first set of four points creates a square in the XY plane at y=1
+mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // Point 0
+mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // Point 1
+mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // Point 2
+mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // Point 3
 
-// Der zweite Satz von vier Punkten erstellt ein weiteres Quadrat in der XY-Ebene bei y=0
-mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // Punkt 4
-mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // Punkt 5
-mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // Punkt 6
-mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // Punkt 7
+// The second set of four points creates another square in the XY plane at y=0
+mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // Point 4
+mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // Point 5
+mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // Point 6
+mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // Point 7
 
-// Dreieckige Flächen (Polygone) aus den Kontrollpunkten erstellen
-// Das erste Quadrat (Punkte 0-3) wird in zwei Dreiecke unterteilt
-mesh.CreatePolygon(0, 1, 2);  // Dreieck 0-1-2
-mesh.CreatePolygon(0, 2, 3);  // Dreieck 0-2-3
+// Create triangular faces (polygons) from the control points
+// First square (points 0-3) is divided into two triangles
+mesh.CreatePolygon(0, 1, 2);  // Triangle 0-1-2
+mesh.CreatePolygon(0, 2, 3);  // Triangle 0-2-3
 
-// Das zweite Quadrat (Punkte 4-7) wird ebenfalls in zwei Dreiecke unterteilt
-mesh.CreatePolygon(4, 5, 6);  // Dreieck 4-5-6
-mesh.CreatePolygon(4, 6, 7);  // Dreieck 4-6-7
+// Second square (points 4-7) is also divided into two triangles
+mesh.CreatePolygon(4, 5, 6);  // Triangle 4-5-6
+mesh.CreatePolygon(4, 6, 7);  // Triangle 4-6-7
 
-// Dann erstellen wir ein Benutzerelement, um Feature-IDs zu speichern
-// Dies verknüpft Feature-IDs mit Kontrollpunkten
+// Then we create a user data element to store feature IDs
+// This will associate feature IDs with control points
 var featureId = (VertexElementUserData)mesh.CreateElement(
-    VertexElementType.UserData,  // Elementtyp
-    MappingMode.ControlPoint,   // Auf Kontrollpunkte anwenden
-    ReferenceMode.Direct        // Direkte Zuordnung (nicht indiziert)
+    VertexElementType.UserData,  // Element type
+    MappingMode.ControlPoint,    // Apply to control points
+    ReferenceMode.Direct         // Direct mapping (not indexed)
 );
 
-// Feature-IDs jedem Kontrollpunkt zuweisen
-// Die ersten vier Punkte erhalten ID 0, die nächsten vier erhalten ID 1
+// Assign feature IDs to each control point
+// First four points get ID 0, next four get ID 1
 featureId.Data = new float[] { 0, 0, 0, 0, 1, 1, 1, 1 };
 
-// Der spezielle Attributname, der der EXT_mesh_features-Spezifikation entspricht, festlegen
-// Das Format _FEATURE_ID_<n> wird vom glTF-Exporteur erkannt
+// Set the special attribute name that conforms to EXT_mesh_features specification
+// The format _FEATURE_ID_<n> is recognized by the glTF exporter
 featureId.Name = "_FEATURE_ID_0";
 
-// Das Mesh in einer glTF-Binärdatei (GLB) speichern
-// Der Exporteur generiert automatisch die Daten für die EXT_mesh_features-Erweiterung
-// Einen relativen Pfad für die Ausgabedatei verwenden
-(new Scene(mesh)).Save("mesh_feature.glb");
-```
+// Save the mesh to a glTF Binary (GLB) file
+// The exporter will automatically generate the EXT_mesh_features extension data
+new Scene(mesh).Save("mesh_feature.glb");
+{{< /highlight >}}
+
+Die exportierte GLB deklariert in ihrem JSON-Abschnitt `"extensionsUsed" : ["EXT_mesh_features"]` und speichert die Feature-IDs, sodass glTF-kompatible Werkzeuge die Mesh-Geometrie nach Merkmalen gruppieren können.
 
 ## Schlüsselkonzepte
 
 ### Mesh-Erstellung
-- Die Klasse `Mesh` stellt eine polygonale Mesh-Geometrie dar
-- Kontrollpunkte definieren die Eckpunkte des Mesh
-- Die Methode `CreatePolygon` erstellt dreieckige Flächen zwischen Kontrollpunkten
+- Die Klasse `Mesh` repräsentiert polygonale Mesh-Geometrie
+- Kontrollpunkte definieren die Vertices des Meshes
+- Die Methode `CreatePolygon` erzeugt Dreiecksflächen zwischen den Kontrollpunkten
 
 ### Feature-IDs
-- Feature-IDs ermöglichen die Gruppierung von Geometrie innerhalb eines Mesh
+- Feature-IDs erlauben die Gruppierung der Geometrie innerhalb eines Meshes
 - Implementiert über `VertexElementUserData` mit einer speziellen Namenskonvention
-- `_FEATURE_ID_0` zeigt an, dass dies ein Feature-ID-Stream ist
-- Es können mehrere Feature-ID-Streams mit zunehmenden Indizes erstellt werden
+- `_FEATURE_ID_0` kennzeichnet diesen Stream als Feature-ID-Stream
+- Mehrere Feature-ID-Streams können mit aufsteigenden Indizes erzeugt werden
 
 ### Datenzuweisung
-- Feature-IDs werden als Gleitkommawerte gespeichert
-- Jeder Kontrollpunkt erhält einen entsprechenden Feature-ID-Wert
-- In diesem Beispiel verwenden wir zwei unterschiedliche Feature-IDs: 0 und 1
+- Feature-IDs werden als Float-Werte gespeichert
+- Jedem Kontrollpunkt ist ein entsprechender Feature-ID-Wert zugeordnet
+- In diesem Beispiel werden zwei unterschiedliche Feature-IDs verwendet: 0 und 1
 
-### Dateiexport
-- Das Speichern im GLB-Format bewahrt alle Features, einschließlich EXT_mesh_features
-- Aspose.3D verwaltet die Generierung der Erweiterung automatisch
-- Die resultierende Datei enthält Metadaten über die Mesh-Features
-- Die Verwendung relativer Pfade macht den Code portabler und einfacher in verschiedenen Umgebungen ausführbar
+### Datei-Export
+- Das Speichern als GLB bewahrt alle Merkmale einschließlich EXT_mesh_features
+- Aspose.3D behandelt die Erzeugung der Erweiterungsdaten automatisch
+- Die resultierende Datei enthält Metadaten über die Mesh-Merkmale
 
-Dieses Beispiel demonstriert, wie Aspose.3D verwendet werden kann, um glTF-Dateien zu erstellen, die die Erweiterung EXT_mesh_features für eine erweiterte 3D-Datendarstellung nutzen.
+Dieses Beispiel zeigt, wie Aspose.3D glTF-Dateien erstellen kann, die die Erweiterung EXT_mesh_features für eine erweiterte 3D-Datenrepräsentation nutzen.

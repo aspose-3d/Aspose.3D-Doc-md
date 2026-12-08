@@ -1,90 +1,91 @@
 ---
-title: glTF Mesh Features Exempel
+title: "Exempel mesh-features glTF"
 type: docs
-linkTitle: "glTF-nätverksfunktioner"
-description: "Denna dokumentationssida visar hur man skapar en glTF-fil med EXT_mesh_features med Aspose.3D för .NET."
+linkTitle: "Mesh-features glTF"
+description: "Denna sida visar hur man skapar en glTF-fil med EXT_mesh_features med Aspose.3D for .NET."
 weight: 10
+url: /sv/net/gltf-mesh-features/
 ---
 
 # Skapa glTF-filer med EXT_mesh_features
 
-Detta exempel visar hur man skapar en glTF-fil med tillägget EXT_mesh_features med hjälp av Aspose.3D API.
+Detta exempel visar hur man skapar en glTF-fil med tillägget EXT_mesh_features med Aspose.3D-API:et.
 
 ## Kodförklaring
 
-Följande C#-kod skapar en mesh med kontrollpunkter och polygoner, lägger sedan till funktions-ID:n till kontrollpunkterna innan den sparas till en glTF-fil:
+Följande C#-kod skapar ett mesh med kontrollpunkter och polygoner, lägger sedan till funktions-ID:n till kontrollpunkterna innan den sparar till en glTF-fil:
 
-```csharp
-// Detta exempel skapar en glTF-fil med EXT_mesh_features
-// Först skapar vi en mesh
+{{< highlight "csharp" >}}
+// This sample will create a glTF file with EXT_mesh_features
+// First we create a mesh
 var mesh = new Mesh();
 
-// Lägg till kontrollpunkter (vertices) till meshen
-// Den första uppsättningen av fyra punkter skapar en fyrkant i XY-planet på y=1
-mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // Punkt 0
-mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // Punkt 1
-mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // Punkt 2
-mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // Punkt 3
+// Add control points (vertices) to the mesh
+// The first set of four points creates a square in the XY plane at y=1
+mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // Point 0
+mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // Point 1
+mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // Point 2
+mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // Point 3
 
-// Den andra uppsättningen av fyra punkter skapar en annan fyrkant i XY-planet på y=0
-mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // Punkt 4
-mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // Punkt 5
-mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // Punkt 6
-mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // Punkt 7
+// The second set of four points creates another square in the XY plane at y=0
+mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // Point 4
+mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // Point 5
+mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // Point 6
+mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // Point 7
 
-// Skapa triangulära ytor (polygoner) från kontrollpunkterna
-// Första fyrkanten (punkter 0-3) delas in i två trianglar
-mesh.CreatePolygon(0, 1, 2);  // Triangel 0-1-2
-mesh.CreatePolygon(0, 2, 3);  // Triangel 0-2-3
+// Create triangular faces (polygons) from the control points
+// First square (points 0-3) is divided into two triangles
+mesh.CreatePolygon(0, 1, 2);  // Triangle 0-1-2
+mesh.CreatePolygon(0, 2, 3);  // Triangle 0-2-3
 
-// Andra fyrkanten (punkter 4-7) delas också in i två trianglar
-mesh.CreatePolygon(4, 5, 6);  // Triangel 4-5-6
-mesh.CreatePolygon(4, 6, 7);  // Triangel 4-6-7
+// Second square (points 4-7) is also divided into two triangles
+mesh.CreatePolygon(4, 5, 6);  // Triangle 4-5-6
+mesh.CreatePolygon(4, 6, 7);  // Triangle 4-6-7
 
-// Sedan skapar vi ett användardataelement för att lagra funktions-ID:n
-// Detta kommer att associera funktions-ID:n med kontrollpunkterna
+// Then we create a user data element to store feature IDs
+// This will associate feature IDs with control points
 var featureId = (VertexElementUserData)mesh.CreateElement(
-    VertexElementType.UserData,  // Elementtyp
-    MappingMode.ControlPoint,   // Tillämpa på kontrollpunkter
-    ReferenceMode.Direct        // Direkt mappning (inte indexerad)
+    VertexElementType.UserData,  // Element type
+    MappingMode.ControlPoint,    // Apply to control points
+    ReferenceMode.Direct         // Direct mapping (not indexed)
 );
 
-// Tilldela funktions-ID:n till varje kontrollpunkt
-// De första fyra punkterna får ID 0, de nästa fyra får ID 1
+// Assign feature IDs to each control point
+// First four points get ID 0, next four get ID 1
 featureId.Data = new float[] { 0, 0, 0, 0, 1, 1, 1, 1 };
 
-// Ange det speciella attributnamnet som följer EXT_mesh_features-specifikationen
-// Formatet _FEATURE_ID_<n> känns igen av glTF-exportören
+// Set the special attribute name that conforms to EXT_mesh_features specification
+// The format _FEATURE_ID_<n> is recognized by the glTF exporter
 featureId.Name = "_FEATURE_ID_0";
 
-// Spara meshen till en glTF Binary (GLB)-fil
-// Exportören kommer automatiskt att generera tilläggsdatan EXT_mesh_features
-// Använd en relativ sökväg för utdatafilen
-(new Scene(mesh)).Save("mesh_feature.glb");
-```
+// Save the mesh to a glTF Binary (GLB) file
+// The exporter will automatically generate the EXT_mesh_features extension data
+new Scene(mesh).Save("mesh_feature.glb");
+{{< /highlight >}}
 
-## Viktiga koncept
+Den exporterade GLB:n deklarerar i sitt JSON-avsnitt `"extensionsUsed" : ["EXT_mesh_features"]` och lagrar funktions-ID:n, vilket låter glTF-kompatibla verktyg gruppera meshens geometri efter funktion.
+
+## Nyckelkoncept
 
 ### Mesh-skapande
-- `Mesh`-klassen representerar en polygonmesh-geometri
-- Kontrollpunkter definierar vertices av meshen
-- `CreatePolygon`-metoden skapar triangulära ytor mellan kontrollpunkter
+- Klassen `Mesh` representerar polygonal meshgeometri
+- Kontrollpunkter definierar meshens hörn
+- Metoden `CreatePolygon` skapar triangulära ytor mellan kontrollpunkterna
 
 ### Funktions-ID:n
-- Funktions-ID:n tillåter gruppering av geometri inom en mesh
-- Implementeras genom `VertexElementUserData` med ett speciellt namngivningskonvention
+- Funktions-ID:n möjliggör gruppering av geometri inom ett mesh
+- Implementerade via `VertexElementUserData` med en speciell namnkonvention
 - `_FEATURE_ID_0` indikerar att detta är en funktions-ID-ström
 - Flera funktions-ID-strömmar kan skapas med ökande index
 
 ### Datatilldelning
-- Funktions-ID:n lagras som flyttal
+- Funktions-ID:n lagras som float-värden
 - Varje kontrollpunkt får ett motsvarande funktions-ID-värde
-- I detta exempel använder vi två distinkta funktions-ID:n: 0 och 1
+- I detta exempel använder vi två olika funktions-ID:n: 0 och 1
 
 ### Filexport
-- Att spara till GLB-format bevarar alla funktioner inklusive EXT_mesh_features
-- Aspose.3D hanterar automatiskt genereringen av tillägget
-- Den resulterande filen innehåller metadata om mesh-funktionerna
-- Att använda relativa sökvägar gör koden mer portabel och enklare att köra i olika miljöer
+- Att spara som GLB bevarar alla funktioner inklusive EXT_mesh_features
+- Aspose.3D hanterar genereringen av utökningsdata automatiskt
+- Den resulterande filen innehåller metadata om meshens funktioner
 
-Detta exempel visar hur Aspose.3D kan användas för att skapa glTF-filer som använder tillägget EXT_mesh_features för avancerad 3D-datarepresentation.
+Detta exempel visar hur Aspose.3D kan skapa glTF-filer som använder tillägget EXT_mesh_features för avancerad 3D-datarepresentation.

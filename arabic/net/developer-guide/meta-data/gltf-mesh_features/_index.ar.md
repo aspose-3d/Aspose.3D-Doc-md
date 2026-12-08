@@ -1,90 +1,91 @@
 ---
-title: مثال لميزات الشبكة glTF
+title: "مثال mesh-features لـ glTF"
 type: docs
-linkTitle: مميزات شبكة glTF
-description: توضح صفحة التوثيق هذه كيفية إنشاء ملف glTF مع EXT_mesh_features باستخدام Aspose.3D لـ .NET.
+linkTitle: "Mesh-features لـ glTF"
+description: "توضح هذه الصفحة كيفية إنشاء ملف glTF مع EXT_mesh_features باستخدام Aspose.3D for .NET."
 weight: 10
+url: /ar/net/gltf-mesh-features/
 ---
 
 # إنشاء ملفات glTF مع EXT_mesh_features
 
-يوضح هذا المثال كيفية إنشاء ملف glTF مع ملحق EXT_mesh_features باستخدام واجهة برمجة تطبيقات Aspose.3D.
+يوضح هذا النموذج كيفية إنشاء ملف glTF مع امتداد EXT_mesh_features باستخدام واجهة برمجة Aspose.3D.
 
 ## شرح الكود
 
-ينشئ الكود C# التالي شبكة مع نقاط تحكم ومضلعات، ثم يضيف معرفات الميزات إلى نقاط التحكم قبل حفظها في ملف glTF:
+ينشئ كود C# التالي شبكة بنقاط تحقق ومضلعات، ثم يضيف معرفات الميزات إلى نقاط التحقق قبل الحفظ في ملف glTF:
 
-```csharp
-// سيقوم هذا المثال بإنشاء ملف glTF مع EXT_mesh_features
-// أولاً نقوم بإنشاء شبكة
+{{< highlight "csharp" >}}
+// This sample will create a glTF file with EXT_mesh_features
+// First we create a mesh
 var mesh = new Mesh();
 
-// إضافة نقاط تحكم (رؤوس) إلى الشبكة
-// ينشئ المجموعة الأولى من أربع نقاط مربعًا في المستوى XY عند y=1
-mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // النقطة 0
-mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // النقطة 1
-mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // النقطة 2
-mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // النقطة 3
+// Add control points (vertices) to the mesh
+// The first set of four points creates a square in the XY plane at y=1
+mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // Point 0
+mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // Point 1
+mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // Point 2
+mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // Point 3
 
-// تنشئ المجموعة الثانية من أربع نقاط مربعًا آخر في المستوى XY عند y=0
-mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // النقطة 4
-mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // النقطة 5
-mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // النقطة 6
-mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // النقطة 7
+// The second set of four points creates another square in the XY plane at y=0
+mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // Point 4
+mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // Point 5
+mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // Point 6
+mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // Point 7
 
-// إنشاء أوجه مثلثية (مضلعات) من نقاط التحكم
-// يتم تقسيم المربع الأول (النقاط 0-3) إلى مثلثين
-mesh.CreatePolygon(0, 1, 2);  // المثلث 0-1-2
-mesh.CreatePolygon(0, 2, 3);  // المثلث 0-2-3
+// Create triangular faces (polygons) from the control points
+// First square (points 0-3) is divided into two triangles
+mesh.CreatePolygon(0, 1, 2);  // Triangle 0-1-2
+mesh.CreatePolygon(0, 2, 3);  // Triangle 0-2-3
 
-// يتم تقسيم المربع الثاني (النقاط 4-7) أيضًا إلى مثلثين
-mesh.CreatePolygon(4, 5, 6);  // المثلث 4-5-6
-mesh.CreatePolygon(4, 6, 7);  // المثلث 4-6-7
+// Second square (points 4-7) is also divided into two triangles
+mesh.CreatePolygon(4, 5, 6);  // Triangle 4-5-6
+mesh.CreatePolygon(4, 6, 7);  // Triangle 4-6-7
 
-// ثم نقوم بإنشاء عنصر بيانات مستخدم لتخزين معرفات الميزات
-// سيقوم هذا بربط معرفات الميزات بنقاط التحكم
+// Then we create a user data element to store feature IDs
+// This will associate feature IDs with control points
 var featureId = (VertexElementUserData)mesh.CreateElement(
-    VertexElementType.UserData,  // نوع العنصر
-    MappingMode.ControlPoint,   // تطبيق على نقاط التحكم
-    ReferenceMode.Direct        // تعيين مباشر (غير مفهرس)
+    VertexElementType.UserData,  // Element type
+    MappingMode.ControlPoint,    // Apply to control points
+    ReferenceMode.Direct         // Direct mapping (not indexed)
 );
 
-// تعيين معرفات الميزات لكل نقطة تحكم
-// تحصل النقاط الأربع الأولى على المعرف 0، وتحصل النقاط الأربع التالية على المعرف 1
+// Assign feature IDs to each control point
+// First four points get ID 0, next four get ID 1
 featureId.Data = new float[] { 0, 0, 0, 0, 1, 1, 1, 1 };
 
-// تعيين الاسم الخاص الذي يتوافق مع مواصفات EXT_mesh_features
-// يتم التعرف على التنسيق _FEATURE_ID_<n> بواسطة مصدر glTF
+// Set the special attribute name that conforms to EXT_mesh_features specification
+// The format _FEATURE_ID_<n> is recognized by the glTF exporter
 featureId.Name = "_FEATURE_ID_0";
 
-// حفظ الشبكة في ملف glTF ثنائي (GLB)
-// سيتولى المصدر إنشاء بيانات ملحق EXT_mesh_features تلقائيًا
-// باستخدام مسار نسبي لملف الإخراج
-(new Scene(mesh)).Save("mesh_feature.glb");
-```
+// Save the mesh to a glTF Binary (GLB) file
+// The exporter will automatically generate the EXT_mesh_features extension data
+new Scene(mesh).Save("mesh_feature.glb");
+{{< /highlight >}}
 
-## المفاهيم الرئيسية
+يعلن ملف GLB المصدَّر في كتلة JSON الخاصة به `"extensionsUsed" : ["EXT_mesh_features"]` ويخزن معرفات الميزات، مما يتيح للأدوات الداعمة لـ glTF تجميع هندسة الشبكة حسب الميزة.
 
-### إنشاء شبكة
-- يمثل `Mesh` فئة هندسة شبكة مضلعية
-- تحدد نقاط التحكم رؤوس الشبكة
-- تنشئ طريقة `CreatePolygon` أوجهًا مثلثية بين نقاط التحكم
+## المفاهيم الأساسية
+
+### إنشاء الشبكة
+- يمثل الصف `Mesh` هندسة شبكة مضلعة
+- نقاط التحقق تحدد رؤوس الشبكة
+- ينشئ الأسلوب `CreatePolygon` وجوه مثلثية بين نقاط التحقق
 
 ### معرفات الميزات
-- تسمح معرفات الميزات بتجميع الهندسة داخل شبكة
-- يتم تنفيذها من خلال `VertexElementUserData` باتفاقية تسمية خاصة
-- يشير `_FEATURE_ID_0` إلى أنه تيار لمعرفات الميزات
-- يمكن إنشاء عدة تيارات لمعرفات الميزات بفهارس متزايدة
+- تتيح معرفات الميزات تجميع الهندسة داخل الشبكة
+- تُنفَّذ عبر `VertexElementUserData` مع اتفاقية تسمية خاصة
+- `_FEATURE_ID_0` يشير إلى أن هذا تدفق معرفات ميزات
+- يمكن إنشاء تدفقات متعددة بفهارس متزايدة
 
-### تعيين البيانات
-- يتم تخزين معرفات الميزات كقيم عائمة
-- تحصل كل نقطة تحكم على قيمة معرف ميزة مقابلة
-- في هذا المثال، نستخدم معرفي ميزة متميزين: 0 و 1
+### إسناد البيانات
+- تُخزَّن معرفات الميزات كقيم float
+- لكل نقطة تحقق قيمة معرف ميزة مقابلة
+- في هذا المثال نستخدم معرفي ميزتين مختلفين: 0 و 1
 
 ### تصدير الملف
-- يؤدي الحفظ بتنسيق GLB إلى الحفاظ على جميع الميزات بما في ذلك EXT_mesh_features
-- تتعامل Aspose.3D تلقائيًا مع إنشاء الملحق
-- يحتوي الملف الناتج على بيانات وصفية حول ميزات الشبكة
-- يجعل استخدام المسارات النسبية الكود أكثر قابلية للنقل وأسهل في التشغيل في بيئات مختلفة
+- الحفظ بصيغة GLB يحفظ كل الميزات بما في ذلك EXT_mesh_features
+- يتعامل Aspose.3D تلقائياً مع توليد بيانات الامتداد
+- الملف الناتج يحتوي بيانات وصفية عن ميزات الشبكة
 
-يوضح هذا المثال كيفية استخدام Aspose.3D لإنشاء ملفات glTF التي تستخدم ملحق EXT_mesh_features لتمثيل متقدم للبيانات ثلاثية الأبعاد.
+يوضح هذا المثال كيف يمكن لـ Aspose.3D إنشاء ملفات glTF تستخدم امتداد EXT_mesh_features لتمثيل بيانات ثلاثية الأبعاد متقدم.

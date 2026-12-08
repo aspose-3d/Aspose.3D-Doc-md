@@ -1,90 +1,91 @@
 ---
-title: Exemple de fonctionnalités de maillage glTF
+title: "Exemple mesh-features glTF"
 type: docs
-linkTitle: Caractéristiques des maillages glTF
-description: Cette page de documentation montre comment créer un fichier glTF avec EXT_mesh_features en utilisant Aspose.3D pour .NET.
+linkTitle: "Mesh-features glTF"
+description: "Cette page montre comment créer un fichier glTF avec EXT_mesh_features en utilisant Aspose.3D for .NET."
 weight: 10
+url: /fr/net/gltf-mesh-features/
 ---
 
-# Création de fichiers glTF avec EXT_mesh_features
+# Créer des fichiers glTF avec EXT_mesh_features
 
 Cet exemple montre comment créer un fichier glTF avec l'extension EXT_mesh_features en utilisant l'API Aspose.3D.
 
 ## Explication du code
 
-Le code C# suivant crée un maillage avec des points de contrôle et des polygones, puis ajoute des ID de fonctionnalité aux points de contrôle avant d'enregistrer dans un fichier glTF
+Le code C# suivant crée un maillage avec points de contrôle et polygones, puis ajoute des identifiants de caractéristiques aux points de contrôle avant d'enregistrer en fichier glTF :
 
-```csharp
-// Cet exemple créera un fichier glTF avec EXT_mesh_features
-// Tout d'abord, nous créons un maillage
+{{< highlight "csharp" >}}
+// This sample will create a glTF file with EXT_mesh_features
+// First we create a mesh
 var mesh = new Mesh();
 
-// Ajouter des points de contrôle (sommets) au maillage
-// Le premier ensemble de quatre points crée un carré dans le plan XY à y=1
+// Add control points (vertices) to the mesh
+// The first set of four points creates a square in the XY plane at y=1
 mesh.ControlPoints.Add(new Vector4(0, 1, 0));  // Point 0
 mesh.ControlPoints.Add(new Vector4(2, 1, 0));  // Point 1
 mesh.ControlPoints.Add(new Vector4(2, 2, 0));  // Point 2
 mesh.ControlPoints.Add(new Vector4(1, 2, 0));  // Point 3
 
-// Le deuxième ensemble de quatre points crée un autre carré dans le plan XY à y=0
+// The second set of four points creates another square in the XY plane at y=0
 mesh.ControlPoints.Add(new Vector4(3, 0, 0));  // Point 4
 mesh.ControlPoints.Add(new Vector4(4, 0, 0));  // Point 5
 mesh.ControlPoints.Add(new Vector4(4, 1, 0));  // Point 6
 mesh.ControlPoints.Add(new Vector4(3, 1, 0));  // Point 7
 
-// Créer des faces triangulaires (polygones) à partir des points de contrôle
-// Le premier carré (points 0-3) est divisé en deux triangles
+// Create triangular faces (polygons) from the control points
+// First square (points 0-3) is divided into two triangles
 mesh.CreatePolygon(0, 1, 2);  // Triangle 0-1-2
 mesh.CreatePolygon(0, 2, 3);  // Triangle 0-2-3
 
-// Le deuxième carré (points 4-7) est également divisé en deux triangles
+// Second square (points 4-7) is also divided into two triangles
 mesh.CreatePolygon(4, 5, 6);  // Triangle 4-5-6
 mesh.CreatePolygon(4, 6, 7);  // Triangle 4-6-7
 
-// Ensuite, nous créons un élément de données utilisateur pour stocker les ID de fonctionnalité
-// Cela associera les ID de fonctionnalité aux points de contrôle
+// Then we create a user data element to store feature IDs
+// This will associate feature IDs with control points
 var featureId = (VertexElementUserData)mesh.CreateElement(
-    VertexElementType.UserData,  // Type d'élément
-    MappingMode.ControlPoint,   // Appliquer aux points de contrôle
-    ReferenceMode.Direct        // Mapping direct (non indexé)
+    VertexElementType.UserData,  // Element type
+    MappingMode.ControlPoint,    // Apply to control points
+    ReferenceMode.Direct         // Direct mapping (not indexed)
 );
 
-// Attribuer des ID de fonctionnalité à chaque point de contrôle
-// Les quatre premiers points obtiennent l'ID 0, les quatre suivants obtiennent l'ID 1
+// Assign feature IDs to each control point
+// First four points get ID 0, next four get ID 1
 featureId.Data = new float[] { 0, 0, 0, 0, 1, 1, 1, 1 };
 
-// Définir le nom d'attribut spécial qui conforme à la spécification EXT_mesh_features
-// Le format _FEATURE_ID_<n> est reconnu par l'exportateur glTF
+// Set the special attribute name that conforms to EXT_mesh_features specification
+// The format _FEATURE_ID_<n> is recognized by the glTF exporter
 featureId.Name = "_FEATURE_ID_0";
 
-// Enregistrer le maillage dans un fichier glTF binaire (GLB)
-// L'exportateur générera automatiquement les données d'extension EXT_mesh_features
-// Utiliser un chemin d'accès relatif pour le fichier de sortie
-(new Scene(mesh)).Save("mesh_feature.glb");
-```
+// Save the mesh to a glTF Binary (GLB) file
+// The exporter will automatically generate the EXT_mesh_features extension data
+new Scene(mesh).Save("mesh_feature.glb");
+{{< /highlight >}}
+
+Le GLB exporté déclare dans son morceau JSON `"extensionsUsed" : ["EXT_mesh_features"]` et stocke les identifiants de caractéristiques, permettant aux outils compatibles glTF de regrouper la géométrie du maillage par caractéristique.
 
 ## Concepts clés
 
-### Création de maillage
+### Création du maillage
 - La classe `Mesh` représente une géométrie de maillage polygonal
 - Les points de contrôle définissent les sommets du maillage
 - La méthode `CreatePolygon` crée des faces triangulaires entre les points de contrôle
 
-### ID de fonctionnalité
-- Les ID de fonctionnalité permettent de regrouper la géométrie au sein d'un maillage
+### Identifiants de caractéristiques
+- Les identifiants de caractéristiques permettent de regrouper la géométrie au sein d'un maillage
 - Implémentés via `VertexElementUserData` avec une convention de nommage spéciale
-- `_FEATURE_ID_0` indique qu'il s'agit d'un flux d'ID de fonctionnalité
-- Plusieurs flux d'ID de fonctionnalité peuvent être créés avec des indices croissants
+- `_FEATURE_ID_0` indique qu'il s'agit d'un flux d'identifiants de caractéristiques
+- Plusieurs flux d'identifiants peuvent être créés avec des indices croissants
 
-### Attribution de données
-- Les ID de fonctionnalité sont stockés sous forme de valeurs flottantes
-- Chaque point de contrôle reçoit une valeur d'ID de fonctionnalité correspondante
-- Dans cet exemple, nous utilisons deux ID de fonctionnalité distincts 0 et 1
+### Affectation des données
+- Les identifiants de caractéristiques sont stockés en valeurs float
+- Chaque point de contrôle reçoit une valeur d'identifiant de caractéristique correspondante
+- Dans cet exemple, deux identifiants distincts sont utilisés : 0 et 1
 
-### Exportation de fichier
-- L'enregistrement au format GLB préserve toutes les fonctionnalités, y compris EXT_mesh_features
+### Export du fichier
+- L'enregistrement au format GLB préserve toutes les caractéristiques, y compris EXT_mesh_features
 - Aspose.3D gère automatiquement la génération de l'extension
-- Le fichier résultant contient des métadonnées sur les fonctionnalités du maillage
-- L'utilisation de chemins d'accès relatifs rend le code plus portable et plus facile à exécuter dans différents environnements
+- Le fichier résultant contient des métadonnées sur les caractéristiques du maillage
 
-Cet exemple montre comment Aspose.3D peut être utilisé pour créer des fichiers glTF qui utilisent l'extension EXT_mesh_features pour une représentation avancée des données 3D.
+Cet exemple montre comment Aspose.3D peut créer des fichiers glTF utilisant l'extension EXT_mesh_features pour une représentation 3D avancée des données.
