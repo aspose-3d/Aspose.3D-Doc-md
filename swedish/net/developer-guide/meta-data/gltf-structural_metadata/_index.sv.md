@@ -1,71 +1,86 @@
 ---
-title: glTF Strukturmetadataexempel
+title: "Exempel på glTF-strukturerade metadata"
 type: docs
-linkTitle: glTF Strukturmetadata
-description: "Denna dokumentationssida visar hur man läser strukturell metadata från en glTF-fil med Aspose.3D för .NET."
+linkTitle: "glTF-strukturerade metadata"
+description: "Denna dokumentationssida visar hur man läser strukturerade metadata från en glTF-fil med Aspose.3D for .NET."
 weight: 11
+url: /sv/net/gltf-structural-metadata/
 ---
 
-# Läsa strukturell metadata från glTF-filer
+# Läsa strukturerade metadata från glTF-filer
 
-Detta exempel visar hur man läser strukturell metadata från en glTF-fil som innehåller EXT_structural_metadata-tillägget med Aspose.3D API.
+Detta exempel visar hur man läser strukturerade metadata från en glTF-fil som innehåller tillägget EXT_structural_metadata med Aspose.3D-API:et.
 
-## Code Explanation
+## Kodförklaring
 
-Följande C#-kod laddar en glTF-scen med strukturell metadata, och läser och visar information om egenskapstabeller och deras egenskaper:
+Följande C#-kod läser in en glTF-scen med strukturerade metadata och läser sedan och visar information om egenskapstabellerna och deras egenskaper:
 
-```csharp
-// Ladda glTF-scen med EXT_structural_metadata från fil
-var scene = Scene.FromFile("ComplexType.gltf");
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Formats.GLTF;
 
-// Ladda strukturell metadata från scen
+// Load glTF scene with EXT_structural_metadata from file
+var scene = Scene.FromFile("ComplexTypes.gltf");
+
+// Load structural metadata from scene
 var metadata = StructuralMetadata.From(scene);
-Console.WriteLine("Dumping strukturell metadata från input glTF-fil:");
+Console.WriteLine("Dumping structural metadata from input glTF file:");
 
-// Iterera genom alla egenskapstabeller i metadata
+// Iterate through all property tables in the metadata
 foreach (var propTable in metadata.PropertyTables)
 {
-    // Hämta meta klassen för egenskapstabellen
-    Console.WriteLine($"Egenskapstabell {propTable.Name}, typnamn : {propTable.MetaClass.Name}");
+    // Get the meta class of the property table
+    Console.WriteLine($"Property Table {propTable.Name}, type name : {propTable.MetaClass.Name}");
 
-    // Iterera genom alla egenskaper definierade i meta klassen
+    // Iterate through all properties defined in the meta class
     foreach (var propertyDefinition in propTable.MetaClass.Properties)
     {
-        // Hämta egenskapdata definierad i EXT_structural_metadata
-        object property = propTable.Values[propertyDefinition.Name];
-        
-        // Dumpa egenskapnamn, typ och värde
+        // Get the property data defined in EXT_structural_metadata
+        object property = propTable.Values.ContainsKey(propertyDefinition.Name)
+            ? propTable.Values[propertyDefinition.Name] : null;
+
+        // Dump the property name, type and value
         Console.WriteLine($"{propertyDefinition.Name} : {propertyDefinition.Type} = {property}");
     }
 }
+{{< /highlight >}}
+
+För sampeln `ComplexTypes.gltf` — som övar extensionens array-, bool-, sträng- och enum-egenskapstyper — skriver detta ut:
+
+```
+Property Table Example property table, type name : exampleMetadataClass
+example_variable_length_ARRAY_normalized_UINT8 : System.Byte[] = System.Byte[][]
+example_fixed_length_ARRAY_BOOLEAN : System.Boolean[] = System.Boolean[][]
+example_variable_length_ARRAY_STRING : System.String[] = System.String[][]
+example_fixed_length_ARRAY_ENUM : System.Enum[] = Aspose.ThreeD.Formats.GLTF.StructuralMetadata+EnumValue[][]
 ```
 
-## Key Concepts
+## Nyckelkoncept
 
-### Strukturell Metadata
-- Klassen `StructuralMetadata` ger tillgång till metadata definierad i EXT_structural_metadata-tillägget
-- Detta tillägg tillåter lagring av semantisk information om 3D-objekt
-- Metadata kan inkludera egenskapstabeller som definierar attribut för objekt i scenen
+### Strukturerade metadata
+- Klassen `StructuralMetadata` (i `Aspose.ThreeD.Formats.GLTF`) ger tillgång till metadata definierade av tillägget EXT_structural_metadata
+- `StructuralMetadata.From(scene)` läser tilläggets data som bifogats en inläst scen; `Attach(scene)` skriver tillbaka den
+- Tillägget exponerar också filens schemadictionary `Classes` och `Enums`
 
 ### Egenskapstabeller
 - Representerade av klassen `PropertyTable`
 - Varje tabell har:
   - Ett namn
-  - En meta klass som definierar strukturen
-  - Värden som innehåller faktiska egenskapdata
+  - En metaklass som definierar strukturen
+  - En `Values`-ordlista som innehåller faktiska egenskapsdata
 
-### Meta Klasser
-- Definierade av klassen `MetaClass`
-- Beskriver strukturen för en egenskapstabell
-- Innehåller en samling av egenskapdefinitioner
+### Metaklasser
+- Definierade av klassen `ClassType`
+- Beskriver strukturen på en egenskapstabell
+- Innehåller en samling egenskapsdefinitioner
 - Varje definition specificerar:
-  - Namn på egenskapen
-  - Typ av egenskapen
+  - Egenskapens namn
+  - Egenskapens typ
   - Andra metadataattribut
 
 ### Egenskapsåtkomst
-- Egenskaper nås genom `Values`-ordboken för en egenskapstabell
-- Nyckeln är egenskapnamnet som definierats i meta klassen
-- Värden konverteras automatiskt till lämpliga typer när det är möjligt
+- Egenskaper nås via en egenskapstabells `Values`-ordlista
+- Nyckeln är egenskapsnamnet definierat i metaklassen
+- Värden levereras som typiserade arrayer (byte, bool, string, enum) för array-typade egenskaper
 
-Detta exempel visar hur Aspose.3D kan användas för att läsa och bearbeta strukturell metadata från glTF-filer, vilket gör det möjligt för utvecklare att få tillgång till rik semantisk information som lagras tillsammans med 3D-geometri.
+Detta exempel visar hur Aspose.3D kan läsa och bearbeta strukturerade metadata från glTF-filer, vilket låter utvecklare komma åt rik semantisk information som lagras tillsammans med 3D-geometrin.

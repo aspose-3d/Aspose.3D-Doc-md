@@ -2,70 +2,85 @@
 title: "Esempio di metadati strutturali glTF"
 type: docs
 linkTitle: "Metadati strutturali glTF"
-description: "Questa pagina della documentazione dimostra come leggere i metadati strutturali da un file glTF utilizzando Aspose.3D for .NET."
+description: "Questa pagina mostra come leggere metadati strutturali da un file glTF con Aspose.3D for .NET."
 weight: 11
+url: /it/net/gltf-structural-metadata/
 ---
 
-# Lettura dei metadati strutturali dai file glTF
+# Leggere metadati strutturali dai file glTF
 
-Questo esempio dimostra come leggere i metadati strutturali da un file glTF che contiene l'estensione EXT_structural_metadata utilizzando l'API Aspose.3D.
+Questo esempio mostra come leggere metadati strutturali da un file glTF contenente l'estensione EXT_structural_metadata usando l'API Aspose.3D.
 
 ## Spiegazione del codice
 
-Il seguente codice C# carica una scena glTF con metadati strutturali, quindi legge e visualizza informazioni sulle tabelle delle proprietà e le loro proprietà:
+Il seguente codice C# carica una scena glTF con metadati strutturali, poi legge e visualizza informazioni sulle tabelle delle proprietà e sulle loro proprietà:
 
-```csharp
-// Carica la scena glTF con EXT_structural_metadata dal file
-var scene = Scene.FromFile("ComplexType.gltf");
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Formats.GLTF;
 
-// Carica i metadati strutturali dalla scena
+// Load glTF scene with EXT_structural_metadata from file
+var scene = Scene.FromFile("ComplexTypes.gltf");
+
+// Load structural metadata from scene
 var metadata = StructuralMetadata.From(scene);
-Console.WriteLine("Visualizzazione dei metadati strutturali dal file glTF di input:");
+Console.WriteLine("Dumping structural metadata from input glTF file:");
 
-// Itera attraverso tutte le tabelle delle proprietà nei metadati
+// Iterate through all property tables in the metadata
 foreach (var propTable in metadata.PropertyTables)
 {
-    // Ottiene la classe meta della tabella delle proprietà
-    Console.WriteLine($"Tabella delle proprietà {propTable.Name}, nome del tipo : {propTable.MetaClass.Name}");
+    // Get the meta class of the property table
+    Console.WriteLine($"Property Table {propTable.Name}, type name : {propTable.MetaClass.Name}");
 
-    // Itera attraverso tutte le proprietà definite nella classe meta
+    // Iterate through all properties defined in the meta class
     foreach (var propertyDefinition in propTable.MetaClass.Properties)
     {
-        // Ottiene i dati della proprietà definiti in EXT_structural_metadata
-        object property = propTable.Values[propertyDefinition.Name];
-        
-        // Visualizza il nome, il tipo e il valore della proprietà
+        // Get the property data defined in EXT_structural_metadata
+        object property = propTable.Values.ContainsKey(propertyDefinition.Name)
+            ? propTable.Values[propertyDefinition.Name] : null;
+
+        // Dump the property name, type and value
         Console.WriteLine($"{propertyDefinition.Name} : {propertyDefinition.Type} = {property}");
     }
 }
+{{< /highlight >}}
+
+Per il campione `ComplexTypes.gltf` — che esercita i tipi di proprietà array, booleano, stringa ed enum dell'estensione — stampa:
+
+```
+Property Table Example property table, type name : exampleMetadataClass
+example_variable_length_ARRAY_normalized_UINT8 : System.Byte[] = System.Byte[][]
+example_fixed_length_ARRAY_BOOLEAN : System.Boolean[] = System.Boolean[][]
+example_variable_length_ARRAY_STRING : System.String[] = System.String[][]
+example_fixed_length_ARRAY_ENUM : System.Enum[] = Aspose.ThreeD.Formats.GLTF.StructuralMetadata+EnumValue[][]
 ```
 
 ## Concetti chiave
 
 ### Metadati strutturali
-- La classe `StructuralMetadata` fornisce l'accesso ai metadati definiti nell'estensione EXT_structural_metadata
-- Questa estensione permette di memorizzare informazioni semantiche sugli oggetti 3D
-- I metadati possono includere tabelle delle proprietà che definiscono attributi per gli oggetti nella scena
+- La classe `StructuralMetadata` (in `Aspose.ThreeD.Formats.GLTF`) dà accesso ai metadati definiti dall'estensione EXT_structural_metadata
+- `StructuralMetadata.From(scene)` legge i dati dell'estensione allegati a una scena caricata; `Attach(scene)` li riscrive
+- L'estensione espone anche i dizionari di schema `Classes` e `Enums` del file
 
 ### Tabelle delle proprietà
 - Rappresentate dalla classe `PropertyTable`
 - Ogni tabella ha:
   - Un nome
-  - Una classe meta che definisce la struttura
-  - Valori che contengono i dati effettivi delle proprietà
+  - Una meta-classe che definisce la struttura
+  - Un dizionario `Values` contenente i dati delle proprietà effettivi
 
-### Classi meta
-- Definite dalla classe `MetaClass`
+### Meta-classi
+- Definite dalla classe `ClassType`
 - Descrivono la struttura di una tabella delle proprietà
-- Contengono una raccolta di definizioni delle proprietà
+- Contengono una collezione di definizioni di proprietà
 - Ogni definizione specifica:
-  - Nome della proprietà
-  - Tipo della proprietà
+  - Il nome della proprietà
+  - Il tipo della proprietà
   - Altri attributi dei metadati
 
 ### Accesso alle proprietà
-- Le proprietà sono accessibili tramite il dizionario `Values` di una tabella delle proprietà
-- La chiave è il nome della proprietà così come definito nella classe meta
-- I valori vengono automaticamente convertiti nel tipo appropriato quando possibile
+- Le proprietà si accedono tramite il dizionario `Values` di una tabella delle proprietà
+- La chiave è il nome della proprietà definito nella meta-classe
+- I valori sono consegnati come array tipizzati (byte, bool, string, enum) per le proprietà di tipo array
 
-Questo esempio dimostra come Aspose.3D può essere utilizzato per leggere e processare i metadati strutturali dai file glTF, permettendo agli sviluppatori di accedere a informazioni semantiche ricche memorizzate insieme alla geometria 3D.
+Questo esempio mostra come Aspose.3D può leggere ed elaborare metadati strutturali dai file glTF, permettendo agli sviluppatori di accedere a ricche informazioni semantiche memorizzate insieme alla geometria 3D.

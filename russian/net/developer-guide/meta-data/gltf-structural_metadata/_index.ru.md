@@ -1,61 +1,76 @@
 ---
-title: Пример структурных метаданных glTF
+title: "Пример структурных метаданных glTF"
 type: docs
-linkTitle: Структурные метаданные glTF
-description: Эта страница документации демонстрирует, как читать структурные метаданные из файла glTF с помощью Aspose.3D для .NET.
+linkTitle: "Структурные метаданные glTF"
+description: "Эта страница демонстрирует, как читать структурные метаданные из glTF-файла с помощью Aspose.3D for .NET."
 weight: 11
+url: /ru/net/gltf-structural-metadata/
 ---
 
-# Чтение структурных метаданных из файлов glTF
+# Чтение структурных метаданных из glTF-файлов
 
-Этот пример демонстрирует, как читать структурные метаданные из файла glTF, содержащего расширение EXT_structural_metadata, с помощью API Aspose.3D.
+Этот пример демонстрирует, как читать структурные метаданные из glTF-файла, содержащего расширение EXT_structural_metadata, с помощью API Aspose.3D.
 
-## Объяснение кода
+## Пояснение кода
 
-Следующий код на C# загружает сцену glTF с структурными метаданными, затем считывает и отображает информацию о таблицах свойств и их свойствах:
+Следующий код C# загружает glTF-сцену со структурными метаданными, затем читает и отображает информацию о таблицах свойств и их свойствах:
 
-```csharp
-// Загрузка сцены glTF с EXT_structural_metadata из файла
-var scene = Scene.FromFile("ComplexType.gltf");
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Formats.GLTF;
 
-// Загрузка структурных метаданных из сцены
+// Load glTF scene with EXT_structural_metadata from file
+var scene = Scene.FromFile("ComplexTypes.gltf");
+
+// Load structural metadata from scene
 var metadata = StructuralMetadata.From(scene);
-Console.WriteLine("Вывод структурных метаданных из входного файла glTF:");
+Console.WriteLine("Dumping structural metadata from input glTF file:");
 
-// Итерация по всем таблицам свойств в метаданных
+// Iterate through all property tables in the metadata
 foreach (var propTable in metadata.PropertyTables)
 {
-    // Получение метакласса таблицы свойств
-    Console.WriteLine($"Таблица свойств {propTable.Name}, имя типа : {propTable.MetaClass.Name}");
+    // Get the meta class of the property table
+    Console.WriteLine($"Property Table {propTable.Name}, type name : {propTable.MetaClass.Name}");
 
-    // Итерация по всем свойствам, определенным в метаклассе
+    // Iterate through all properties defined in the meta class
     foreach (var propertyDefinition in propTable.MetaClass.Properties)
     {
-        // Получение данных свойства, определенных в EXT_structural_metadata
-        object property = propTable.Values[propertyDefinition.Name];
-        
-        // Вывод имени свойства, типа и значения
+        // Get the property data defined in EXT_structural_metadata
+        object property = propTable.Values.ContainsKey(propertyDefinition.Name)
+            ? propTable.Values[propertyDefinition.Name] : null;
+
+        // Dump the property name, type and value
         Console.WriteLine($"{propertyDefinition.Name} : {propertyDefinition.Type} = {property}");
     }
 }
+{{< /highlight >}}
+
+Для образца `ComplexTypes.gltf` — использующего типы свойств массив, логическое значение, строку и перечисление расширения — вывод такой:
+
+```
+Property Table Example property table, type name : exampleMetadataClass
+example_variable_length_ARRAY_normalized_UINT8 : System.Byte[] = System.Byte[][]
+example_fixed_length_ARRAY_BOOLEAN : System.Boolean[] = System.Boolean[][]
+example_variable_length_ARRAY_STRING : System.String[] = System.String[][]
+example_fixed_length_ARRAY_ENUM : System.Enum[] = Aspose.ThreeD.Formats.GLTF.StructuralMetadata+EnumValue[][]
 ```
 
 ## Ключевые понятия
 
 ### Структурные метаданные
-- Класс `StructuralMetadata` предоставляет доступ к метаданным, определенным в расширении EXT_structural_metadata
-- Это расширение позволяет хранить семантическую информацию о 3D-объектах
-- Метаданные могут включать таблицы свойств, которые определяют атрибуты для объектов в сцене
+- Класс `StructuralMetadata` (в `Aspose.ThreeD.Formats.GLTF`) даёт доступ к метаданным, определённым расширением EXT_structural_metadata
+- `StructuralMetadata.From(scene)` читает данные расширения, прикреплённые к загруженной сцене; `Attach(scene)` записывает их обратно
+- Расширение также раскрывает схемы `Classes` и `Enums` файла
 
 ### Таблицы свойств
 - Представлены классом `PropertyTable`
 - Каждая таблица имеет:
   - Имя
-  - Метакласс, определяющий структуру
-  - Значения, содержащие фактические данные свойств
+  - Мета-класс, определяющий структуру
+  - Словарь `Values`, содержащий фактические данные свойств
 
-### Метаклассы
-- Определены классом `MetaClass`
+### Мета-классы
+- Определяются классом `ClassType`
 - Описывают структуру таблицы свойств
 - Содержат коллекцию определений свойств
 - Каждое определение указывает:
@@ -64,8 +79,8 @@ foreach (var propTable in metadata.PropertyTables)
   - Другие атрибуты метаданных
 
 ### Доступ к свойствам
-- Свойствам можно получить доступ через словарь `Values` таблицы свойств
-- Ключом является имя свойства, определенное в метаклассе
-- Значения автоматически преобразуются в соответствующие типы, когда это возможно
+- Свойства доступны через словарь `Values` таблицы свойств
+- Ключ — имя свойства, определённое в мета-классе
+- Значения доставляются как типизированные массивы (byte, bool, string, enum) для свойств-массивов
 
-Этот пример демонстрирует, как Aspose.3D можно использовать для чтения и обработки структурных метаданных из файлов glTF, позволяя разработчикам получать доступ к богатой семантической информации, хранящейся наряду с 3D-геометрией.
+Этот пример показывает, как Aspose.3D может читать и обрабатывать структурные метаданные из glTF-файлов, позволяя разработчикам получать доступ к богатой семантической информации, хранящейся вместе с 3D-геометрией.

@@ -1,71 +1,86 @@
 ---
-title: glTF Yapısal Meta Veri Örneği
+title: "glTF yapısal meta veri örneği"
 type: docs
-linkTitle: glTF Yapısal Meta Veri
-description: Bu doküman sayfası, Aspose.3D for .NET kullanarak bir glTF dosyasından yapısal meta verileri nasıl okunacağını göstermektedir.
+linkTitle: "glTF yapısal meta veri"
+description: "Bu belgelendirme sayfası, Aspose.3D for .NET ile bir glTF dosyasından yapısal meta verileri okumayı gösterir."
 weight: 11
+url: /tr/net/gltf-structural-metadata/
 ---
 
-# glTF Dosyalarından Yapısal Meta Verileri Okuma
+# glTF dosyalarından yapısal meta verileri okuma
 
-Bu örnek, Aspose.3D API'si kullanarak yapısal meta verileri, EXT_structural_metadata uzantısını içeren bir glTF dosyasından nasıl okunacağını göstermektedir.
+Bu örnek, Aspose.3D API'sini kullanarak EXT_structural_metadata uzantısını içeren bir glTF dosyasından yapısal meta verileri okumayı gösterir.
 
-## Kod Açıklaması
+## Kod açıklaması
 
-Aşağıdaki C# kodu, yapısal meta verilerle bir glTF sahnesini yükler, ardından özellik tabloları ve özellikleri hakkında bilgileri okur ve görüntüler:
+Aşağıdaki C# kodu, yapısal meta verilerle bir glTF sahnesi yükler, sonra özellik tabloları ve bunların özellikleri hakkındaki bilgileri okur ve görüntüler:
 
-```csharp
-// Dosyadan EXT_structural_metadata ile glTF sahnesini yükle
-var scene = Scene.FromFile("ComplexType.gltf");
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Formats.GLTF;
 
-// Sahneden yapısal meta verileri yükle
+// Load glTF scene with EXT_structural_metadata from file
+var scene = Scene.FromFile("ComplexTypes.gltf");
+
+// Load structural metadata from scene
 var metadata = StructuralMetadata.From(scene);
-Console.WriteLine("Girdi glTF dosyasından yapısal meta verileri dökümü:");
+Console.WriteLine("Dumping structural metadata from input glTF file:");
 
-// Meta verilerdeki tüm özellik tablolarını yinele
+// Iterate through all property tables in the metadata
 foreach (var propTable in metadata.PropertyTables)
 {
-    // Özellik tablosunun meta sınıfını al
-    Console.WriteLine($"Özellik Tablosu {propTable.Name}, tür adı : {propTable.MetaClass.Name}");
+    // Get the meta class of the property table
+    Console.WriteLine($"Property Table {propTable.Name}, type name : {propTable.MetaClass.Name}");
 
-    // Meta sınıfta tanımlanan tüm özellikleri yinele
+    // Iterate through all properties defined in the meta class
     foreach (var propertyDefinition in propTable.MetaClass.Properties)
     {
-        // EXT_structural_metadata'da tanımlanan özellik verisini al
-        object property = propTable.Values[propertyDefinition.Name];
-        
-        // Özelliğin adı, türü ve değerini dök
+        // Get the property data defined in EXT_structural_metadata
+        object property = propTable.Values.ContainsKey(propertyDefinition.Name)
+            ? propTable.Values[propertyDefinition.Name] : null;
+
+        // Dump the property name, type and value
         Console.WriteLine($"{propertyDefinition.Name} : {propertyDefinition.Type} = {property}");
     }
 }
+{{< /highlight >}}
+
+Uzantının dizi, boole, dize ve enum özellik türlerini kullanan `ComplexTypes.gltf` örneği için bu şunu yazdırır:
+
+```
+Property Table Example property table, type name : exampleMetadataClass
+example_variable_length_ARRAY_normalized_UINT8 : System.Byte[] = System.Byte[][]
+example_fixed_length_ARRAY_BOOLEAN : System.Boolean[] = System.Boolean[][]
+example_variable_length_ARRAY_STRING : System.String[] = System.String[][]
+example_fixed_length_ARRAY_ENUM : System.Enum[] = Aspose.ThreeD.Formats.GLTF.StructuralMetadata+EnumValue[][]
 ```
 
-## Temel Kavramlar
+## Temel kavramlar
 
-### Yapısal Meta Veri
-- `StructuralMetadata` sınıfı, EXT_structural_metadata uzantısında tanımlanan meta verilere erişim sağlar
-- Bu uzantı, 3D nesneler hakkında semantik bilgi depolamaya olanak tanır
-- Meta veri, sahnedeki nesneler için nitelikleri tanımlayan özellik tablolarını içerebilir
+### Yapısal meta veriler
+- `StructuralMetadata` sınıfı (`Aspose.ThreeD.Formats.GLTF` içinde), EXT_structural_metadata uzantısıyla tanımlanan meta verilere erişim sağlar
+- `StructuralMetadata.From(scene)`, yüklenmiş bir sahneye eklenen uzantı verilerini okur; `Attach(scene)` geri yazar
+- Uzantı ayrıca dosyanın `Classes` ve `Enums` şema sözlüklerini ortaya koyar
 
-### Özellik Tabloları
-- `PropertyTable` sınıfı tarafından temsil edilir
-- Her tabloda şunlar bulunur:
+### Özellik tabloları
+- `PropertyTable` sınıfıyla temsil edilir
+- Her tabloda şunlar vardır:
   - Bir ad
   - Yapıyı tanımlayan bir meta sınıf
-  - Gerçek özellik verilerini içeren değerler
+  - Gerçek özellik verilerini içeren bir `Values` sözlüğü
 
-### Meta Sınıflar
-- `MetaClass` sınıfı tarafından tanımlanır
+### Meta sınıflar
+- `ClassType` sınıfıyla tanımlanır
 - Bir özellik tablosunun yapısını tanımlar
-- Özellik tanımlarının bir koleksiyonunu içerir
+- Bir özellik tanımları koleksiyonu içerir
 - Her tanım şunları belirtir:
   - Özelliğin adı
   - Özelliğin türü
-  - Diğer meta veri nitelikleri
+  - Diğer meta veri öznitelikleri
 
-### Özellik Erişimi
-- Özellikler, bir özellik tablosunun `Values` sözlüğü aracılığıyla erişilir
+### Özellik erişimi
+- Özelliklere, bir özellik tablosunun `Values` sözlüğü üzerinden erişilir
 - Anahtar, meta sınıfta tanımlanan özellik adıdır
-- Değerler, mümkün olduğunda uygun türlere otomatik olarak dönüştürülür
+- Dizi tipindeki özellikler için değerler, tip atanmış diziler (byte, bool, string, enum) olarak teslim edilir
 
-Bu örnek, Aspose.3D'nin glTF dosyalarından yapısal meta verileri okumak ve işlemek için nasıl kullanılabileceğini göstermektedir ve geliştiricilerin 3D geometriyle birlikte depolanan zengin semantik bilgilere erişmelerini sağlar.
+Bu örnek, Aspose.3D'nin glTF dosyalarından yapısal meta verileri nasıl okuyup işleyebildiğini gösterir; bu sayede geliştiriciler 3B geometriyle birlikte depolanan zengin semantik bilgilere erişebilir.
