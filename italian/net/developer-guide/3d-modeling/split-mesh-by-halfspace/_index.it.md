@@ -1,139 +1,112 @@
 ---
-title: "Come dividere una mesh per HalfSpace in Aspose.3D"
+title: "Come dividere una mesh con HalfSpace in Aspose.3D"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
-description: "Impara come dividere mesh 3D usando piani HalfSpace in Aspose.3D"
+description: "Scopri come dividere mesh 3D utilizzando piani HalfSpace in Aspose.3D"
+url: /it/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# Divisione di Mesh con HalfSpace in Aspose.3D
+# Dividere mesh con HalfSpace in Aspose.3D
 
-Questo tutorial dimostra come utilizzare Aspose.3D per eseguire operazioni di divisione di mesh utilizzando piani HalfSpace. Questa tecnica è utile per estrarre porzioni specifiche di un modello 3D in base a criteri spaziali.
+Questo tutorial mostra come usare Aspose.3D per eseguire operazioni di divisione delle mesh utilizzando piani HalfSpace. Questa tecnica è utile per estrarre parti specifiche di un modello 3D in base a criteri spaziali.
 
-## Comprendere le Operazioni HalfSpace
+## Comprensione delle operazioni HalfSpace
 
-Un HalfSpace rappresenta uno spazio infinito diviso da un piano. Quando combinato con le operazioni booleane di Aspose.3D, consente di estrarre porzioni specifiche di una mesh che esistono su un lato del piano definito.
+Un HalfSpace (semispazio) rappresenta uno spazio infinito diviso da un piano. Combinato con le operazioni booleane di Aspose.3D, permette di estrarre le parti di una mesh che si trovano su un lato del piano definito.
 
-### Concetti Chiave:
-- **HalfSpace**: Rappresenta uno spazio infinito diviso da un piano
-- **Operazioni Booleane**: Utilizzate per estrarre porzioni di mesh relative all'HalfSpace
-- **Equazione del Piano**: Definito come ax + by + cz + d = 0, dove (a,b,c) è il vettore normale
-- **Lato Positivo**: La porzione di spazio dove il vettore normale del piano punta
+### Concetti chiave:
+- **HalfSpace**: rappresenta uno spazio infinito diviso da un piano, definito dalla sua `Normal` (normale) e da una `Position` sul piano
+- **Operazioni booleane**: usate per estrarre le parti della mesh rispetto al HalfSpace
+- **Lato positivo**: la parte dello spazio verso cui punta la normale del piano
 
-## Esempio di Codice: Divisione di una Mesh con HalfSpace
+{{% alert color="primary" %}}
 
-Il seguente codice C# dimostra come creare una semplice mesh a forma di scatola e dividerla utilizzando un piano HalfSpace:
+Le operazioni booleane sono una funzionalità con licenza — senza una licenza valida l'operazione lancia una `TrialException`. Vedi [Licenze](https://docs.aspose.com/3d/net/licensing/).
 
-```csharp
-using System;
+{{% /alert %}}
+
+## Esempio di codice: dividere una mesh con HalfSpace
+
+Il seguente codice C# mostra come creare una semplice mesh a box e dividerla utilizzando un piano HalfSpace:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // Crea una nuova scena 3D
-        Scene scene = new Scene();
-        
-        // Crea una mesh a forma di scatola (dimensioni 2x2x2 per impostazione predefinita)
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // Crea HalfSpace piano di taglio
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // Definisci l'equazione del piano: ax + by + cz + d = 0
-        // Utilizzando il vettore normale che punta nella direzione Z
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // Posiziona l'HalfSpace (crea nodo e trasforma)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // Posiziona a z=0.5
-        
-        // Esegui l'operazione di divisione booleana
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // Aggiungi il risultato alla scena e salva
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("Divisione della mesh utilizzando HalfSpace completata con successo.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
 
-## Spiegazione del Codice
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
 
-### Requisiti del Namespace
-```csharp
-using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // Contiene le classi HalfSpace e BooleanOperator
-using Aspose.ThreeD.Utilities; // Contiene le utility Vector3 e Plane
-```
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
 
-### Creazione della Geometria
-1. **Inizializzazione della Scena**: `Scene scene = new Scene();`
-2. **Creazione della Scatola**: `(new Box()).ToMesh()` crea un cubo standard
-3. **Gerarchia di Nodi**: La mesh viene aggiunta alla scena tramite un nodo figlio
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
 
-### Definizione del Piano di Taglio
-1. **Definizione del Piano**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - Crea un piano XY orizzontale a z=0
-   - Il vettore normale (0,0,1) punta verso l'alto
-
-2. **Posizionamento**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - Sposta il piano di taglio a z=0.5
-   - Influenza quale porzione della mesh viene mantenuta
-
-### Esecuzione dell'Operazione
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- Restituisce la porzione di mesh sul lato positivo del piano
-- Il risultato viene aggiunto nuovamente alla gerarchia di nodi
-
-### Salvataggio del Risultato
-```csharp
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- Formati supportati includono OBJ, STL, FBX, GLTF e altri
-- Viene salvata solo la porzione divisa, non la mesh originale
 
-## Visualizzazione dell'Operazione
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
 
-### Dimensioni Originali della Scatola:
-- Si estende da (-1,-1,-1) a (1,1,1)
-- Centrata sull'origine
+## Spiegazione del codice
 
-### Con Piano a z=0.5:
-- Mantiene la porzione dove z > 0.5 (parte superiore della scatola)
-- Scarta la porzione dove z < 0.5 (parte inferiore)
+### Requisiti dei namespace
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-## Utilizzo Avanzato
+### Definizione del piano di taglio
+1. **Definizione del HalfSpace**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - Il primo parametro è la normale del piano, `(0, 0, 1)` punta verso +Z
+   - Il secondo parametro è un punto sul piano, quindi il piano è `z = 0.5`
+   - Il lato positivo del piano è la regione dove `z > 0.5`
 
-### Ottenere Entrambi i Lati del Taglio
-```csharp
-// Divisione originale (lato positivo)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
+### Esecuzione dell'operazione
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- L'operazione `Sub` con un operando `HalfSpace` restituisce la parte della mesh sul lato positivo del piano
+- Viene restituito solo il frammento mantenuto come nuova mesh, la mesh originale non viene modificata
 
-// Inverti il piano per il lato negativo
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
+### Salvataggio del risultato
+{{< highlight "csharp" >}}
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+{{< /highlight >}}
+- I formati supportati includono OBJ, STL, FBX, glTF e altri
 
-### Regolazione del Piano di Taglio
-```csharp
-// Orientamento diverso - taglio angolato
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
+## Utilizzo avanzato
 
-Questa implementazione dimostra la funzionalità principale delle capacità di divisione della mesh di Aspose.3D utilizzando piani HalfSpace, consentendo l'estrazione precisa della geometria 3D in base a criteri spaziali.
+### Ottenere l'altro lato del taglio
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
+
+### Regolazione del piano di taglio
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
+
+Questa implementazione dimostra la funzionalità principale delle capacità di divisione delle mesh di Aspose.3D utilizzando piani HalfSpace, consentendo l'estrazione precisa della geometria 3D in base a criteri spaziali.

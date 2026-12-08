@@ -1,139 +1,112 @@
 ---
-title: "Wie man ein Mesh durch eine Halbraum in Aspose.3D aufteilt"
+title: "So teilt man ein Mesh mit HalfSpace in Aspose.3D"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
-description: "Erfahren Sie, wie Sie 3D-Meshes mithilfe von Halbraum-Ebenen in Aspose.3D aufteilen"
+description: "Erfahren Sie, wie Sie 3D-Meshes mit HalfSpace-Ebenen in Aspose.3D teilen"
+url: /de/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# Aufteilen von Meshes durch Halbraum in Aspose.3D
+# Meshes mit HalfSpace in Aspose.3D teilen
 
-Dieses Tutorial zeigt, wie Sie Aspose.3D verwenden, um Mesh-Aufteilungsoperationen mit Halbraum-Ebenen durchzuführen. Diese Technik ist nützlich, um bestimmte Abschnitte eines 3D-Modells basierend auf räumlichen Kriterien zu extrahieren.
+Dieses Tutorial zeigt, wie Sie mit Aspose.3D Mesh-Teiloperationen mithilfe von HalfSpace-Ebenen durchführen. Diese Technik ist nützlich, um bestimmte Teile eines 3D-Modells anhand räumlicher Kriterien zu extrahieren.
 
-## Verständnis von Halbraum-Operationen
+## HalfSpace-Operationen verstehen
 
-Ein Halbraum stellt einen unendlichen Raum dar, der durch eine Ebene geteilt wird. In Kombination mit den booleschen Operationen von Aspose.3D ermöglicht es Ihnen, bestimmte Abschnitte eines Meshes zu extrahieren, die sich auf einer Seite der definierten Ebene befinden.
+Ein HalfSpace (Halbraum) stellt einen durch eine Ebene geteilten unendlichen Raum dar. In Kombination mit den booleschen Operationen von Aspose.3D können Sie damit die Teile eines Meshes extrahieren, die auf einer Seite der definierten Ebene liegen.
 
 ### Schlüsselkonzepte:
-- **Halbraum**: Stellt einen unendlichen Raum dar, der durch eine Ebene geteilt wird
-- **Boolesche Operationen**: Werden verwendet, um Mesh-Abschnitte relativ zum Halbraum zu extrahieren
-- **Ebenengleichung**: Definiert als ax + by + cz + d = 0, wobei (a,b,c) der Normalenvektor ist
-- **Positive Seite**: Der Teil des Raums, auf den der Ebenen-Normalenvektor zeigt
+- **HalfSpace**: stellt einen durch eine Ebene geteilten unendlichen Raum dar, definiert durch seine `Normal` (Normale) und eine `Position` auf der Ebene
+- **Boolesche Operationen**: werden verwendet, um Mesh-Teile relativ zum HalfSpace zu extrahieren
+- **Positive Seite**: der Teil des Raums, in den die Ebenennormale zeigt
 
-## Codebeispiel: Aufteilen eines Meshes mit Halbraum
+{{% alert color="primary" %}}
 
-Der folgende C#-Code demonstriert, wie ein einfaches Box-Mesh erstellt und mit einer Halbraum-Ebene aufgeteilt wird:
+Boolesche Operationen sind ein lizenzpflichtiges Feature — ohne gültige Lizenz löst die Operation eine `TrialException` aus. Siehe [Lizenzierung](https://docs.aspose.com/3d/net/licensing/).
 
-```csharp
-using System;
+{{% /alert %}}
+
+## Codebeispiel: Ein Mesh mit HalfSpace teilen
+
+Der folgende C#-Code zeigt, wie man ein einfaches Box-Mesh erstellt und mit einer HalfSpace-Ebene teilt:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // Erstellen einer neuen 3D-Szene
-        Scene scene = new Scene();
-        
-        // Erstellen eines Box-Meshes (Standardmaße 2x2x2)
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // Erstellen eines Halbraum-Schnittbereichs
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // Definieren der Ebenengleichung: ax + by + cz + d = 0
-        // Verwenden eines Normalenvektors, der in Z-Richtung zeigt
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // Positionieren des Halbraums (Erstellen eines Knotens und Transformation)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // Position bei z=0.5
-        
-        // Durchführen der booleschen Aufteilungsoperation
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // Hinzufügen des Ergebnisses zur Szene und Speichern
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("Mesh-Aufteilung mit Halbraum erfolgreich abgeschlossen.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
 
-## Code-Erklärung
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
 
-### Namensraum-Anforderungen
-```csharp
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
+
+## Codeerklärung
+
+### Namespace-Anforderungen
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // Enthält die Klassen HalfSpace und BooleanOperator
-using Aspose.ThreeD.Utilities; // Enthält Vector3- und Plane-Hilfsprogramme
-```
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-### Erstellen der Geometrie
-1. **Szeneninitialisierung**: `Scene scene = new Scene();`
-2. **Box-Erstellung**: `(new Box()).ToMesh()` erstellt einen Standardwürfel
-3. **Knotenhierarchie**: Mesh wird über einen untergeordneten Knoten zur Szene hinzugefügt
-
-### Definieren der Schnittfläche
-1. **Ebenendefinition**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - Erstellt eine horizontale XY-Ebene bei z=0
-   - Normalenvektor (0,0,1) zeigt aufwärts
-
-2. **Positionierung**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - Bewegt die Schnittfläche auf z=0.5
-   - Beeinflusst, welcher Teil des Meshes erhalten bleibt
+### Definieren der Schnittebene
+1. **HalfSpace-Definition**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - Der erste Parameter ist die Ebenennormale, `(0, 0, 1)` zeigt in Richtung +Z
+   - Der zweite Parameter ist ein Punkt auf der Ebene, die Ebene liegt also bei `z = 0.5`
+   - Die positive Seite der Ebene ist der Bereich, wo `z > 0.5` gilt
 
 ### Durchführen der Operation
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- Gibt den Teil des Meshes auf der positiven Seite der Ebene zurück
-- Ergebnis wird wieder in die Knotenhierarchie hinzugefügt
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- Die Operation `Sub` mit einem `HalfSpace`-Operanden gibt den Teil des Meshes auf der positiven Seite der Ebene zurück
+- Nur das behaltene Fragment wird als neues Mesh zurückgegeben, das ursprüngliche Mesh wird nicht verändert
 
 ### Speichern des Ergebnisses
-```csharp
+{{< highlight "csharp" >}}
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- Unterstützte Formate sind OBJ, STL, FBX, GLTF und mehr
-- Nur der aufgeteilte Fragment wird gespeichert, nicht das ursprüngliche Mesh
+{{< /highlight >}}
+- Unterstützte Formate sind unter anderem OBJ, STL, FBX und glTF
 
-## Visualisieren der Operation
+## Erweiterte Verwendung
 
-### Originale Box-Abmessungen:
-- Erstreckt sich von (-1,-1,-1) bis (1,1,1)
-- Zentriert am Ursprung
+### Die andere Seite des Schnitts erhalten
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
 
-### Mit Ebene bei z=0.5:
-- Behält den Bereich bei, bei dem z > 0.5 (oberer Teil der Box)
-- Verwirft den Bereich, bei dem z < 0.5 (unterer Teil)
+### Anpassen der Schnittebene
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
 
-## Erweiterte Nutzung
-
-### Abrufen beider Seiten des Schnitts
-```csharp
-// Ursprünglicher Split (positive Seite)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-
-// Invertieren der Ebene für die negative Seite
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-
-### Anpassen der Schnittfläche
-```csharp
-// Andere Ausrichtung - angewinkelter Schnitt
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
-
-Diese Implementierung demonstriert die Kernfunktionalität der Mesh-Aufteilungsfunktionen von Aspose.3D mit Halbraum-Ebenen und ermöglicht so die präzise Extraktion von 3D-Geometrie basierend auf räumlichen Kriterien.
+Diese Implementierung demonstriert die Kernfunktionalität der Mesh-Teilfähigkeiten von Aspose.3D mithilfe von HalfSpace-Ebenen und ermöglicht die präzise Extraktion von 3D-Geometrie anhand räumlicher Kriterien.

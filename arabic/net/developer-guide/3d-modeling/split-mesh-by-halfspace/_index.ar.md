@@ -2,138 +2,111 @@
 title: "كيفية تقسيم الشبكة باستخدام HalfSpace في Aspose.3D"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
-description: "تعلم كيفية تقسيم الشبكات ثلاثية الأبعاد باستخدام مستويات HalfSpace في Aspose.3D"
+description: "تعلّم كيفية تقسيم الشبكات ثلاثية الأبعاد باستخدام مستويات HalfSpace في Aspose.3D"
+url: /ar/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# تقسيم الشبكات باستخدام مستويات نصف الفضاء في Aspose.3D
+# تقسيم الشبكات باستخدام HalfSpace في Aspose.3D
 
-توضح هذه الدروس كيفية استخدام Aspose.3D لإجراء عمليات تقسيم الشبكة باستخدام مستويات نصف الفضاء. تُعد هذه التقنية مفيدة لاستخراج أجزاء محددة من نموذج ثلاثي الأبعاد بناءً على معايير مكانية.
+توضّح هذه الدورة التدريبية كيفية استخدام Aspose.3D لتنفيذ عمليات تقسيم الشبكات باستخدام مستويات HalfSpace. هذه التقنية مفيدة لاستخراج أجزاء محددة من نموذج ثلاثي الأبعاد بناءً على معايير مكانية.
 
-## فهم عمليات نصف الفضاء
+## فهم عمليات HalfSpace
 
-يمثل نصف الفضاء مساحة لانهائية مقسمة بمستوى. عند دمجها مع عمليات Aspose.3D المنطقية، تسمح لك باستخراج أجزاء محددة من الشبكة موجودة على جانب واحد من المستوى المحدد.
+يمثل HalfSpace (نصف الفضاء) فضاءً لانهائيًا مقسومًا بمستوٍ. وعند دمجه مع العمليات المنطقية (Boolean) في Aspose.3D، يتيح لك استخراج أجزاء الشبكة الموجودة على أحد جانبي المستوى المحدد.
 
-### المفاهيم الرئيسية:
-- **نصف الفضاء**: يمثل مساحة لانهائية مقسمة بمستوى
-- **العمليات المنطقية**: تُستخدم لاستخراج أجزاء الشبكة بالنسبة إلى نصف الفضاء
-- **معادلة المستوى**: معرفة على أنها ax + by + cz + d = 0، حيث (a، b، c) هو متجه الوحدة
-- **الجانب الموجب**: الجزء من الفضاء حيث يشير متجه الوحدة للمستوى
+### المفاهيم الأساسية:
+- **HalfSpace**: يمثل فضاءً لانهائيًا مقسومًا بمستوٍ، ويُعرَّف بواسطة `Normal` (المتجه العمودي) ونقطة `Position` على المستوى
+- **العمليات المنطقية**: تُستخدم لاستخراج أجزاء الشبكة بالنسبة إلى HalfSpace
+- **الجانب الموجب**: جزء الفضاء الذي يشير إليه المتجه العمودي للمستوى
 
-## مثال التعليمات البرمجية: تقسيم شبكة باستخدام نصف فضاء
+{{% alert color="primary" %}}
 
-يوضح الكود التالي بلغة C# كيفية إنشاء شبكة مكعبة بسيطة وتقسيمها باستخدام مستوى نصف فضاء:
+العمليات المنطقية ميزة مرخصة — بدون ترخيص صالح تُرمي العملية استثناء `TrialException`. راجع [الترخيص](https://docs.aspose.com/3d/net/licensing/).
 
-```csharp
-using System;
+{{% /alert %}}
+
+## مثال برمجي: تقسيم شبكة باستخدام HalfSpace
+
+يوضّح كود C# التالي كيفية إنشاء شبكة صندوق بسيطة وتقسيمها باستخدام مستوى HalfSpace:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // إنشاء مشهد ثلاثي الأبعاد جديد
-        Scene scene = new Scene();
-        
-        // إنشاء شبكة مكعبة (أبعاد 2x2x2 افتراضيًا)
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // إنشاء نصف فضاء للقطع
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // تحديد معادلة المستوى: ax + by + cz + d = 0
-        // باستخدام متجه الوحدة للمستوى يشير في اتجاه Z
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // تحديد موضع نصف الفضاء (إنشاء عقدة وتحويل)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // تحديد الموضع عند z=0.5
-        
-        // تنفيذ عملية التقسيم المنطقية
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // إضافة النتيجة إلى المشهد وحفظها
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("تم تقسيم الشبكة باستخدام نصف فضاء بنجاح.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
+
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
+
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
 
 ## شرح الكود
 
-### متطلبات مساحة الاسم
-```csharp
+### متطلبات مساحات الأسماء
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // يحتوي على فئات HalfSpace و BooleanOperator
-using Aspose.ThreeD.Utilities; // يحتوي على Vector3 و Plane utilities
-```
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-### إنشاء الهندسة
-1. **تهيئة المشهد**: `Scene scene = new Scene();`
-2. **إنشاء مكعب**: `(new Box()).ToMesh()` ينشئ مكعبًا قياسيًا
-3. **التسلسل الهرمي للعقد**: تتم إضافة الشبكة إلى المشهد من خلال عقدة فرعية
-
-### تحديد مستوى القطع
-1. **تحديد المستوى**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - ينشئ مستوى XY أفقيًا عند z=0
-   - يشير متجه الوحدة (0،0،1) إلى الأعلى
-
-2. **التحديد الموضعي**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - ينقل مستوى القطع إلى z=0.5
-   - يؤثر على الجزء الذي سيتم الاحتفاظ به من الشبكة
+### تعريف مستوى القطع
+1. **تعريف HalfSpace**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - المعامل الأول هو المتجه العمودي للمستوى، `(0, 0, 1)` يشير إلى اتجاه +Z
+   - المعامل الثاني هو نقطة على المستوى، لذا فإن المستوى هو `z = 0.5`
+   - الجانب الموجب للمستوى هو المنطقة التي تكون فيها `z > 0.5`
 
 ### تنفيذ العملية
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- يُرجع الجزء من الشبكة على الجانب الموجب من المستوى
-- تتم إضافة النتيجة مرة أخرى إلى التسلسل الهرمي للمشهد
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- تُرجع عملية `Sub` مع معامل `HalfSpace` جزء الشبكة الواقع على الجانب الموجب للمستوى
+- يُعاد الجزء المحتفَظ به فقط كشبكة جديدة، ولا تُعدَّل الشبكة الأصلية
 
 ### حفظ النتيجة
-```csharp
+{{< highlight "csharp" >}}
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- التنسيقات المدعومة تتضمن OBJ و STL و FBX و GLTF والمزيد
-- يتم حفظ جزء التقسيم فقط، وليس الشبكة الأصلية
-
-## تصور العملية
-
-### أبعاد الصندوق الأصلية:
-- يمتد من (-1,-1,-1) إلى (1,1,1)
-- يقع في الأصل
-
-### مع المستوى عند z=0.5:
-- يحتفظ بالجزء حيث z > 0.5 (الجزء العلوي من الصندوق)
-- يتخلى عن الجزء حيث z < 0.5 (الجزء السفلي من الصندوق)
+{{< /highlight >}}
+- تشمل الصيغ المدعومة OBJ وSTL وFBX وglTF وغيرها
 
 ## الاستخدام المتقدم
 
-### الحصول على جانبي القطع
-```csharp
-// التقسيم الأصلي (الجانب الموجب)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
+### الحصول على الجانب الآخر من القطع
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
 
-// عكس المستوى للجانب السالب
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
+### ضبط مستوى القطع
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
 
-### تعديل مستوى القطع
-```csharp
-// اتجاه مختلف - قطع مائل
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
-
-يوضح هذا التنفيذ الوظائف الأساسية لقدرات Aspose.3D لتقسيم الشبكة باستخدام مستويات نصف الفضاء، مما يسمح باستخراج دقيق للهندسة ثلاثية الأبعاد بناءً على معايير مكانية.
+توضّح هذه التنفيذات الوظيفة الأساسية لإمكانات تقسيم الشبكات في Aspose.3D باستخدام مستويات HalfSpace، مما يتيح استخراج الهندسة ثلاثية الأبعاد بدقة بناءً على معايير مكانية.

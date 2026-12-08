@@ -1,139 +1,112 @@
 ---
-title: "Как разделить сетку по плоскости деления в Aspose.3D"
+title: "Как разделить меш по полупространству в Aspose.3D"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
-description: "Узнайте, как разделять 3D-сетки с помощью плоскостей HalfSpace в Aspose.3D"
+description: "Узнайте, как разделять 3D-меши с помощью плоскостей HalfSpace в Aspose.3D"
+url: /ru/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# Разделение Мешей по Полупространству в Aspose.3D
+# Разделение мешей по полупространству в Aspose.3D
 
-Этот учебник демонстрирует, как использовать Aspose.3D для выполнения операций разделения мешей с использованием плоскостей HalfSpace. Эта техника полезна для извлечения определенных частей 3D-модели на основе пространственных критериев.
+Это руководство демонстрирует, как использовать Aspose.3D для выполнения операций разделения мешей с помощью плоскостей HalfSpace. Эта техника полезна для извлечения определённых частей 3D-модели по пространственным критериям.
 
 ## Понимание операций HalfSpace
 
-HalfSpace представляет собой бесконечное пространство, разделенное плоскостью. При использовании с булевыми операциями Aspose.3D это позволяет извлекать определенные части меша, которые существуют с одной стороны определенной плоскости.
+HalfSpace (полупространство) представляет бесконечное пространство, разделённое плоскостью. В сочетании с булевыми операциями Aspose.3D это позволяет извлекать части меша, находящиеся по одну сторону от заданной плоскости.
 
 ### Ключевые понятия:
-- **HalfSpace**: Представляет собой бесконечное пространство, разделенное плоскостью
-- **Булевы операции**: Используются для извлечения частей меша относительно HalfSpace
-- **Уравнение плоскости**: Определяется как ax + by + cz + d = 0, где (a,b,c) - вектор нормали
-- **Положительная сторона**: Часть пространства, где вектор нормали плоскости направлен
+- **HalfSpace**: представляет бесконечное пространство, разделённое плоскостью; определяется `Normal` (нормалью) и точкой `Position` на плоскости
+- **Булевы операции**: используются для извлечения частей меша относительно HalfSpace
+- **Положительная сторона**: часть пространства, куда указывает нормаль плоскости
 
-## Пример кода: Разделение меша с помощью HalfSpace
+{{% alert color="primary" %}}
 
-Следующий код на C# демонстрирует, как создать простую меш-коробку и разделить ее с помощью плоскости HalfSpace:
+Булевы операции — лицензируемая функция: без действующей лицензии операция выбрасывает `TrialException`. См. [Лицензирование](https://docs.aspose.com/3d/net/licensing/).
 
-```csharp
-using System;
+{{% /alert %}}
+
+## Пример кода: разделение меша с помощью HalfSpace
+
+Следующий код на C# демонстрирует, как создать простой меш-коробку и разделить его плоскостью HalfSpace:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // Создать новую 3D-сцену
-        Scene scene = new Scene();
-        
-        // Создать меш-коробку (размеры 2x2x2 по умолчанию)
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // Создать плоскость реза HalfSpace
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // Определить уравнение плоскости: ax + by + cz + d = 0
-        // Используя вектор нормали, направленный в направлении Z
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // Позиционировать HalfSpace (создать узел и преобразование)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // Позиция на z=0.5
-        
-        // Выполнить операцию булевого разделения
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // Добавить результат в сцену и сохранить
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("Разделение меша с использованием HalfSpace успешно завершено.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
+
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
+
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
 
 ## Объяснение кода
 
-### Требования к пространствам имен
-```csharp
+### Требования к пространствам имён
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // Содержит классы HalfSpace и BooleanOperator
-using Aspose.ThreeD.Utilities; // Содержит утилиты Vector3 и Plane
-```
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-### Создание геометрии
-1. **Инициализация сцены**: `Scene scene = new Scene();`
-2. **Создание коробки**: `(new Box()).ToMesh()` создает стандартный куб
-3. **Иерархия узлов**: Меш добавляется в сцену через дочерний узел
-
-### Определение режущей плоскости
-1. **Определение плоскости**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - Создает горизонтальную плоскость XY на z=0
-   - Вектор нормали (0,0,1) направлен вверх
-
-2. **Позиционирование**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - Перемещает режущую плоскость на z=0.5
-   - Влияет на то, какая часть меша сохраняется
+### Определение секущей плоскости
+1. **Определение HalfSpace**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - Первый параметр — нормаль плоскости, `(0, 0, 1)` указывает в направлении +Z
+   - Второй параметр — точка на плоскости, поэтому плоскость задается как `z = 0.5`
+   - Положительная сторона плоскости — область, где `z > 0.5`
 
 ### Выполнение операции
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- Возвращает часть меша на положительной стороне плоскости
-- Результат добавляется обратно в иерархию сцены
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- Операция `Sub` с операндом `HalfSpace` возвращает часть меша, находящуюся на положительной стороне плоскости
+- Возвращается только сохранённый фрагмент в виде нового меша, исходный меш не изменяется
 
 ### Сохранение результата
-```csharp
+{{< highlight "csharp" >}}
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- Поддерживаемые форматы включают OBJ, STL, FBX, GLTF и другие
-- Сохраняется только фрагмент разделения, а не исходный меш
+{{< /highlight >}}
+- Поддерживаемые форматы включают OBJ, STL, FBX, glTF и другие
 
-## Визуализация операции
+## Расширенное использование
 
-### Исходные размеры коробки:
-- Простирается от (-1,-1,-1) до (1,1,1)
-- Центрирован в начале координат
+### Получение другой стороны разреза
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
 
-### С плоскостью на z=0.5:
-- Сохраняет часть, где z > 0.5 (верхняя часть коробки)
-- Отбрасывает часть, где z < 0.5 (нижняя часть)
+### Настройка секущей плоскости
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
 
-## Продвинутое использование
-
-### Получение обеих сторон разреза
-```csharp
-// Исходный срез (положительный фрагмент)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-
-// Инвертировать плоскость для отрицательной стороны
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-
-### Настройка режущей плоскости
-```csharp
-// Разная ориентация - угловой срез
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
-
-Эта реализация демонстрирует основные функциональные возможности возможностей Aspose.3D по разделению мешей с использованием плоскостей HalfSpace, позволяя точно извлекать 3D-геометрию на основе пространственных критериев.
+Эта реализация демонстрирует ключевую функциональность возможностей разделения мешей Aspose.3D с помощью плоскостей HalfSpace, позволяющую точно извлекать 3D-геометрию по пространственным критериям.

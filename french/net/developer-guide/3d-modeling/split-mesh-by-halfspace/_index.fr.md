@@ -1,138 +1,112 @@
 ---
-title: "Comment diviser un maillage par un demi-espace dans Aspose.3D"
+title: "Comment diviser un maillage par HalfSpace dans Aspose.3D"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
-description: "Apprenez à diviser les maillages 3D à l'aide de plans HalfSpace dans Aspose.3D"
+description: "Apprenez à diviser des maillages 3D à l'aide de plans HalfSpace dans Aspose.3D"
+url: /fr/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# Division des Maillages par Demi-Espace dans Aspose.3D
+# Diviser des maillages par HalfSpace dans Aspose.3D
 
-Ce tutoriel explique comment utiliser Aspose.3D pour effectuer des opérations de division de maillages à l'aide de plans Demi-Espace. Cette technique est utile pour extraire des portions spécifiques d'un modèle 3D en fonction de critères spatiaux.
+Ce didacticiel montre comment utiliser Aspose.3D pour effectuer des opérations de division de maillage à l'aide de plans HalfSpace. Cette technique est utile pour extraire des parties spécifiques d'un modèle 3D selon des critères spatiaux.
 
-## Comprendre les Opérations Demi-Espace
+## Comprendre les opérations HalfSpace
 
-Un Demi-Espace représente un espace infini divisé par un plan. Lorsqu'il est combiné avec les opérations booléennes d'Aspose.3D, il vous permet d'extraire des portions spécifiques d'un maillage qui existent d'un côté du plan défini.
+Un HalfSpace (demi-espace) représente un espace infini divisé par un plan. Combiné aux opérations booléennes d'Aspose.3D, il permet d'extraire les parties d'un maillage situées d'un côté du plan défini.
 
 ### Concepts clés :
-- **Demi-Espace**: Représente un espace infini divisé par un plan
-- **Opérations Booléennes**: Utilisées pour extraire des portions de maillage par rapport au Demi-Espace
-- **Équation de Plan**: Définie comme ax + by + cz + d = 0, où (a,b,c) est le vecteur normal
-- **Côté Positif**: La portion d'espace où le vecteur normal du plan pointe
+- **HalfSpace** : représente un espace infini divisé par un plan, défini par sa `Normal` (normale) et une `Position` sur le plan
+- **Opérations booléennes** : utilisées pour extraire les parties du maillage par rapport au HalfSpace
+- **Côté positif** : la partie de l'espace vers laquelle pointe la normale du plan
 
-## Exemple de Code : Division d'un Maillage avec un Demi-Espace
+{{% alert color="primary" %}}
 
-Le code C# suivant montre comment créer un maillage de boîte simple et le diviser à l'aide d'un plan Demi-Espace :
+Les opérations booléennes sont une fonctionnalité sous licence — sans licence valide, l'opération lève une `TrialException`. Voir [Licences](https://docs.aspose.com/3d/net/licensing/).
 
-```csharp
-using System;
+{{% /alert %}}
+
+## Exemple de code : diviser un maillage avec HalfSpace
+
+Le code C# suivant montre comment créer un maillage de boîte simple et le diviser à l'aide d'un plan HalfSpace :
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // Créer une nouvelle scène 3D
-        Scene scene = new Scene();
-        
-        // Créer un maillage de boîte (dimensions 2x2x2 par défaut)
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // Créer un plan de coupe Demi-Espace
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // Définir l'équation du plan : ax + by + cz + d = 0
-        // Utiliser le vecteur normal pointant dans la direction Z
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // Positionner le Demi-Espace (créer un nœud et une transformation)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // Positionner à z=0.5
-        
-        // Effectuer l'opération de division booléenne
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // Ajouter le résultat à la scène et enregistrer
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("Division du maillage à l'aide d'un Demi-Espace terminée avec succès.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
 
-## Explication du Code
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
 
-### Exigences de l'Espace de Noms
-```csharp
-using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // Contient les classes HalfSpace et BooleanOperator
-using Aspose.ThreeD.Utilities; // Contient les utilitaires Vector3 et Plane
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
 
-### Création de la Géométrie
-1. **Initialisation de la Scène**: `Scene scene = new Scene();`
-2. **Création de la Boîte**: `(new Box()).ToMesh()` crée un cube standard
-3. **Hiérarchie de Nœuds**: Le maillage est ajouté à la scène via un nœud enfant
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
 
-### Définition du Plan de Coupe
-1. **Définition du Plan**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - Crée un plan XY horizontal à z=0
-   - Le vecteur normal (0,0,1) pointe vers le haut
-
-2. **Positionnement**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - Déplace le plan de coupe à z=0.5
-   - Affecte la portion du maillage qui est conservée
-
-### Effectuer l'Opération
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- Renvoie la portion du maillage du côté positif du plan
-- Le résultat est ajouté à la hiérarchie de la scène
-
-### Enregistrer le Résultat
-```csharp
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- Les formats pris en charge incluent OBJ, STL, FBX, GLTF et plus encore
-- Seule la portion divisée est enregistrée, pas le maillage d'origine
 
-## Visualisation de l'Opération
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
 
-### Dimensions d'origine de la Boîte :
-- S'étend de (-1,-1,-1) à (1,1,1)
-- Centrée sur l'origine
+## Explication du code
 
-### Avec le plan à z=0.5 :
-- Conserve la portion où z > 0.5 (partie supérieure de la boîte)
-- Rejette la portion où z < 0.5 (partie inférieure)
+### Exigences d'espaces de noms
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-## Utilisation Avancée
+### Définition du plan de coupe
+1. **Définition du HalfSpace** :
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - Le premier paramètre est la normale du plan, `(0, 0, 1)` pointe vers +Z
+   - Le second paramètre est un point du plan, le plan est donc `z = 0.5`
+   - Le côté positif du plan est la région où `z > 0.5`
 
-### Obtenir les Deux Côtés de la Coupe
-```csharp
-// Division initiale (côté positif)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
+### Exécution de l'opération
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- L'opération `Sub` avec un opérande `HalfSpace` renvoie la partie du maillage située du côté positif du plan
+- Seul le fragment conservé est renvoyé sous forme de nouveau maillage, le maillage d'origine n'est pas modifié
 
-// Inverser le plan pour le côté négatif
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
+### Enregistrement du résultat
+{{< highlight "csharp" >}}
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+{{< /highlight >}}
+- Les formats pris en charge incluent OBJ, STL, FBX, glTF et plus encore
 
-### Ajuster le Plan de Coupe
-```csharp
-// Orientation différente - coupe inclinée
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
+## Utilisation avancée
 
-Cette implémentation démontre les fonctionnalités de base des capacités de division de maillage d'Aspose.3D à l'aide de plans Demi-Espace, permettant l'extraction précise de la géométrie 3D en fonction de critères spatiaux.
+### Obtenir l'autre côté de la coupe
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
+
+### Ajustement du plan de coupe
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
+
+Cette implémentation démontre la fonctionnalité principale des capacités de division de maillage d'Aspose.3D à l'aide de plans HalfSpace, permettant une extraction précise de la géométrie 3D selon des critères spatiaux.

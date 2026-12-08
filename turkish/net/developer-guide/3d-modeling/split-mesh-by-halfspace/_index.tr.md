@@ -1,139 +1,112 @@
 ---
-title: "Aspose.3D'de Yarım Uzay ile Ağı Bölmek Nasıl Yapılır"
+title: "Aspose.3D'de Mesh'i HalfSpace ile Bölme"
 type: docs
-linkTitle: "Yarı Uzay ile Mesh'i Böl"
-description: "Aspose.3D'de Yarım Alan düzlemleri kullanarak 3B mesh'leri nasıl böleceğinizi öğrenin"
+linkTitle: "Split Mesh by HalfSpace"
+description: "Aspose.3D'de HalfSpace düzlemleri kullanarak 3D mesh'leri nasıl böleceğinizi öğrenin"
+url: /tr/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# Aspose.3D'de YarıÇözgi ile Ağları Bölme
+# Aspose.3D'de Mesh'leri HalfSpace ile Bölme
 
-Bu eğitim, Aspose.3D'yi kullanarak yarıçözgi düzlemleriyle ağ bölme işlemleri nasıl yapılacağını göstermektedir. Bu teknik, 3B modelin belirli bölümlerini uzamsal kriterlere göre çıkarmak için kullanışlıdır.
+Bu eğitimde, Aspose.3D kullanarak HalfSpace düzlemleriyle mesh bölme işlemlerinin nasıl yapılacağı gösterilmektedir. Bu teknik, bir 3D modelin belirli bölümlerini uzamsal kriterlere göre çıkarmak için kullanışlıdır.
 
-## YarıÇözgi İşlemlerini Anlama
+## HalfSpace İşlemlerini Anlama
 
-Yarıçözgi, bir düzlemle bölünen sonsuz bir alanı temsil eder. Aspose.3D'nin boolean işlemlerini birleştirdiğinde, tanımlı düzlemin bir tarafında bulunan bir ağın belirli bölümlerini çıkarmayı sağlar.
+Bir HalfSpace (yarım uzay), bir düzlemle bölünmüş sonsuz bir uzayı temsil eder. Aspose.3D'nin boolean işlemleriyle birleştirildiğinde, tanımlanan düzlemin bir tarafında kalan mesh bölümlerini çıkarmanızı sağlar.
 
-### Temel Kavramlar:
-- **YarıÇözgi**: Bir düzlemle bölünen sonsuz bir alanı temsil eder
-- **Boolean İşlemleri**: YarıÇözgiye göre ağ bölümlerini çıkarmak için kullanılır
-- **Düzlem Denklemi**: (a,b,c) normal vektör olarak tanımlanır ax + by + cz + d = 0 şeklinde tanımlanır
-- **Pozitif Taraf**: Düzlem normalinin işaret ettiği uzayın bölümü
+### Temel kavramlar:
+- **HalfSpace**: bir düzlemle bölünmüş sonsuz bir uzayı temsil eder; düzlemin `Normal` (normali) ve düzlem üzerindeki bir `Position` (konum) ile tanımlanır
+- **Boolean işlemleri**: HalfSpace'e göre mesh bölümlerini çıkarmak için kullanılır
+- **Pozitif taraf**: düzlemin normalinin işaret ettiği uzay bölümü
 
-## Kod Örneği: YarıÇözgi ile Bir Ağı Bölme
+{{% alert color="primary" %}}
 
-Aşağıdaki C# kodu, basit bir kutu ağı oluşturmayı ve bir yarıçözgi düzlemi kullanarak bölmeyi göstermektedir:
+Boolean işlemleri lisans gerektiren bir özelliktir — geçerli bir lisans olmadan işlem `TrialException` fırlatır. [Lisanslama](https://docs.aspose.com/3d/net/licensing/) sayfasına bakın.
 
-```csharp
-using System;
+{{% /alert %}}
+
+## Kod örneği: HalfSpace ile mesh bölme
+
+Aşağıdaki C# kodu, basit bir kutu mesh'i oluşturmayı ve bir HalfSpace düzlemiyle bölmeyi gösterir:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // Yeni bir 3B sahnesi oluştur
-        Scene scene = new Scene();
-        
-        // Varsayılan 2x2x2 boyutlarında bir kutu ağı oluştur
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // YarıÇözgi kesme düzlemi oluştur
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // Düzlem denklemini tanımlayın: ax + by + cz + d = 0
-        // Z-yönünde işaret eden düzlem normalini kullanarak
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // YarıÇözgi'yi konumlandırın (düğüm ve dönüşüm oluşturun)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // z=0.5'te konumlandır
-        
-        // Boolean bölme işlemi gerçekleştir
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // Sonucu sahneye ekle ve kaydet
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("YarıÇözgi ile ağ bölme işlemi başarıyla tamamlandı.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
 
-## Kod Açıklaması
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
 
-### Namespace Gereksinimleri
-```csharp
-using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // HalfSpace ve BooleanOperator sınıflarını içerir
-using Aspose.ThreeD.Utilities; // Vector3 ve Plane yardımcı sınıflarını içerir
-```
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
 
-### Geometriyi Oluşturma
-1. **Sahne Başlatma**: `Scene scene = new Scene();`
-2. **Kutu Oluşturma**: `(new Box()).ToMesh()` standart bir küp oluşturur
-3. **Düğüm Hiyerarşisi**: Ağ, bir alt düğüm aracılığıyla sahneye eklenir
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
 
-### Kesme Düzlemini Tanımlama
-1. **Düzlem Tanımı**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - z=0'da yatay XY düzlemi oluşturur
-   - (0,0,1) normal vektörü yukarı doğru işaret eder
-
-2. **Konumlandırma**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - Kesme düzlemini z=0.5'e taşır
-   - Korunan ağ bölümünü etkiler
-
-### İşlemi Gerçekleştirme
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- Düzlemin pozitif tarafındaki ağ bölümünü döndürür
-- Sonuç düğüm hiyerarşisine geri eklenir
-
-### Sonucu Kaydetme
-```csharp
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- Desteklenen formatlar arasında OBJ, STL, FBX, GLTF ve daha fazlası bulunur
-- Sadece bölünen parça kaydedilir, orijinal ağ değil
 
-## İşlemi Görselleştirme
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
 
-### Orijinal Kutu Boyutları:
-- (-1,-1,-1)'den (1,1,1)'e kadar uzanır
-- Köken noktasında merkezlenmiştir
+## Kod açıklaması
 
-### Düzlem z=0.5'te olduğunda:
-- z > 0.5 (kutu üst kısmı) olan kısım korunur
-- z < 0.5 (kutu alt kısmı) olan kısım atılır
+### Namespace gereksinimleri
+{{< highlight "csharp" >}}
+using Aspose.ThreeD;
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-## Gelişmiş Kullanım
+### Kesim düzleminin tanımlanması
+1. **HalfSpace tanımı**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - İlk parametre düzlemin normalidir, `(0, 0, 1)` +Z yönünü işaret eder
+   - İkinci parametre düzlem üzerindeki bir noktadır, dolayısıyla düzlem `z = 0.5`'tir
+   - Düzlemin pozitif tarafı `z > 0.5` olan bölgedir
 
-### Kesimin Her İki Tarafını Alma
-```csharp
-// Orijinal bölme (pozitif taraf)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
+### İşlemin gerçekleştirilmesi
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- `HalfSpace` işleneniyle `Sub` işlemi, mesh'in düzlemin pozitif tarafında kalan bölümünü döndürür
+- Yalnızca tutulan parça yeni bir mesh olarak döndürülür, orijinal mesh değiştirilmez
 
-// Negatif taraf için düzlemi ters çevir
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
+### Sonucun kaydedilmesi
+{{< highlight "csharp" >}}
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+{{< /highlight >}}
+- Desteklenen formatlar arasında OBJ, STL, FBX, glTF ve daha fazlası bulunur
 
-### Kesme Düzlemini Ayarlama
-```csharp
-// Farklı yönlendirme - açılı kesim
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
+## İleri düzey kullanım
 
-Bu uygulama, Aspose.3D'nin yarıçözgi düzlemleri kullanarak ağ bölme yeteneklerinin temel işlevselliğini göstermektedir ve 3B geometrinin uzamsal kriterlere göre hassas bir şekilde çıkarılmasını sağlamaktadır.
+### Kesimin diğer tarafını elde etme
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
+
+### Kesim düzlemini ayarlama
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
+
+Bu uygulama, Aspose.3D'nin HalfSpace düzlemlerini kullanarak gerçekleştirdiği mesh bölme yeteneklerinin temel işlevselliğini göstermekte olup, uzamsal kriterlere göre 3D geometrinin hassas şekilde çıkarılmasını sağlar.

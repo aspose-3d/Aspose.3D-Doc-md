@@ -1,139 +1,112 @@
 ---
-title: Hur man delar mesh med halvrum i Aspose.3D
+title: "Hur man delar ett mesh med HalfSpace i Aspose.3D"
 type: docs
-linkTitle: Dela upp Mesh med HalfSpace
-description: "Lär dig hur du delar 3D-nät för med HalfSpace-plan i Aspose.3D"
+linkTitle: "Split Mesh by HalfSpace"
+description: "Lär dig dela 3D-meshar med HalfSpace-plan i Aspose.3D"
+url: /sv/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# Dela Halvrymder i Aspose.3D
+# Dela meshar med HalfSpace i Aspose.3D
 
-Denna handledning visar hur man använder Aspose.3D för att utföra mesh-delningsoperationer med hjälp av halvrumsplan. Denna teknik är användbar för att extrahera specifika delar av en 3D-modell baserat på rumsliga kriterier.
+Denna handledning visar hur man använder Aspose.3D för att utföra mesh-delningar med HalfSpace-plan. Denna teknik är användbar för att extrahera specifika delar av en 3D-modell baserat på rumsliga kriterier.
 
-## Förståelse av halvrumsoperationer
+## Förstå HalfSpace-operationer
 
-Ett halvrum representerar ett oändligt utrymme uppdelat av ett plan. När det kombineras med Aspose.3D:s booleska operationer, tillåter det dig att extrahera specifika delar av en mesh som existerar på ena sidan av det definierade planet.
+En HalfSpace (halvrymd) representerar ett oändligt rum delat av ett plan. Kombinerat med Aspose.3D:s booleska operationer låter det dig extrahera de delar av en mesh som ligger på ena sidan av det definierade planet.
 
-### Nyckelbegrepp:
-- **Halvrum**: Representerar ett oändligt utrymme uppdelat av ett plan
-- **Booleska operationer**: Används för att extrahera mesh-delar relativt halvrummet
-- **Planekvation**: Definierad som ax + by + cz + d = 0, där (a,b,c) är normalvektorn
-- **Positiv sida**: Den delen av rymden där planet normal pekar mot
+### Nyckelkoncept:
+- **HalfSpace**: representerar ett oändligt rum delat av ett plan, definierat av dess `Normal` (normalvektor) och en `Position` på planet
+- **Booleska operationer**: används för att extrahera mesh-delar i förhållande till HalfSpace
+- **Positiv sida**: den del av rummet som planetets normalvektor pekar mot
 
-## Kodexempel: Dela en mesh med halvrum
+{{% alert color="primary" %}}
 
-Denna C#-kod demonstrerar hur man skapar en enkel lådmesh och delar den med ett halvrumsplan:
+Booleska operationer är en licensierad funktion — utan en giltig licens kastar operationen en `TrialException`. Se [Licensiering](https://docs.aspose.com/3d/net/licensing/).
 
-```csharp
-using System;
+{{% /alert %}}
+
+## Kodexempel: dela ett mesh med HalfSpace
+
+Följande C#-kod visar hur man skapar en enkel lådmesh och delar den med ett HalfSpace-plan:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;
 using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // Skapa en ny 3D-scen
-        Scene scene = new Scene();
-        
-        // Skapa en lådmesh (2x2x2 dimensioner som standard)
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // Skapa halvrumsplan för skärning
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // Definiera planekvation: ax + by + cz + d = 0
-        // Använda plan normal som pekar i Z-riktning
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // Positionera halvrummet (skapa nod och transformera)
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // Position vid z=0.5
-        
-        // Utför boolesk delningsoperation
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // Lägg till resultat i scenen och spara
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("Mesh delning med hjälp av Halvrum slutförd framgångsrikt.");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
 
-## Code Explanation
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
+
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
+
+## Kodförklaring
 
 ### Namnrymdskrav
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // Innehåller HalfSpace och BooleanOperator klasser
-using Aspose.ThreeD.Utilities; // Innehåller Vector3 och Plane verktyg
-```
+using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
-### Skapa geometrin
-1. **Sceninitialisering**: `Scene scene = new Scene();`
-2. **Låds skapande**: `(new Box()).ToMesh()` skapar en standardkub
-3. **Nodhierarki**: Mesh läggs till i scenen genom en barnnod
-
-### Definiera skärningsplanet
-1. **Plan definition**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - Skapar ett horisontellt XY-plan vid z=0
-   - Normalvektor (0,0,1) pekar uppåt
-
-2. **Positionering**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - Flyttar skärningsplanet till z=0.5
-   - Påverkar vilken del av meshen som behålls
+### Definiera skärplanet
+1. **HalfSpace-definition**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - Den första parametern är planetets normalvektor, `(0, 0, 1)` pekar mot +Z
+   - Den andra parametern är en punkt på planet, så planetet är `z = 0.5`
+   - Planetets positiva sida är området där `z > 0.5`
 
 ### Utföra operationen
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- Returnerar den delen av meshen på den positiva sidan av planet
-- Resultatet läggs tillbaka i nodhierarkin
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- Operationen `Sub` med en `HalfSpace`-operand returnerar den del av meshen som ligger på planetets positiva sida
+- Endast det behållna fragmentet returneras som en ny mesh, den ursprungliga meshen ändras inte
 
 ### Spara resultatet
-```csharp
+{{< highlight "csharp" >}}
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- Stödda format inkluderar OBJ, STL, FBX, GLTF och mer
-- Endast fragmentet som delats sparas, inte den ursprungliga meshen
-
-## Visualisera operationen
-
-### Ursprungliga låddimensioner:
-- Spänner från (-1,-1,-1) till (1,1,1)
-- Centrerad vid origo
-
-### Med plan vid z=0.5:
-- Behåller delen där z > 0.5 (övre delen av lådan)
-- Kassera delen där z < 0.5 (nedre delen)
+{{< /highlight >}}
+- Format som stöds inkluderar OBJ, STL, FBX, glTF med flera
 
 ## Avancerad användning
 
-### Få båda sidorna av snittet
-```csharp
-// Ursprungligt delning (positiv sida)
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
+### Få den andra sidan av snittet
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
 
-// Invertera plan för negativa sidan
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
+### Justera skärplanet
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
 
-### Justera skärningsplanet
-```csharp
-// Olika orientering - vinklad skärning
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
-
-Denna implementering demonstrerar kärnfunktionaliteten i Aspose.3D:s mesh-delningsmöjligheter med hjälp av halvrumsplan, vilket möjliggör för exakt extraktion av 3D-geometri baserat på rumsliga kriterier.
+Denna implementation demonstrerar kärnfunktionaliteten i Aspose.3D:s mesh-delningsfunktioner med HalfSpace-plan, vilket möjliggör exakt extraktion av 3D-geometri baserat på rumsliga kriterier.

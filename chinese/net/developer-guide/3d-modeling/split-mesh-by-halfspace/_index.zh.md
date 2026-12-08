@@ -3,137 +3,110 @@ title: "如何在 Aspose.3D 中通过半空间分割网格"
 type: docs
 linkTitle: "Split Mesh by HalfSpace"
 description: "了解如何使用 HalfSpace 平面在 Aspose.3D 中分割 3D 网格。"
+url: /zh/net/split-mesh-by-halfspace/
 weight: 10
 ---
 
-# 使用半空间分割网格
+# 在 Aspose.3D 中使用半空间分割网格
 
-本教程演示如何使用 Aspose.3D 执行使用半空间平面的网格分割操作。此技术可用于根据空间标准提取 3D 模型的部分。
+本教程演示如何使用 Aspose.3D 通过 HalfSpace 平面执行网格分割操作。该技术适用于根据空间条件提取 3D 模型的特定部分。
 
 ## 理解半空间操作
 
-半空间表示由平面分割的无限空间。结合 Aspose.3D 的布尔运算，它可以允许您提取相对于定义的平面的一侧的网格部分。
+半空间(HalfSpace)表示由一个平面分隔出的无限空间。结合 Aspose.3D 的布尔运算,它可以提取网格中位于所定义平面某一侧的部分。
 
-### 关键概念：
-- **半空间**: 表示由平面分割的无限空间
-- **布尔运算**: 用于相对于半空间提取网格部分
-- **平面方程**: 定义为 ax + by + cz + d = 0，其中 (a,b,c) 是法向量
-- **正侧**: 平面法向量指向的空间部分
+### 关键概念:
+- **HalfSpace(半空间)**:表示由平面分隔的无限空间,由平面的 `Normal`(法向量)和平面上的一个 `Position`(位置点)定义
+- **布尔运算**:用于提取相对于半空间的网格部分
+- **正侧**:平面法向量所指向的一侧空间
 
-## 代码示例：使用半空间分割网格
+{{% alert color="primary" %}}
 
-以下 C# 代码演示如何创建简单的盒状网格并使用半空间平面分割它：
+布尔运算是许可功能——没有有效许可时会抛出 `TrialException`。请参阅[许可](https://docs.aspose.com/3d/net/licensing/)。
 
-```csharp
-using System;
+{{% /alert %}}
+
+## 代码示例:使用半空间分割网格
+
+以下 C# 代码演示如何创建一个简单的盒状网格并使用 HalfSpace 平面进行分割:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
-using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
-using Aspose.ThreeD.Utilities; // Contains Vector3 and Plane utilities
+using Aspose.ThreeD.Entities;
+using Aspose.ThreeD.Utilities;
 
-class MeshBooleanWithHalfSpace
-{
-    public static void Execute()
-    {
-        // 创建新的 3D 场景
-        Scene scene = new Scene();
-        
-        // 创建盒状网格（默认尺寸为 2x2x2）
-        Mesh boxMesh = (new Box()).ToMesh();
-        Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
-        
-        // 创建半空间切割平面
-        HalfSpace halfSpace = new HalfSpace();
-        
-        // 定义平面方程：ax + by + cz + d = 0
-        // 使用法向量指向 Z 方向
-        halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-        
-        // 放置半空间（创建节点和变换）
-        Node halfSpaceNode = scene.RootNode.CreateChildNode("HalfSpace", halfSpace);
-        halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);  // 放置在 z=0.5 处
-        
-        // 执行布尔分割操作
-        Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-        
-        // 将结果添加到场景并保存
-        scene.RootNode.CreateChildNode("SplitResult", splitResult.Entity);
-        scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-        
-        Console.WriteLine("使用半空间分割网格完成成功。");
-    }
-}
-```
+// Create a new 3D scene
+Scene scene = new Scene();
+
+// Create a box mesh
+Mesh boxMesh = new Box(2, 2, 2).ToMesh();
+Node boxNode = scene.RootNode.CreateChildNode("Box", boxMesh);
+
+// Create a half space whose plane passes through (0, 0, 0.5)
+// and whose normal points to +Z
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+
+// Cut the box with the half space, this keeps the part of the box
+// on the positive side of the plane — the part above z = 0.5
+BooleanOperator op = new BooleanOperator();
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+
+// Add the result to the scene and save
+scene.RootNode.CreateChildNode("SplitResult", splitResult);
+scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
+
+Console.WriteLine("Mesh split using HalfSpace completed successfully.");
+{{< /highlight >}}
 
 ## 代码说明
 
 ### 命名空间要求
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
 using Aspose.ThreeD.Entities;  // Contains HalfSpace and BooleanOperator classes
-using Aspose.ThreeD.Utilities; // Contains Vector3 and Plane utilities
-```
-
-### 创建几何体
-1. **场景初始化**: `Scene scene = new Scene();`
-2. **盒状创建**: `(new Box()).ToMesh()` 创建一个标准立方体
-3. **节点层次结构**: 网格通过子节点添加到场景中
+using Aspose.ThreeD.Utilities; // Contains Vector3 utilities
+{{< /highlight >}}
 
 ### 定义切割平面
-1. **平面定义**:
-   ```csharp
-   halfSpace.Plane = new Plane(new Vector3(0, 0, 1), 0);
-   ```
-   - 创建 XY 水平平面在 z=0 处
-   - 法向量 (0,0,1) 指向上方
-
-2. **放置**:
-   ```csharp
-   halfSpaceNode.Transform.Translation = new Vector3(0, 0, 0.5);
-   ```
-   - 将切割平面移动到 z=0.5
-   - 影响保留的网格部分的哪一部分
+1. **半空间的定义**:
+   {{< highlight "csharp" >}}
+   HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, 1), new Vector3(0, 0, 0.5));
+   {{< /highlight >}}
+   - 第一个参数是平面法向量,`(0, 0, 1)` 指向 +Z 方向
+   - 第二个参数是平面上的一个点,因此该平面为 `z = 0.5`
+   - 平面的正侧是 `z > 0.5` 的区域
 
 ### 执行操作
-```csharp
-Node splitResult = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
-- 返回平面正侧的网格部分
-- 结果添加到场景层次结构中
+{{< highlight "csharp" >}}
+op.Operator = BooleanOperation.Sub;
+op.First = BooleanOperand.Of(boxNode);
+op.Second = BooleanOperand.Of(halfSpace);
+Mesh splitResult = op.ToMesh();
+{{< /highlight >}}
+- 对 `HalfSpace` 操作数执行 `Sub` 运算会返回网格位于平面正侧的部分
+- 只保留的片段会作为新网格返回,原网格不会被修改
 
 ### 保存结果
-```csharp
+{{< highlight "csharp" >}}
 scene.Save("halfspace_split_result.obj", FileFormat.WavefrontOBJ);
-```
-- 支持的格式包括 OBJ、STL、FBX、GLTF 等
-- 仅保存分割片段，而不是原始网格
-
-## 可视化操作
-
-### 原始盒状尺寸：
-- 从 (-1,-1,-1) 到 (1,1,1) 跨越
-- 位于原点
-
-### 具有在 z=0.5 处的平面：
-- 保留 z > 0.5 处的部分（盒子的顶部）
-- 丢弃 z < 0.5 处的部分（盒子的底部）
+{{< /highlight >}}
+- 支持的格式包括 OBJ、STL、FBX、glTF 等
 
 ## 高级用法
 
-### 获取切割的两个侧面
-```csharp
-// 原始分割（正侧）
-Node positiveFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-
-// 反转平面以获取负侧
-halfSpace.Plane = new Plane(new Vector3(0, 0, -1), 0);
-Node negativeFragment = BooleanOperator.Split(boxNode, halfSpaceNode);
-```
+### 获取切割的另一侧
+{{< highlight "csharp" >}}
+// Flip the plane normal to keep the part below z = 0.5 instead
+HalfSpace halfSpace = new HalfSpace(new Vector3(0, 0, -1), new Vector3(0, 0, 0.5));
+{{< /highlight >}}
 
 ### 调整切割平面
-```csharp
-// 不同的方向 - 倾斜切割
-halfSpace.Plane = new Plane(new Vector3(0.707, 0, 0.707), 0);
-halfSpaceNode.Transform.Translation = new Vector3(0, 0, 1);
-```
+{{< highlight "csharp" >}}
+// Different orientation - angled cut at 45 degrees in the XZ plane
+HalfSpace halfSpace = new HalfSpace(new Vector3(0.7071, 0, 0.7071), new Vector3(0, 0, 1));
+{{< /highlight >}}
 
-此实现演示了 Aspose.3D 的网格分割功能的关键功能，使用半空间平面，允许根据空间标准精确提取 3D 几何体。
+本实现演示了 Aspose.3D 使用 HalfSpace 平面进行网格分割的核心功能,可以根据空间条件精确提取 3D 几何体。
