@@ -8,7 +8,7 @@ description: "Avec Aspose.3D for Python via .NET, les développeurs peuvent effe
 
 {{% alert color="warning" %}}
 
-**Limitation de la roue Python :** le rendu vers un fichier image nécessite la `libSkiaSharp` native, que la roue Python Linux ne livre pas actuellement — la dernière étape d'encodage de l'image échoue avec `DllNotFoundException` (voir la note de la page [données de pixels](/3d/fr/python-net/access-pixel-data-in-texturedata/)). Le rendu dans une `TextureData` fonctionne par le chemin en mémoire.
+**Limitation de la roue Python :** le rendu vers un fichier image nécessite la `libSkiaSharp` native, que la roue Python Linux ne livre pas actuellement — la dernière étape d'encodage de l'image échoue avec `DllNotFoundException` (voir la note de la page [données de pixels](/3d/python-net/access-pixel-data-in-texturedata/)). Le rendu dans une `TextureData` fonctionne par le chemin en mémoire.
 
 {{% /alert %}}
 

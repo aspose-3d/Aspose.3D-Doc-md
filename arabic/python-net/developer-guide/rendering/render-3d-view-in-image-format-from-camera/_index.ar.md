@@ -8,7 +8,7 @@ description: "باستخدام Aspose.3D for Python via .NET يمكن للمطو
 
 {{% alert color="warning" %}}
 
-**قيد حزمة Python:** يتطلب العرض إلى ملف صورة المكتبة الأصلية `libSkiaSharp`، التي لا تتضمنها حزمة Python على Linux حاليًا — تفشل خطوة ترميز الصورة الأخيرة بخطأ `DllNotFoundException` (انظر ملاحظة صفحة [بيانات البكسل](/3d/ar/python-net/access-pixel-data-in-texturedata/)). العرض إلى `TextureData` عبر المسار داخل الذاكرة يعمل.
+**قيد حزمة Python:** يتطلب العرض إلى ملف صورة المكتبة الأصلية `libSkiaSharp`، التي لا تتضمنها حزمة Python على Linux حاليًا — تفشل خطوة ترميز الصورة الأخيرة بخطأ `DllNotFoundException` (انظر ملاحظة صفحة [بيانات البكسل](/3d/python-net/access-pixel-data-in-texturedata/)). العرض إلى `TextureData` عبر المسار داخل الذاكرة يعمل.
 
 {{% /alert %}}
 

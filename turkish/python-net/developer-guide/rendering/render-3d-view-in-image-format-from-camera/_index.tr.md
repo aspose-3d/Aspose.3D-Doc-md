@@ -8,7 +8,7 @@ description: "Aspose.3D for Python via .NET kullanarak geliştiriciler, 3D model
 
 {{% alert color="warning" %}}
 
-**Python wheel kısıtlaması:** bir görüntü dosyasına render işlemi, yerel `libSkiaSharp` kütüphanesine ihtiyaç duyar; Linux Python wheel'ı şu anda bunu sağlamıyor — son görüntü kodlama adımı `DllNotFoundException` ile başarısız oluyor ([piksel verileri](/3d/tr/python-net/access-pixel-data-in-texturedata/) sayfasındaki nota bakın). Bellek içi yol üzerinden `TextureData`'ya render çalışır.
+**Python wheel kısıtlaması:** bir görüntü dosyasına render işlemi, yerel `libSkiaSharp` kütüphanesine ihtiyaç duyar; Linux Python wheel'ı şu anda bunu sağlamıyor — son görüntü kodlama adımı `DllNotFoundException` ile başarısız oluyor ([piksel verileri](/3d/python-net/access-pixel-data-in-texturedata/) sayfasındaki nota bakın). Bellek içi yol üzerinden `TextureData`'ya render çalışır.
 
 {{% /alert %}}
 

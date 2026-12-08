@@ -5,6 +5,12 @@ weight: 10
 url: /zh/python-net/cast-and-receive-shadows-on-3d-geometries/
 description: 通常，某些 3D 文件格式可以在几何图形 (如 FBX) 中存储与阴影相关的设置。使用 Aspose.3D for Python via .NET，开发人员可以通过从光源的视点映射阴影来渲染图像。图像质量取决于光源、仰角和相机与几何对象之间的距离。
 ---
+{{% alert color="warning" %}}
+
+**Python wheel 限制:**渲染到图像文件需要原生 `libSkiaSharp`,Linux Python wheel 目前不包含它——最后的图像编码步骤会以 `DllNotFoundException` 失败(参见[像素数据](/3d/python-net/access-pixel-data-in-texturedata/)页面的说明)。渲染到 `TextureData` 的内存路径可用。
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 通常，某些 3D 文件格式可以在几何图形 (如 FBX) 中存储与阴影相关的设置。使用 [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/)，开发人员可以通过从光源的视点映射阴影来渲染图像。图像质量取决于光源、仰角和相机与几何对象之间的距离。

@@ -5,6 +5,12 @@ weight: 20
 url: /ar/python-net/save-3d-meshes-in-custom-binary-format/
 description: Using Aspose.3D for Python via .NET API, developers can open any supported 3D file, and then write meshes in the custom binary file.
 ---
+{{% alert color="warning" %}}
+
+**قيد حزمة Python:** تسلسل العُقد الثنائي المستخدم في هذه الميزة (`Node.accept`) غير مكشوف في حزمة Python، لذا لا يمكن تشغيل المقتطفات أدناه من Python حاليًا — راجع وثائق .NET/Java لسير العمل هذا.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 باستخدام [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/) ، يمكن للمطورين فتح أي ملف 3D مدعوم ، ثم كتابة الشبكات في الملف الثنائي.

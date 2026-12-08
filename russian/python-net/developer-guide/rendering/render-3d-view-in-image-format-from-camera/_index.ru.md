@@ -8,7 +8,7 @@ description: "Используя Aspose.3D for Python via .NET, разработ
 
 {{% alert color="warning" %}}
 
-**Ограничение Python-wheel:** рендеринг в файл изображения требует нативной `libSkiaSharp`, которую Linux-версия Python-wheel сейчас не поставляет — последний шаг кодирования изображения завершается с `DllNotFoundException` (см. примечание на странице [данные пикселей](/3d/ru/python-net/access-pixel-data-in-texturedata/)). Рендеринг в `TextureData` по пути в памяти работает.
+**Ограничение Python-wheel:** рендеринг в файл изображения требует нативной `libSkiaSharp`, которую Linux-версия Python-wheel сейчас не поставляет — последний шаг кодирования изображения завершается с `DllNotFoundException` (см. примечание на странице [данные пикселей](/3d/python-net/access-pixel-data-in-texturedata/)). Рендеринг в `TextureData` по пути в памяти работает.
 
 {{% /alert %}}
 

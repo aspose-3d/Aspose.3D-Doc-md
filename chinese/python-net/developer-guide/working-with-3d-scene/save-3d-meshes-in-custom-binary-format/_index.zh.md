@@ -5,6 +5,12 @@ weight: 20
 url: /zh/python-net/save-3d-meshes-in-custom-binary-format/
 description: 使用 Aspose.3D for Python via .NET API，开发人员可以打开任何受支持的 3D 文件，然后在自定义二进制文件中写入网格。
 ---
+{{% alert color="warning" %}}
+
+**Python wheel 限制:**此功能使用的二进制节点序列化(`Node.accept`)未在 Python wheel 中暴露,因此下面的代码片段目前无法从 Python 运行——此工作流请参阅 .NET/Java 文档。
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 使用 [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/)，开发人员可以打开任何受支持的 3D 文件，然后在二进制文件中写入网格。

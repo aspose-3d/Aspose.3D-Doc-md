@@ -5,6 +5,12 @@ weight: 10
 url: /de/python-net/cast-and-receive-shadows-on-3d-geometries/
 description: Im Allgemeinen können einige 3D-Dateiformate schatten bezogene Einstellungen in Geometrie wie FBX speichern. Mit Aspose.3D for Python via .NET können Entwickler ein Bild rendern, indem sie Schatten aus der Sicht einer Lichtquelle zuordnen. Die Bildqualität hängt von der Lichtquelle, dem Höhenwinkel und dem Abstand zwischen der Kamera und den geometrischen Objekten ab.
 ---
+{{% alert color="warning" %}}
+
+**Einschränkung des Python-Rads:** Das Rendern in eine Bilddatei benötigt das native `libSkiaSharp`, das das Linux-Python-Rad derzeit nicht mitliefert — der letzte Bildcodierungsschritt schlägt mit `DllNotFoundException` fehl (siehe die Notiz auf der Seite [Pixel-Daten](/3d/python-net/access-pixel-data-in-texturedata/)). Das Rendern in eine `TextureData` funktioniert über den Speicherpfad.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 Im Allgemeinen können einige 3D-Dateiformate schatten bezogene Einstellungen in Geometrie wie FBX speichern. Mit [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/) können Entwickler ein Bild rendern, indem sie Schatten aus der Sicht einer Lichtquelle zuordnen. Die Bildqualität hängt von der Lichtquelle, dem Höhenwinkel und dem Abstand zwischen der Kamera und den geometrischen Objekten ab.

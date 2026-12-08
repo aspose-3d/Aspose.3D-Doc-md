@@ -5,6 +5,12 @@ weight: 10
 url: /es/python-net/cast-and-receive-shadows-on-3d-geometries/
 description: En general, algunos formatos de archivo 3D pueden almacenar configuraciones relacionadas con la sombra en geometría como FBX. Usando Aspose.3D for Python via .NET, los desarrolladores pueden renderizar una imagen mapeando sombras desde el punto de vista de una fuente de luz. La calidad de la imagen depende de la fuente de luz, el ángulo de elevación y la distancia entre la cámara y los objetos geométricos.
 ---
+{{% alert color="warning" %}}
+
+**Limitación de la rueda de Python:** renderizar a un archivo de imagen necesita la `libSkiaSharp` nativa, que la rueda de Python para Linux no incluye actualmente — el último paso de codificación de la imagen falla con `DllNotFoundException` (vea la nota de la página [datos de píxeles](/3d/python-net/access-pixel-data-in-texturedata/)). Renderizar a una `TextureData` funciona por la ruta en memoria.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 En general, algunos formatos de archivo 3D pueden almacenar configuraciones relacionadas con la sombra en geometría como FBX. Usando [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/), los desarrolladores pueden renderizar una imagen mapeando sombras desde el punto de vista de una fuente de luz. La calidad de la imagen depende de la fuente de luz, el ángulo de elevación y la distancia entre la cámara y los objetos geométricos.

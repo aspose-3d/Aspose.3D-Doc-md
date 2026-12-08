@@ -5,6 +5,12 @@ weight: 10
 url: /sv/python-net/cast-and-receive-shadows-on-3d-geometries/
 description: Generellt kan vissa 3D filformat lagra skuggrelaterade inställningar i geometri som FBX. Med Aspose.3D for Python via .NET kan utvecklare göra en bild genom att kartlägga skuggor från en ljuskällas synpunkt. Bildkvaliteten beror på ljuskällan, höjdvinkeln och avståndet mellan kameran och geometriska objekt.
 ---
+{{% alert color="warning" %}}
+
+**Begränsning i Python-hjulet:** rendering till en bildfil kräver den nativa `libSkiaSharp`, som Linux-Python-hjulet för närvarande inte levererar – det sista bildkodningssteget misslyckas med `DllNotFoundException` (se noteringen på sidan [pixeldata](/3d/python-net/access-pixel-data-in-texturedata/)). Rendering till en `TextureData` fungerar via minnessökvägen.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 Generellt kan vissa 3D filformat lagra skuggrelaterade inställningar i geometri som FBX. Med [Aspose.3D for Python via .NET](https://products.aspose.com/3d/python-net/) kan utvecklare göra en bild genom att kartlägga skuggor från en ljuskällas synpunkt. Bildkvaliteten beror på ljuskällan, höjdvinkeln och avståndet mellan kameran och geometriska objekt.

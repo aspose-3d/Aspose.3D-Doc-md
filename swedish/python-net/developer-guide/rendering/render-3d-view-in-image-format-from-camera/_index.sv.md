@@ -8,7 +8,7 @@ description: "Med Aspose.3D for Python via .NET kan utvecklare rendera en bild f
 
 {{% alert color="warning" %}}
 
-**Begränsning i Python-hjulet:** rendering till en bildfil kräver den nativa `libSkiaSharp`, som Linux-Python-hjulet för närvarande inte levererar — det sista bildkodningssteget misslyckas med `DllNotFoundException` (se noteringen på sidan [pixeldata](/3d/sv/python-net/access-pixel-data-in-texturedata/)). Rendering till en `TextureData` fungerar via minnessökvägen.
+**Begränsning i Python-hjulet:** rendering till en bildfil kräver den nativa `libSkiaSharp`, som Linux-Python-hjulet för närvarande inte levererar — det sista bildkodningssteget misslyckas med `DllNotFoundException` (se noteringen på sidan [pixeldata](/3d/python-net/access-pixel-data-in-texturedata/)). Rendering till en `TextureData` fungerar via minnessökvägen.
 
 {{% /alert %}}
 

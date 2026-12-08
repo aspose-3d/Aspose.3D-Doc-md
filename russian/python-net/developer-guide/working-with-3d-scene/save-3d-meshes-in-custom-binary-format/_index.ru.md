@@ -5,6 +5,12 @@ weight: 20
 url: /ru/python-net/save-3d-meshes-in-custom-binary-format/
 description: Используя Aspose.3D for Python via .NET API, разработчики могут открыть любой поддерживаемый файл 3D, а затем записать сетки в пользовательский двоичный файл.
 ---
+{{% alert color="warning" %}}
+
+**Ограничение Python-wheel:** бинарная сериализация узлов, используемая этой функцией (`Node.accept`), не предоставляется в Python-wheel, поэтому приведенные ниже фрагменты сейчас нельзя запустить из Python — для этого рабочего процесса см. документацию .NET/Java.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 Используя [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/), разработчики могут открыть любой поддерживаемый 3D файл, а затем записать сетки в двоичный файл.

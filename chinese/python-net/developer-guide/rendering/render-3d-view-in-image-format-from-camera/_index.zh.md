@@ -8,7 +8,7 @@ description: "使用 Aspose.3D for Python via .NET,开发人员可以渲染图�
 
 {{% alert color="warning" %}}
 
-**Python wheel 限制:**渲染到图像文件需要原生 `libSkiaSharp`,Linux Python wheel 目前不包含它——最后的图像编码步骤会以 `DllNotFoundException` 失败(参见[像素数据](/3d/zh/python-net/access-pixel-data-in-texturedata/)页面的说明)。渲染到 `TextureData` 的内存路径可用。
+**Python wheel 限制:**渲染到图像文件需要原生 `libSkiaSharp`,Linux Python wheel 目前不包含它——最后的图像编码步骤会以 `DllNotFoundException` 失败(参见[像素数据](/3d/python-net/access-pixel-data-in-texturedata/)页面的说明)。渲染到 `TextureData` 的内存路径可用。
 
 {{% /alert %}}
 

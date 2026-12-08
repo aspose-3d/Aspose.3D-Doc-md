@@ -5,6 +5,12 @@ weight: 20
 url: /tr/python-net/save-3d-meshes-in-custom-binary-format/
 description: Aspose.3D for Python via .NET API kullanarak, geliştiriciler desteklenen herhangi bir 3D dosyasını açabilir ve daha sonra özel ikili dosyaya kafesler yazabilirler.
 ---
+{{% alert color="warning" %}}
+
+**Python wheel kısıtlaması:** bu özellik tarafından kullanılan ikili düğüm serileştirme (`Node.accept`) Python wheel'ında sunulmuyor, bu yüzden aşağıdaki kod parçacıkları şu anda Python'dan çalıştırılamaz — bu iş akışı için .NET/Java belgelerine bakın.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/) kullanarak, geliştiriciler desteklenen herhangi bir 3D dosyasını açabilir ve ardından ikili dosyadaki kafesleri yazabilirler.

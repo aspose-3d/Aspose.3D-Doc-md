@@ -5,6 +5,12 @@ weight: 20
 url: /fr/python-net/save-3d-meshes-in-custom-binary-format/
 description: En utilisant Aspose.3D for Python via .NET API, les développeurs peuvent ouvrir n'importe quel fichier 3D pris en charge, puis écrire des maillages dans le fichier binaire personnalisé.
 ---
+{{% alert color="warning" %}}
+
+**Limitation de la roue Python :** la sérialisation binaire de nœuds utilisée par cette fonctionnalité (`Node.accept`) n'est pas exposée dans la roue Python — les extraits ci-dessous ne peuvent donc pas s'exécuter depuis Python pour le moment — voir la documentation .NET/Java pour ce flux de travail.
+
+{{% /alert %}}
+
 {{% alert color="primary" %}}
 
 En utilisant [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-net/), les développeurs peuvent ouvrir n'importe quel fichier 3D pris en charge, puis écrire des maillages dans le fichier binaire.
