@@ -40,10 +40,10 @@ controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vect
 控制点不可渲染，为了使立方体可见，我们需要在每一侧定义多边形:
 
 {{< highlight "python" >}}
-from aspose.threed.entities import Mesh
+from aspose.threed.entities import Mesh, Box
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
+controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
 #  Initialize mesh object
 mesh = Mesh()
 #  Add control points to the mesh
@@ -61,38 +61,17 @@ mesh.create_polygon([4, 0, 3, 7 ])
 mesh.create_polygon([0, 4, 5, 1 ])
 #  Top face (Y+)
 mesh.create_polygon([3, 2, 6, 7 ])
-
 {{< /highlight >}}
 
 
 ###  **使用 PolygonBuilder 类创建多边形**
 我们还可以通过 `PolygonBuilder` 类的顶点定义多边形:
 
-{{< highlight "python" >}}
-from aspose.threed.entities import Mesh, PolygonBuilder
+{{% alert color="primary" %}}
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
-#  Initialize mesh object
-mesh = Mesh()
-#  Add control points to the mesh
-mesh.control_points.extend(controlPoints)
-#  Indices of the vertices per each polygon
-indices = [    0, 1, 2, 3,     1, 5, 6, 2,     5, 4, 7, 6,     4, 0, 3, 7,     0, 4, 5, 1,     3, 2, 6, 7 // Top face (Y+)
-]
-vertexId = 0
-builder = PolygonBuilder(mesh)
-for face in range(6):
-    #  Start defining a new polygon
-    builder.begin()
-    for v in range(4):
-        #  The indice of vertice per each polygon
-        builder.add_vertex(indices[vertexId])
-        vertexId = vertexId + 1
-    #  Finished one polygon
-    builder.end()
+`PolygonBuilder` 辅助类不属于当前 Python API——请使用上文所示的 `create_polygon` 方法定义多边形。
 
-{{< /highlight >}}
+{{% /alert %}}
 
 现在完成了，为了使网格可见，我们需要为它准备一个节点。
 ##  **如何三角剖分网格**
@@ -106,7 +85,28 @@ for face in range(6):
 
 在此示例中，我们通过导入 FBX 文件并将其保存为 FBX 格式来对网格进行三角化。
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Geometry-and-Hierarchy-TriangulateMesh-TriangulateMesh.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier, Box
+
+# Load a scene
+scene = Scene.from_file("input.fbx")
+
+def triangulate_node(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        # Triangulate the mesh
+        new_mesh = PolygonModifier.triangulate(mesh)
+        # Replace the old mesh
+        node.entity = new_mesh
+    for child in node.child_nodes:
+        triangulate_node(child)
+
+triangulate_node(scene.root_node)
+
+# Save the triangulated scene
+scene.save("output.fbx")
+{{< /highlight >}}
 ##  **创建 3D 多维数据集场景**
 本主题演示如何将网格几何体添加到 3D 场景。示例代码放置一个多维数据集，并以支持的文件格式保存 3D 场景。
 ###  **创建多维数据集节点**
@@ -129,7 +129,7 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Add Node to a scene
@@ -138,7 +138,6 @@ scene.root_node.child_nodes.append(cubeNode)
 output = "out"  + "CubeScene.fbx"
 #  Save 3D scene in the supported file formats
 scene.save(output, FileFormat.FBX7400ASCII)
-
 {{< /highlight >}}
 
 {{% alert color="primary" %}}

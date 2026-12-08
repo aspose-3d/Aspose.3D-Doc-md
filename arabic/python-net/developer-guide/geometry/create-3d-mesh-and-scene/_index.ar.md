@@ -40,10 +40,10 @@ controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vect
 Tانه نقاط التحكم ليست قابلة للتأجير ، لجعل مكعب مرئية ، ونحن بحاجة إلى تحديد المضلعات في كل جانب:
 
 {{< highlight "python" >}}
-from aspose.threed.entities import Mesh
+from aspose.threed.entities import Mesh, Box
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
+controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
 #  Initialize mesh object
 mesh = Mesh()
 #  Add control points to the mesh
@@ -61,38 +61,17 @@ mesh.create_polygon([4, 0, 3, 7 ])
 mesh.create_polygon([0, 4, 5, 1 ])
 #  Top face (Y+)
 mesh.create_polygon([3, 2, 6, 7 ])
-
 {{< /highlight >}}
 
 
 ###  **إنشاء مضلعات بفئة PolygonBuilder**
 يمكننا أيضًا تحديد المضلع بواسطة الرؤوس بفئة `PolygonBuilder`:
 
-{{< highlight "python" >}}
-from aspose.threed.entities import Mesh, PolygonBuilder
+{{% alert color="primary" %}}
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
-#  Initialize mesh object
-mesh = Mesh()
-#  Add control points to the mesh
-mesh.control_points.extend(controlPoints)
-#  Indices of the vertices per each polygon
-indices = [    0, 1, 2, 3,     1, 5, 6, 2,     5, 4, 7, 6,     4, 0, 3, 7,     0, 4, 5, 1,     3, 2, 6, 7 // Top face (Y+)
-]
-vertexId = 0
-builder = PolygonBuilder(mesh)
-for face in range(6):
-    #  Start defining a new polygon
-    builder.begin()
-    for v in range(4):
-        #  The indice of vertice per each polygon
-        builder.add_vertex(indices[vertexId])
-        vertexId = vertexId + 1
-    #  Finished one polygon
-    builder.end()
+الفئة المساعدة `PolygonBuilder` ليست جزءًا من واجهة Python الحالية — استخدم التابع `create_polygon` الموضح أعلاه لتعريف المضلعات.
 
-{{< /highlight >}}
+{{% /alert %}}
 
 Now انها الانتهاء ، لجعل شبكة مرئية ، ونحن بحاجة إلى إعداد عقدة لذلك.
 ##  **How إلى ririesh**
@@ -106,7 +85,28 @@ In هذا الإصدار نحن مثلثات فقط المضلعات لأنه م
 
 في هذا المثال ، نقوم بتثليث شبكة من خلال استيراد ملف FBX وحفظه بتنسيق FBX.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Geometry-and-Hierarchy-TriangulateMesh-TriangulateMesh.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier, Box
+
+# Load a scene
+scene = Scene.from_file("input.fbx")
+
+def triangulate_node(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        # Triangulate the mesh
+        new_mesh = PolygonModifier.triangulate(mesh)
+        # Replace the old mesh
+        node.entity = new_mesh
+    for child in node.child_nodes:
+        triangulate_node(child)
+
+triangulate_node(scene.root_node)
+
+# Save the triangulated scene
+scene.save("output.fbx")
+{{< /highlight >}}
 ##  **إنشاء مشهد مكعبات 3D**
 يوضح هذا الموضوع كيفية إضافة هندسة شبكية إلى مشهد 3D. يضع رمز المثال مكعبًا ويحفظ مشهد 3D في تنسيقات الملفات المدعومة.
 ###  **Rereate Cube oode**
@@ -129,7 +129,7 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Add Node to a scene
@@ -138,7 +138,6 @@ scene.root_node.child_nodes.append(cubeNode)
 output = "out"  + "CubeScene.fbx"
 #  Save 3D scene in the supported file formats
 scene.save(output, FileFormat.FBX7400ASCII)
-
 {{< /highlight >}}
 
 {{% alert color="primary" %}}

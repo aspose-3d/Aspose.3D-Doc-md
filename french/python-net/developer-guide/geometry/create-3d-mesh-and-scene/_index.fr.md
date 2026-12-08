@@ -40,10 +40,10 @@ controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vect
 Les points de contrôle ne sont pas rendables, pour rendre le cube visible, nous devons définir des polygones de chaque côté:
 
 {{< highlight "python" >}}
-from aspose.threed.entities import Mesh
+from aspose.threed.entities import Mesh, Box
 
 #  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
+controlPoints = [Vector4(-5.0, 0.0, 5.0, 1.0), Vector4(5.0, 0.0, 5.0, 1.0), Vector4(5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 10.0, 5.0, 1.0), Vector4(-5.0, 0.0, -5.0, 1.0), Vector4(5.0, 0.0, -5.0, 1.0), Vector4(5.0, 10.0, -5.0, 1.0), Vector4(-5.0, 10.0, -5.0, 1.0)]
 #  Initialize mesh object
 mesh = Mesh()
 #  Add control points to the mesh
@@ -61,38 +61,17 @@ mesh.create_polygon([4, 0, 3, 7 ])
 mesh.create_polygon([0, 4, 5, 1 ])
 #  Top face (Y+)
 mesh.create_polygon([3, 2, 6, 7 ])
-
 {{< /highlight >}}
 
 
 ###  **Créer des polygones avec PolygonBuilder Classe**
 Nous pouvons également définir polygone par sommets avec la classe `PolygonBuilder`:
 
-{{< highlight "python" >}}
-from aspose.threed.entities import Mesh, PolygonBuilder
+{{% alert color="primary" %}}
 
-#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
-controlPoints = DefineControlPoints()
-#  Initialize mesh object
-mesh = Mesh()
-#  Add control points to the mesh
-mesh.control_points.extend(controlPoints)
-#  Indices of the vertices per each polygon
-indices = [    0, 1, 2, 3,     1, 5, 6, 2,     5, 4, 7, 6,     4, 0, 3, 7,     0, 4, 5, 1,     3, 2, 6, 7 // Top face (Y+)
-]
-vertexId = 0
-builder = PolygonBuilder(mesh)
-for face in range(6):
-    #  Start defining a new polygon
-    builder.begin()
-    for v in range(4):
-        #  The indice of vertice per each polygon
-        builder.add_vertex(indices[vertexId])
-        vertexId = vertexId + 1
-    #  Finished one polygon
-    builder.end()
+La classe utilitaire `PolygonBuilder` ne fait pas partie de l'API Python actuelle — utilisez la méthode `create_polygon` montrée ci-dessus pour définir les polygones.
 
-{{< /highlight >}}
+{{% /alert %}}
 
 Maintenant, c'est fini, pour rendre le maillage visible, nous devons préparer un nœud pour cela.
 ##  **Comment trianguler un maillage**
@@ -106,7 +85,28 @@ Dans cette version, nous avons seulement triangulé les polygones car il est req
 
 Dans cet exemple, nous triangulons un Mesh en important un fichier FBX et le sauvegardons au format FBX.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Geometry-and-Hierarchy-TriangulateMesh-TriangulateMesh.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier, Box
+
+# Load a scene
+scene = Scene.from_file("input.fbx")
+
+def triangulate_node(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        # Triangulate the mesh
+        new_mesh = PolygonModifier.triangulate(mesh)
+        # Replace the old mesh
+        node.entity = new_mesh
+    for child in node.child_nodes:
+        triangulate_node(child)
+
+triangulate_node(scene.root_node)
+
+# Save the triangulated scene
+scene.save("output.fbx")
+{{< /highlight >}}
 ##  **Créer une scène de cube 3D**
 Cette rubrique montre comment ajouter une géométrie de maillage à la scène 3D. L'exemple de code place un cube et enregistre la scène 3D dans les formats de fichier pris en charge.
 ###  **Créer un nœud cube**
@@ -129,7 +129,7 @@ scene = Scene()
 #  Initialize Node class object
 cubeNode = Node("cube")
 #  Call Common class create mesh using polygon builder method to set mesh instance
-mesh = Common.CreateMeshUsingPolygonBuilder()
+mesh = Box().to_mesh()
 #  Point node to the Mesh geometry
 cubeNode.entity = mesh
 #  Add Node to a scene
@@ -138,7 +138,6 @@ scene.root_node.child_nodes.append(cubeNode)
 output = "out"  + "CubeScene.fbx"
 #  Save 3D scene in the supported file formats
 scene.save(output, FileFormat.FBX7400ASCII)
-
 {{< /highlight >}}
 
 {{% alert color="primary" %}}
