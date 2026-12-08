@@ -1,59 +1,86 @@
 ---
-description: "Эта страница документации демонстрирует, как читать свойства из IFC‑файла с использованием Aspose.3D for .NET."
-linkTitle: "Поддержка свойств IFC"
 title: "Поддержка свойств IFC"
 type: docs
-weight: 14
+linkTitle: "Поддержка свойств IFC"
+description: "Эта страница документации демонстрирует, как читать свойства из IFC-файла с помощью Aspose.3D for .NET."
+weight: 15
+url: /ru/net/ifc-properties/
 ---
+
 ## Обзор
 
-Поддержка свойств IFC — это функция в Aspose.3D, позволяющая разработчикам считывать наборы свойств и количества элементов, определённые в файлах IFC. Эти свойства хранятся в сущностях `IFCPROPERTYSET` и `IFCELEMENTQUANTITY` и могут быть получены с помощью метода `A3DObject.GetProperty`.
+Поддержка свойств IFC — функция Aspose.3D, позволяющая разработчикам читать наборы свойств и количества элементов, определённые в IFC-файлах. Эти свойства хранятся в сущностях `IFCPROPERTYSET` и `IFCELEMENTQUANTITY` и доступны через метод `A3DObject.GetProperty`.
 
 ## Что такое поддержка свойств IFC?
 
-В схеме IFC строительные элементы могут иметь связанные наборы свойств (`IFCPROPERTYSET`) и количества элементов (`IFCELEMENTQUANTITY`). Aspose.3D отображает их в универсальный интерфейс свойств, предоставляя доступ через `A3DObject.GetProperty(string propertyName)`. Это позволяет извлекать такие значения, как огнеупорность, коэффициент теплопередачи или количества материалов непосредственно из 3‑D модели.
+В схеме IFC строительные элементы могут иметь связанные наборы свойств (`IFCPROPERTYSET`) и количества элементов (`IFCELEMENTQUANTITY`). Aspose.3D отображает их на универсальный интерфейс свойств, раскрывая его через `A3DObject.GetProperty(string propertyName)`. Это позволяет считывать такие значения, как предел огнестойкости, теплопередачу или количество материала, прямо из 3D-модели.
 
-## Зачем использовать поддержку свойств IFC?
+## Зачем нужна поддержка свойств IFC?
 
-* Доступ к богатым семантическим данным без ручного парсинга файла IFC.  
-* Возможность последующей обработки, такой как оценка стоимости, проверка соответствия или экспорт данных.  
-* Объединение геометрической и негеометрической информации в единый рабочий процесс.
+* Доступ к богатым семантическим данным без ручного разбора IFC-файла.
+* Поддержка последующих процессов: оценка стоимости, проверка соответствия, экспорт данных.
+* Сочетание геометрической и негеометрической информации в одном рабочем процессе.
 
-## Поддержка Aspose.3D
+## Чтение свойств IFC
 
-Ниже приведён пример на C#, демонстрирующий загрузку файла IFC и чтение свойства:
+Загрузите IFC-файл, обойдите иерархию узлов и прочитайте свойства элемента:
 
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
+using Aspose.ThreeD.Utilities;
 
 var scene = Scene.FromFile("sample.ifc");
 
-// Найти конкретный элемент, например стену
-var wallNode = scene.RootNode.Children.FirstOrDefault(n => n.Name == "Wall_123");
-
-// Получить значение свойства
-if (wallNode != null)
+// Collect the nodes and inspect their properties
+var nodes = new System.Collections.Generic.Stack<Node>();
+nodes.Push(scene.RootNode);
+while (nodes.Count > 0)
 {
-    // Имя свойства, как оно определено в файле IFC
-    var fireRating = wallNode.GetProperty("ifc:FireRating");
-    Console.WriteLine($"Fire Rating: {fireRating}");
+    var node = nodes.Pop();
+    foreach (Node child in node.ChildNodes)
+        nodes.Push(child);
 
-    // Пример количества элемента
-    var volume = wallNode.GetProperty("ifc:GrossVolume");
-    Console.WriteLine($"Gross Volume: {volume}");
+    foreach (var property in node.Properties)
+    {
+        if (property.Name.StartsWith("ifc:"))
+            Console.WriteLine("{0}: {1} = {2}", node.Name, property.Name, property.Value);
+    }
 }
+{{< /highlight >}}
+
+Для файла-примера вывод, например, такой:
+
 ```
+a33: ifc:Surface treatment = Red oxide
+a34: ifc:Surface treatment = Red oxide
+rb2: ifc:Surface treatment = Red oxide
+a32: ifc:Surface treatment = Red oxide
+a6: ifc:Surface treatment = Red oxide
+...
+```
+
+Несущие элементы также несут свойства размеров — например, `ifc:Length` одной из балок этого образца читается как `82.5`.
+
+### Чтение свойства по имени
+
+`GetProperty` возвращает значение свойства напрямую или `null`, если свойства не существует. Чтобы сначала проверить существование, используйте коллекцию свойств:
+
+{{< highlight "csharp" >}}
+// Any node loaded from the IFC file - here the first node carrying ifc:Length
+Node beam = /* pick a node from the walk above */;
+
+// Get a property value by name, or null when absent
+var length = beam.GetProperty("ifc:Length"); // 82.5 on this sample
+
+// Or check existence first, then read the value
+Property prop = beam.Properties.FindProperty("ifc:Length");
+if (prop != null)
+    Console.WriteLine($"Length: {prop.Value}"); // Length: 82.5
+{{< /highlight >}}
 
 ### Примечания
 
-* Имена свойств, определённые в файле IFC, имеют префикс `ifc:` для избежания конфликтов с нативными свойствами.  
-* Имена свойств чувствительны к регистру и должны точно соответствовать именам, заданным в файле IFC.  
-* `GetProperty` возвращает тип `object`; при необходимости выполните приведение к нужному типу (например, `double`, `string`).  
-* Этот пример показывает получение свойств из `Node`; однако любой потомок `A3DObject` может использовать `GetProperty`.  
-* Если свойства не существует, `GetProperty` возвращает `null`.
-
-## Ссылки
-
-* [Официальная документация Aspose.3D по IFC](/3d/net/supported-file-formats/ifc)  
-* Ссылка на [`Aspose.ThreeD.A3DObject`](https://reference.aspose.com/3d/net/aspose.threed/a3dobject/)  
-* Спецификация IFC для `IFCPROPERTYSET` и `IFCELEMENTQUANTITY`
+* Имена свойств, определённые в IFC-файле, имеют префикс `ifc:`, чтобы избежать конфликта с нативными свойствами.
+* Имена свойств чувствительны к регистру и должны совпадать с именами, определёнными в IFC-файле.
+* `GetProperty` возвращает `object`; приводите к нужному типу (например, `double`, `string`) при необходимости.
+* Этот пример демонстрирует чтение свойств из `Node`; однако `GetProperty` может использовать любой потомок `A3DObject`.

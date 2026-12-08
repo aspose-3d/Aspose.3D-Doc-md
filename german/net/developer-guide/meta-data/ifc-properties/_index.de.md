@@ -1,59 +1,86 @@
 ---
-description: "Diese Dokumentationsseite demonstriert, wie man Eigenschaften aus einer IFC‑Datei mithilfe von Aspose.3D for .NET liest."
-linkTitle: "IFC-Property-Unterstützung"
-title: "IFC-Property-Unterstützung"
+title: "Unterstützung für IFC-Eigenschaften"
 type: docs
-weight: 14
+linkTitle: "Unterstützung für IFC-Eigenschaften"
+description: "Diese Seite zeigt, wie man mit Aspose.3D for .NET Eigenschaften aus einer IFC-Datei liest."
+weight: 15
+url: /de/net/ifc-properties/
 ---
+
 ## Überblick
 
-IFC‑Property‑Support ist eine Funktion in Aspose.3D, die Entwicklern das Lesen von Property‑Sets und Elementmengen ermöglicht, die in IFC‑Dateien definiert sind. Diese Eigenschaften werden in den Entitäten `IFCPROPERTYSET` und `IFCELEMENTQUANTITY` gespeichert und können über die Methode `A3DObject.GetProperty` abgerufen werden.
+Die Unterstützung von IFC-Eigenschaften ist eine Funktion von Aspose.3D, mit der Entwickler Eigenschaftensätze und Elementmengen lesen können, die in IFC-Dateien definiert sind. Diese Eigenschaften werden in den Entitäten `IFCPROPERTYSET` und `IFCELEMENTQUANTITY` gespeichert und über die Methode `A3DObject.GetProperty` zugänglich gemacht.
 
-## Was ist IFC‑Property‑Support?
+## Was ist die Unterstützung von IFC-Eigenschaften?
 
-Im IFC‑Schema können Bauelemente zugehörige Property‑Sets (`IFCPROPERTYSET`) und Elementmengen (`IFCELEMENTQUANTITY`) besitzen. Aspose.3D bildet diese auf ein generisches Property‑Interface ab und stellt sie über `A3DObject.GetProperty(string propertyName)` zur Verfügung. Dadurch können Werte wie Brandschutzklassifizierung, Wärme­durchgangskoeffizient oder Materialmengen direkt aus dem 3D‑Modell abgerufen werden.
+Im IFC-Schema können Bauelemente zugeordnete Eigenschaftensätze (`IFCPROPERTYSET`) und Elementmengen (`IFCELEMENTQUANTITY`) haben. Aspose.3D bildet diese auf eine generische Eigenschaftsschnittstelle ab, die über `A3DObject.GetProperty(string propertyName)` bereitgestellt wird. So lassen sich Werte wie Feuerwiderstandsklasse, Wärmedurchgang oder Materialmengen direkt aus dem 3D-Modell lesen.
 
-## Warum IFC‑Property‑Support verwenden?
+## Warum IFC-Eigenschaften verwenden?
 
-* Zugriff auf reichhaltige semantische Daten, ohne die IFC‑Datei manuell zu parsen.  
-* Ermöglicht nachgelagerte Prozesse wie Kostenschätzung, Konformitätsprüfung oder Datenexport.  
-* Kombination von geometrischen und nicht‑geometrischen Informationen in einem einzigen Workflow.
+* Zugriff auf reichhaltige semantische Daten ohne manuelles Parsen der IFC-Datei.
+* Ermöglicht nachgelagerte Prozesse wie Kostenschätzung, Konformitätsprüfung oder Datenexport.
+* Kombination geometrischer und nicht-geometrischer Informationen in einem einzigen Workflow.
 
-## Aspose.3D‑Unterstützung
+## IFC-Eigenschaften lesen
 
-Das folgende C#‑Beispiel zeigt, wie eine IFC‑Datei geladen und eine Property ausgelesen wird:
+Laden Sie die IFC-Datei, durchlaufen Sie die Knotenhierarchie und lesen Sie die Eigenschaften eines Elements:
 
-```csharp
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
+using Aspose.ThreeD.Utilities;
 
 var scene = Scene.FromFile("sample.ifc");
 
-// Finde ein bestimmtes Element, z. B. eine Wand
-var wallNode = scene.RootNode.Children.FirstOrDefault(n => n.Name == "Wall_123");
-
-// Lese einen Property‑Wert
-if (wallNode != null)
+// Collect the nodes and inspect their properties
+var nodes = new System.Collections.Generic.Stack<Node>();
+nodes.Push(scene.RootNode);
+while (nodes.Count > 0)
 {
-    // Property‑Name wie in der IFC‑Datei definiert
-    var fireRating = wallNode.GetProperty("ifc:FireRating");
-    Console.WriteLine($"Fire Rating: {fireRating}");
+    var node = nodes.Pop();
+    foreach (Node child in node.ChildNodes)
+        nodes.Push(child);
 
-    // Beispiel für eine Elementmenge
-    var volume = wallNode.GetProperty("ifc:GrossVolume");
-    Console.WriteLine($"Gross Volume: {volume}");
+    foreach (var property in node.Properties)
+    {
+        if (property.Name.StartsWith("ifc:"))
+            Console.WriteLine("{0}: {1} = {2}", node.Name, property.Name, property.Value);
+    }
 }
+{{< /highlight >}}
+
+Für die Beispieldatei ist die Ausgabe zum Beispiel:
+
 ```
+a33: ifc:Surface treatment = Red oxide
+a34: ifc:Surface treatment = Red oxide
+rb2: ifc:Surface treatment = Red oxide
+a32: ifc:Surface treatment = Red oxide
+a6: ifc:Surface treatment = Red oxide
+...
+```
+
+Tragende Elemente tragen auch Maßeigenschaften — beispielsweise liest sich `ifc:Length` eines Balkens dieses Samples als `82.5`.
+
+### Eine Eigenschaft über den Namen lesen
+
+`GetProperty` liefert direkt den Wert der Eigenschaft oder `null`, wenn sie nicht existiert. Um zuerst die Existenz zu prüfen, verwenden Sie die Eigenschaftssammlung:
+
+{{< highlight "csharp" >}}
+// Any node loaded from the IFC file - here the first node carrying ifc:Length
+Node beam = /* pick a node from the walk above */;
+
+// Get a property value by name, or null when absent
+var length = beam.GetProperty("ifc:Length"); // 82.5 on this sample
+
+// Or check existence first, then read the value
+Property prop = beam.Properties.FindProperty("ifc:Length");
+if (prop != null)
+    Console.WriteLine($"Length: {prop.Value}"); // Length: 82.5
+{{< /highlight >}}
 
 ### Hinweise
 
-* Property‑Namen, die in einer IFC‑Datei definiert sind, erhalten das Präfix `ifc:`, um Konflikte mit nativen Eigenschaften zu vermeiden.  
-* Property‑Namen sind case‑sensitive und müssen exakt den in der IFC‑Datei definierten Namen entsprechen.  
-* `GetProperty` gibt ein `object` zurück; bei Bedarf in den passenden Typ (z. B. `double`, `string`) casten.  
-* Dieser Beispielcode demonstriert das Abrufen von Properties von `Node`; jedoch kann jedes Ableitungselement von `A3DObject` `GetProperty` verwenden.  
-* Wenn eine Property nicht existiert, liefert `GetProperty` `null`.
-
-## Referenzen
-
-* [Link zur offiziellen Aspose.3D IFC‑Dokumentation](/3d/net/supported-file-formats/ifc)  
-* Link zu [`Aspose.ThreeD.A3DObject`](https://reference.aspose.com/3d/net/aspose.threed/a3dobject/)  
-* IFC‑Spezifikation für `IFCPROPERTYSET` und `IFCELEMENTQUANTITY`
+* Die in einer IFC-Datei definierten Eigenschaftsnamen tragen das Präfix `ifc:`, um Konflikte mit nativen Eigenschaften zu vermeiden.
+* Eigenschaftsnamen unterscheiden Groß-/Kleinschreibung und müssen den in der IFC-Datei definierten Namen entsprechen.
+* `GetProperty` gibt ein `object` zurück; wandeln Sie bei Bedarf in den passenden Typ (z. B. `double`, `string`) um.
+* Dieses Beispiel zeigt das Lesen von Eigenschaften aus einem `Node`; jeder Nachkomme von `A3DObject` kann jedoch `GetProperty` verwenden.

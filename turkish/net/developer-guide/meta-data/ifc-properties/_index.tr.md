@@ -1,59 +1,86 @@
 ---
-description: "Bu belge sayfası, Aspose.3D for .NET kullanarak bir IFC dosyasından özelliklerin nasıl okunacağını gösterir."
-linkTitle: "IFC Özellik Desteği"
-title: "IFC Özellik Desteği"
+title: "IFC özellik desteği"
 type: docs
-weight: 14
+linkTitle: "IFC özellik desteği"
+description: "Bu belgelendirme sayfası, Aspose.3D for .NET kullanarak bir IFC dosyasından özellikleri okumayı gösterir."
+weight: 15
+url: /tr/net/ifc-properties/
 ---
-## Genel Bakış
 
-IFC Property Support, Aspose.3D'de geliştiricilerin IFC dosyalarında tanımlı özellik setlerini ve eleman miktarlarını okuyabilmelerini sağlayan bir özelliktir. Bu özellikler `IFCPROPERTYSET` ve `IFCELEMENTQUANTITY` varlıkları içinde saklanır ve `A3DObject.GetProperty` yöntemi aracılığıyla erişilebilir.
+## Genel bakış
 
-## IFC Property Support Nedir?
+IFC özellik desteği, geliştiricilerin IFC dosyalarında tanımlanan özellik setlerini ve element miktarlarını okumasını sağlayan bir Aspose.3D özelliğidir. Bu özellikler `IFCPROPERTYSET` ve `IFCELEMENTQUANTITY` varlıklarında saklanır ve `A3DObject.GetProperty` yöntemiyle erişilir.
 
-IFC şemasında, yapı elemanlarının ilişkili özellik setleri (`IFCPROPERTYSET`) ve eleman miktarları (`IFCELEMENTQUANTITY`) bulunabilir. Aspose.3D, bunları jenerik bir özellik arayüzüne eşler ve `A3DObject.GetProperty(string propertyName)` üzerinden sunar. Böylece 3D modelden doğrudan yangın dayanımı, ısı geçirgenliği veya malzeme miktarları gibi değerler alınabilir.
+## IFC özellik desteği nedir?
 
-## Neden IFC Property Support Kullanılmalı?
+IFC şemasında yapı elemanları, ilişkili özellik setlerine (`IFCPROPERTYSET`) ve element miktarlarına (`IFCELEMENTQUANTITY`) sahip olabilir. Aspose.3D bunları genel bir özellik arayüzüne eşler ve `A3DObject.GetProperty(string propertyName)` üzerinden ortaya koyar. Bu, yangın dayanımı, ısı geçişi veya malzeme miktarları gibi değerlerin doğrudan 3D modelden okunmasını sağlar.
 
-* IFC dosyasını elle ayrıştırmadan zengin anlamsal verilere erişim.
-* Maliyet tahmini, uyumluluk kontrolü veya veri dışa aktarımı gibi sonraki süreçlerin etkinleştirilmesi.
-* Geometrik ve geometrik olmayan bilgilerin tek bir iş akışında birleştirilmesi.
+## Neden IFC özellik desteği kullanılır?
 
-## Aspose.3D Desteği
+* IFC dosyasını elle ayrıştırmadan zengin semantik verilere erişim.
+* Maliyet tahmini, uygunluk kontrolü veya veri dışa aktarma gibi sonraki süreçleri etkinleştirme.
+* Geometrik ve geometrik olmayan bilgileri tek bir iş akışında birleştirme.
 
-Aşağıdaki C# örneği, bir IFC dosyasını nasıl yükleyeceğinizi ve bir özelliği nasıl okuyacağınızı gösterir:
+## IFC özelliklerini okuma
 
-```csharp
+IFC dosyasını yükleyin, düğüm hiyerarşisini dolaşın ve bir elementin özelliklerini okuyun:
+
+{{< highlight "csharp" >}}
 using Aspose.ThreeD;
+using Aspose.ThreeD.Utilities;
 
 var scene = Scene.FromFile("sample.ifc");
 
-// Belirli bir elemanı bulun, örn. bir duvar
-var wallNode = scene.RootNode.Children.FirstOrDefault(n => n.Name == "Wall_123");
-
-// Bir özellik değerini alın
-if (wallNode != null)
+// Collect the nodes and inspect their properties
+var nodes = new System.Collections.Generic.Stack<Node>();
+nodes.Push(scene.RootNode);
+while (nodes.Count > 0)
 {
-    // IFC dosyasında tanımlı özellik adı
-    var fireRating = wallNode.GetProperty("ifc:FireRating");
-    Console.WriteLine($"Fire Rating: {fireRating}");
+    var node = nodes.Pop();
+    foreach (Node child in node.ChildNodes)
+        nodes.Push(child);
 
-    // Eleman miktarı örneği
-    var volume = wallNode.GetProperty("ifc:GrossVolume");
-    Console.WriteLine($"Gross Volume: {volume}");
+    foreach (var property in node.Properties)
+    {
+        if (property.Name.StartsWith("ifc:"))
+            Console.WriteLine("{0}: {1} = {2}", node.Name, property.Name, property.Value);
+    }
 }
+{{< /highlight >}}
+
+Örnek dosya için çıktı örneğin şöyledir:
+
 ```
+a33: ifc:Surface treatment = Red oxide
+a34: ifc:Surface treatment = Red oxide
+rb2: ifc:Surface treatment = Red oxide
+a32: ifc:Surface treatment = Red oxide
+a6: ifc:Surface treatment = Red oxide
+...
+```
+
+Taşıyıcı elementler ayrıca boyut özellikleri taşır — örneğin bu örnekteki bir kirişin `ifc:Length` değeri `82.5` olarak okunur.
+
+### Bir özelliği ada göre okuma
+
+`GetProperty`, özelliğin değerini doğrudan döndürür; özellik mevcut değilse `null` döndürür. Önce varlığı kontrol etmek için özellik koleksiyonunu kullanın:
+
+{{< highlight "csharp" >}}
+// Any node loaded from the IFC file - here the first node carrying ifc:Length
+Node beam = /* pick a node from the walk above */;
+
+// Get a property value by name, or null when absent
+var length = beam.GetProperty("ifc:Length"); // 82.5 on this sample
+
+// Or check existence first, then read the value
+Property prop = beam.Properties.FindProperty("ifc:Length");
+if (prop != null)
+    Console.WriteLine($"Length: {prop.Value}"); // Length: 82.5
+{{< /highlight >}}
 
 ### Notlar
 
-* IFC dosyasında tanımlı özellik adları, yerel özelliklerle çakışmayı önlemek için `ifc:` önekiyle başlar.
-* Özellik adları büyük/küçük harfe duyarlıdır ve IFC dosyasında tanımlı isimlerle tam olarak eşleşmelidir.  
-* `GetProperty` bir `object` döndürür; gerektiğinde uygun tipe (örn. `double`, `string`) dönüştürülmelidir.  
-* Bu örnek kod, `Node` üzerinden özellik alımını gösterir; ancak `A3DObject`'in herhangi bir türevi `GetProperty` kullanılabilir.
-* Bir özellik mevcut değilse, `GetProperty` `null` döndürür.
-
-## Referanslar
-
-* [Resmi Aspose.3D IFC belgelerine bağlantı](/3d/net/supported-file-formats/ifc)
-* [`Aspose.ThreeD.A3DObject`](https://reference.aspose.com/3d/net/aspose.threed/a3dobject/) bağlantısı
-* `IFCPROPERTYSET` ve `IFCELEMENTQUANTITY` için IFC spesifikasyonu
+* IFC dosyasında tanımlanan özellik adları, yerel özelliklerle çakışmayı önlemek için `ifc:` önekini taşır.
+* Özellik adları büyük/küçük harfe duyarlıdır ve IFC dosyasında tanımlanan adlarla eşleşmelidir.
+* `GetProperty` bir `object` döndürür; gerektiğinde uygun türe (ör. `double`, `string`) dönüştürün.
+* Bu örnek özelliklerin `Node`'dan okunmasını gösterir; ancak `A3DObject`'un herhangi bir alt öğesi `GetProperty` kullanabilir.
