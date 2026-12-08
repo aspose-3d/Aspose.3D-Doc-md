@@ -25,14 +25,59 @@ Los desarrolladores pueden acceder a índices, vértices reales, vértices antes
 
 A continuación, el ejemplo convierte una esfera en una malla triangular con un diseño de memoria personalizado.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene, FileFormat
+from aspose.threed.entities import Sphere, TriMesh
+
+# Initialize scene object
+scene = Scene()
+
+# Initialize Node class object
+cube_node = scene.root_node.create_child_node("sphere")
+
+sphere = Sphere().to_mesh()
+# Convert any mesh into TriMesh
+tri_mesh = TriMesh.from_mesh(sphere, True)
+# Get the vertex data in raw byte array
+vertices = tri_mesh.vertices_to_array()
+# Get the indices
+indices = []
+tri_mesh.indices_to_array(indices)
+import io
+
+ms = io.BytesIO()
+# Or we can write the vertex directly into stream like:
+tri_mesh.write_vertices_to(ms)
+# The indices data can be directly written to stream, we support 32-bit and 16-bit indices
+tri_mesh.write_16b_indices_to(ms)
+tri_mesh.write_32b_indices_to(ms)
+
+# Save 3D scene in the supported file formats
+scene.save("SphereToTriangleMeshCustomMemoryLayoutScene.fbx", FileFormat.FBX7400ASCII)
+
+print("Indices = {}, Actual vertices = {}, vertices before merging = {}".format(
+    tri_mesh.indices_count, tri_mesh.vertices_count, tri_mesh.unmerged_vertices_count))
+print("Total bytes of vertices in memory {}bytes".format(tri_mesh.vertices_size_in_bytes))
+{{< /highlight >}}
 
 
 
 
 El siguiente ejemplo convierte una malla Box en triángulo con un diseño de memoria personalizado.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import Box, TriMesh
+from aspose.threed.utilities import VertexDeclaration, VertexFieldDataType, VertexFieldSemantic
+
+# Get mesh of the Box
+box = Box().to_mesh()
+# Create a customized vertex layout
+vd = VertexDeclaration()
+position = vd.add_field(VertexFieldDataType.F_VECTOR4, VertexFieldSemantic.POSITION, -1, "position")
+vd.add_field(VertexFieldDataType.F_VECTOR3, VertexFieldSemantic.NORMAL, -1, "normal")
+# Get a triangle mesh
+tri_mesh = TriMesh.from_mesh(vd, box)
+{{< /highlight >}}
 ##  **Convertir la 'primitiva' a una 'mesa'**
 Usando Aspose.3D for Python via .NET, los desarrolladores pueden convertir cualquier objeto primitivo a una malla. Las primitivas incluyen muchos de los objetos más básicos y usados como caja, esfera, plano, cilindro y toro.
 
@@ -53,7 +98,6 @@ from aspose.threed.entities import Sphere
 convertible = Sphere()
 #  Convert a Sphere to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir una 'Box' a 'Mesh'**
 Una caja describe una variedad de contenedores y receptáculos para uso permanente como almacenamiento, o para uso temporal, a menudo para transportar contenido. Usemos la caja primitiva para crear una malla. El ejemplo de código a continuación convierte un Box en malla.
@@ -66,7 +110,6 @@ from aspose.threed.entities import Box
 convertible = Box()
 #  Convert a Box to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir un 'Plane' a 'Mesh'**
 Un plano se extiende infinitamente sin espesor. Un ejemplo de un plano es un plano de coordenadas. Permite utilizar la primitiva Plano para crear una malla. El siguiente ejemplo de código convierte un plano a malla.
@@ -79,7 +122,6 @@ from aspose.threed.entities import Plane
 convertible = Plane()
 #  Convert a Plane to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir un 'Cilindo' a 'Malla'**
 Un cilindro es una de las formas geométricas curvilíneas más básicas, la superficie formada por los puntos a una distancia fija de una línea recta dada, el eje del cilindro. Se puede utilizar en muchos lugares, por ejemplo, como pilar frente a una casa o como eje de transmisión de automóviles. Permite usar el cilindro primitivo para crear una malla. El ejemplo de código a continuación convierte un cilindro en malla.
@@ -92,7 +134,6 @@ from aspose.threed.entities import Cylinder
 convertible = Cylinder()
 #  Convert a Cylinder to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir un 'Torus' a 'Mesh'**
 Un toro es una superficie de revolución generada al girar un círculo en un espacio tridimensional alrededor de un eje coplanar con el círculo. Si el eje de revolución no toca el círculo, la superficie tiene forma de anillo y se llama toro de revolución. Usemos el primitivo Torus para crear una malla. El siguiente ejemplo de código convierte un Torus a malla.
@@ -105,5 +146,4 @@ from aspose.threed.entities import Torus
 convertible = Torus()
 #  Convert a Torus to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}

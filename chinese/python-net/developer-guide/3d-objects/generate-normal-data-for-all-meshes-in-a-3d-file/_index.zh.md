@@ -15,4 +15,20 @@ description: 使用 Aspose.3D for Python via .NET，开发人员可以为任何 
 ###  **编程示例**
 此代码示例加载一个 3DS 文件，访问所有节点并为所有网格创建正常数据。
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-GenerateDataForMeshes-GenerateDataForMeshes.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier, VertexElementNormal
+
+# Load a 3ds file, 3ds file doesn't have normal data, but it has smoothing group
+s = Scene.from_file("camera.3ds")
+
+def generate_normals(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        normals = PolygonModifier.generate_normal(mesh)
+        mesh.vertex_elements.add(normals)
+    for child in node.child_nodes:
+        generate_normals(child)
+
+generate_normals(s.root_node)
+{{< /highlight >}}

@@ -13,4 +13,18 @@ Utilizzando [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/p
 ##  **Carica 3D file e scrivi mesh in formato binario personalizzato campione di programmazione**
 Il metodo `accept` esposto dal membro `root_node` nella classe [`Scene`](https://reference.aspose.com/3d/net/aspose.threed/scene) consente di visitare ogni sottododo. Lo snippet di codice di seguito consente di convertire solo le mesh.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "3DScene-Save3DMeshesInCustomBinaryFormat.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Box
+from aspose.threed.utilities import Vector3
+
+#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
+#  Load a 3D file into Aspose.3D
+scene = Scene.from_file("document.fbx")
+box = scene.root_node.create_child_node("box", Box())
+box.transform.scaling = Vector3(12.0, 12.0, 12.0)
+box.transform.translation = Vector3(10.0, 0.0, 0.0)
+#  Serialize the node into binary file
+with open("out" + "customData", "wb") as output:
+    scene.root_node.accept(output, "3d")
+{{< /highlight >}}

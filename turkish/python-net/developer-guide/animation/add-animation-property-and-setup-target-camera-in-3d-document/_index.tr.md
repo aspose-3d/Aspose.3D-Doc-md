@@ -16,7 +16,47 @@ The [`Mesh`](https://reference.aspose.com/3d/net/aspose.threed.entities/mesh) cl
 
 In Aspose.3D, object animation is actually key-frame animation that animates on properties. To animate properties, you need a `CurveMapping` instance which maps components of a property to different curves, for example, a `Vector3` property can have 3 components `X`/`Y`/`Z`, which will set up three channels in `CurveMapping`, every channel can have a set of `Curve`.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Animation-PropertyToDocument-AddAnimationPropertyToDocument.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.animation import BindPoint, KeyframeSequence, Interpolation
+from aspose.threed.entities import Box
+
+# Initialize scene object
+scene = Scene()
+
+# Create a cube node
+mesh = Box().to_mesh()
+cube1 = scene.root_node.create_child_node("cube1", mesh)
+
+# Find translation property on node's transform object
+translation = cube1.transform.find_property("Translation")
+
+# Create a bind point based on translation property
+bind_point = BindPoint(scene, translation)
+
+# Create the animation curve on X component of the translation
+keyframes = KeyframeSequence()
+# Move node's translation X to 10 at 0 sec using bezier interpolation
+keyframes.add(0.0, 10.0, Interpolation.BEZIER)
+# Move node's translation X to 20 at 3 sec
+keyframes.add(3.0, 20.0, Interpolation.BEZIER)
+# Move node's translation X to 30 at 5 sec
+keyframes.add(5.0, 30.0, Interpolation.LINEAR)
+bind_point.bind_keyframe_sequence("X", keyframes)
+
+# Create the animation curve on Z component of the translation
+keyframes = KeyframeSequence()
+# Move node's translation Z to 10 at 0 sec using bezier interpolation
+keyframes.add(0.0, 10.0, Interpolation.BEZIER)
+# Move node's translation Z to -10 at 3 sec
+keyframes.add(3.0, -10.0, Interpolation.BEZIER)
+# Move node's translation Z to 0 at 5 sec
+keyframes.add(5.0, 0.0, Interpolation.LINEAR)
+bind_point.bind_keyframe_sequence("Z", keyframes)
+
+# Save 3D scene in the supported file formats
+scene.save("PropertyToDocument.fbx")
+{{< /highlight >}}
 ##  **Hedef kamerayı 3D dosyasında kur**
 Aspose.3D for Python via .NET offers to setup the target camera in 3D file. In some file formats, light/camera supports target, which allows the light/camera always facing a specified node, this is useful in animation.
 
@@ -28,4 +68,20 @@ Aspose.3D for Python via .NET offers to setup the target camera in 3D file. In s
 
 Aşağıdaki örnekte, hedef ve kamera 3D dosyasında kurulur:
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Animation-SetupTargetAndCamera-SetupTargetAndCamera.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Camera
+from aspose.threed.utilities import Vector3
+
+# Initialize scene object
+scene = Scene()
+# Get a child node object
+camera = Camera()
+camera_node = scene.root_node.create_child_node("camera", camera)
+# Set camera node translation
+camera_node.transform.translation = Vector3(100.0, 20.0, 0.0)
+# Setup the target the camera always looks at
+camera.target = scene.root_node.create_child_node("target")
+# Save the scene
+scene.save("camera-test.3ds")
+{{< /highlight >}}

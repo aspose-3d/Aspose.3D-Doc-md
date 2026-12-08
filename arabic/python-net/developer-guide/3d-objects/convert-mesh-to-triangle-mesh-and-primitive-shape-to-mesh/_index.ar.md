@@ -25,14 +25,59 @@ Dإيفليرز يمكن الوصول إلى نقاط الاتصال ، vertices
 
 مثال elelow يحول phere إلى شبكة مثلث مع تخطيط ذاكرة مخصص.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene, FileFormat
+from aspose.threed.entities import Sphere, TriMesh
+
+# Initialize scene object
+scene = Scene()
+
+# Initialize Node class object
+cube_node = scene.root_node.create_child_node("sphere")
+
+sphere = Sphere().to_mesh()
+# Convert any mesh into TriMesh
+tri_mesh = TriMesh.from_mesh(sphere, True)
+# Get the vertex data in raw byte array
+vertices = tri_mesh.vertices_to_array()
+# Get the indices
+indices = []
+tri_mesh.indices_to_array(indices)
+import io
+
+ms = io.BytesIO()
+# Or we can write the vertex directly into stream like:
+tri_mesh.write_vertices_to(ms)
+# The indices data can be directly written to stream, we support 32-bit and 16-bit indices
+tri_mesh.write_16b_indices_to(ms)
+tri_mesh.write_32b_indices_to(ms)
+
+# Save 3D scene in the supported file formats
+scene.save("SphereToTriangleMeshCustomMemoryLayoutScene.fbx", FileFormat.FBX7400ASCII)
+
+print("Indices = {}, Actual vertices = {}, vertices before merging = {}".format(
+    tri_mesh.indices_count, tri_mesh.vertices_count, tri_mesh.unmerged_vertices_count))
+print("Total bytes of vertices in memory {}bytes".format(tri_mesh.vertices_size_in_bytes))
+{{< /highlight >}}
 
 
 
 
 مثال elelow يحول الثور Bإلى شبكة مثلث مع تخطيط ذاكرة مخصص.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import Box, TriMesh
+from aspose.threed.utilities import VertexDeclaration, VertexFieldDataType, VertexFieldSemantic
+
+# Get mesh of the Box
+box = Box().to_mesh()
+# Create a customized vertex layout
+vd = VertexDeclaration()
+position = vd.add_field(VertexFieldDataType.F_VECTOR4, VertexFieldSemantic.POSITION, -1, "position")
+vd.add_field(VertexFieldDataType.F_VECTOR3, VertexFieldSemantic.NORMAL, -1, "normal")
+# Get a triangle mesh
+tri_mesh = TriMesh.from_mesh(vd, box)
+{{< /highlight >}}
 ##  **Convert 'إعادة صياغة' إلى 'إعادة صياغة'**
 باستخدام Aspose.3D for Python via .NET ، يمكن للمطورين تحويل أي كائن بدائي إلى شبكة. تشمل الأوليات العديد من الأشياء الأساسية والأكثر استخدامًا مثل الصندوق والكرة والطائرة والأسطوانة والطوف.
 
@@ -53,7 +98,6 @@ from aspose.threed.entities import Sphere
 convertible = Sphere()
 #  Convert a Sphere to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convert 'oxox' إلى' M'**
 يصف ox ox ox مجموعة متنوعة من الحاويات والأوعية للاستخدام الدائم كتخزين ، أو للاستخدام المؤقت ، في كثير من الأحيان لنقل المحتويات. استخدام et et priox بدائية لإنشاء شبكة. Tهو رمز المثال أدناه تحويل الثور Bإلى شبكة.
@@ -66,7 +110,6 @@ from aspose.threed.entities import Box
 convertible = Box()
 #  Convert a Box to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convert 'Plane 'إلى' M'**
 طائرة A تمتد بلا حدود دون سمك. An مثال على طائرة هو طائرة التنسيق. تستخدم ets ets حارة Pبدائية لإنشاء شبكة. Tهو رمز المثال أدناه تحويل حارة Pإلى شبكة.
@@ -79,7 +122,6 @@ from aspose.threed.entities import Plane
 convertible = Plane()
 #  Convert a Plane to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convert 'Cylinder' إلى' M'**
 اسطوانة A هي واحدة من الأشكال الهندسية المنحنية الأساسية ، والسطح الذي شكلتها النقاط على مسافة ثابتة من خط مستقيم معين ، محور الاسطوانة. It يمكن استخدامها في العديد من الأماكن ، على سبيل المثال كعمود أمام المنزل أو كسيارة driveshaft. Ets ets استخدام priيليندر بدائية لخلق شبكة. Tهو رمز المثال أدناه تحويل ylinder Cإلى شبكة.
@@ -92,7 +134,6 @@ from aspose.threed.entities import Cylinder
 convertible = Cylinder()
 #  Convert a Cylinder to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convert 'Torus' إلى 'M'**
 A torus هو سطح الثورة الناتجة عن دوار دائرة في الفضاء ثلاثي الأبعاد حول محور متوافق مع الدائرة. If محور الثورة لا تلمس الدائرة ، والسطح لديه شكل حلقة ويسمى توروس الثورة. استخدام et et Torus بدائية لإنشاء شبكة. Tهو رمز المثال أدناه تحويل ororus إلى شبكة.
@@ -105,5 +146,4 @@ from aspose.threed.entities import Torus
 convertible = Torus()
 #  Convert a Torus to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}

@@ -15,4 +15,20 @@ description: Используя Aspose.3D for Python via .NET, разработ�
 ###  **Образец программирования**
 Этот пример кода загружает файл 3DS, посещает все узлы и создает нормальные данные для всех ячеек.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-GenerateDataForMeshes-GenerateDataForMeshes.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier, VertexElementNormal
+
+# Load a 3ds file, 3ds file doesn't have normal data, but it has smoothing group
+s = Scene.from_file("camera.3ds")
+
+def generate_normals(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        normals = PolygonModifier.generate_normal(mesh)
+        mesh.vertex_elements.add(normals)
+    for child in node.child_nodes:
+        generate_normals(child)
+
+generate_normals(s.root_node)
+{{< /highlight >}}

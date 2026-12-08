@@ -21,4 +21,20 @@ description: 使用 Aspose.3D for Python via .NET API，开发人员可以对简
 ###  **三角测量的编程示例**
 此代码示例从多边形区域中拾取顶点，然后应用算法创建三角形。您可以从 [这里](https://github.com/aspose-3d/Aspose.3D-for-.NET/) 下载此示例的完整工作项目。
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "TriangulationSimplePolygon-Triangulate-PolygonCanvas-TriangulationofaSimplePolygon.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import PolygonModifier
+from aspose.threed.utilities import Vector4
+
+# Create the vertices of a simple polygon, a square with a notch
+polygon = [
+    Vector4(0.0, 0.0, 0.0),
+    Vector4(4.0, 0.0, 0.0),
+    Vector4(4.0, 1.0, 0.0),
+    Vector4(2.0, 1.0, 0.0),
+    Vector4(2.0, 2.0, 0.0),
+    Vector4(0.0, 2.0, 0.0),
+]
+# Triangulate the polygon into triangles
+triangles = PolygonModifier.triangulate(polygon)
+print("The polygon is triangulated into {} triangles".format(len(triangles)))
+{{< /highlight >}}

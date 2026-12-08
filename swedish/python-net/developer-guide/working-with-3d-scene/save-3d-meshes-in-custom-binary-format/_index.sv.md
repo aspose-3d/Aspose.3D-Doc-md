@@ -13,4 +13,18 @@ Med [Aspose.3D for Python via .NET API](https://products.aspose.com/3d/python-ne
 ##  **Ladda 3D Arkiv och skriva meshes i egna binärformatprogrammeringsprov.**
 `accept`-metoden exponerad av `root_node`-medlemmen i [`Scene`](https://reference.aspose.com/3d/net/aspose.threed/scene)-klassen tillåter att besöka varje delnod. Kodsnippet nedan tillåter att endast konvertera maskor.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "3DScene-Save3DMeshesInCustomBinaryFormat.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Box
+from aspose.threed.utilities import Vector3
+
+#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
+#  Load a 3D file into Aspose.3D
+scene = Scene.from_file("document.fbx")
+box = scene.root_node.create_child_node("box", Box())
+box.transform.scaling = Vector3(12.0, 12.0, 12.0)
+box.transform.translation = Vector3(10.0, 0.0, 0.0)
+#  Serialize the node into binary file
+with open("out" + "customData", "wb") as output:
+    scene.root_node.accept(output, "3d")
+{{< /highlight >}}

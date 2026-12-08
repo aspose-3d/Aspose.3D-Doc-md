@@ -25,14 +25,59 @@ description: Aspose.3D for Python via .NET API позволяет разрабо
 
 Ниже примера преобразует Sphere в треугольную сетку с пользовательским макетом памяти.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene, FileFormat
+from aspose.threed.entities import Sphere, TriMesh
+
+# Initialize scene object
+scene = Scene()
+
+# Initialize Node class object
+cube_node = scene.root_node.create_child_node("sphere")
+
+sphere = Sphere().to_mesh()
+# Convert any mesh into TriMesh
+tri_mesh = TriMesh.from_mesh(sphere, True)
+# Get the vertex data in raw byte array
+vertices = tri_mesh.vertices_to_array()
+# Get the indices
+indices = []
+tri_mesh.indices_to_array(indices)
+import io
+
+ms = io.BytesIO()
+# Or we can write the vertex directly into stream like:
+tri_mesh.write_vertices_to(ms)
+# The indices data can be directly written to stream, we support 32-bit and 16-bit indices
+tri_mesh.write_16b_indices_to(ms)
+tri_mesh.write_32b_indices_to(ms)
+
+# Save 3D scene in the supported file formats
+scene.save("SphereToTriangleMeshCustomMemoryLayoutScene.fbx", FileFormat.FBX7400ASCII)
+
+print("Indices = {}, Actual vertices = {}, vertices before merging = {}".format(
+    tri_mesh.indices_count, tri_mesh.vertices_count, tri_mesh.unmerged_vertices_count))
+print("Total bytes of vertices in memory {}bytes".format(tri_mesh.vertices_size_in_bytes))
+{{< /highlight >}}
 
 
 
 
 Ниже примера преобразует Box в треугольную сетку с пользовательским макетом памяти.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import Box, TriMesh
+from aspose.threed.utilities import VertexDeclaration, VertexFieldDataType, VertexFieldSemantic
+
+# Get mesh of the Box
+box = Box().to_mesh()
+# Create a customized vertex layout
+vd = VertexDeclaration()
+position = vd.add_field(VertexFieldDataType.F_VECTOR4, VertexFieldSemantic.POSITION, -1, "position")
+vd.add_field(VertexFieldDataType.F_VECTOR3, VertexFieldSemantic.NORMAL, -1, "normal")
+# Get a triangle mesh
+tri_mesh = TriMesh.from_mesh(vd, box)
+{{< /highlight >}}
 ##  **Конвертировать Primitive в Meshe**
 Используя Aspose.3D for Python via .NET, разработчики могут преобразовать любой примитивный объект в сетку. Примитивы включают в себя многие из самых основных и наиболее часто используемых объектов, таких как коробка, сфера, плоскость, цилиндр и тор.
 
@@ -53,7 +98,6 @@ from aspose.threed.entities import Sphere
 convertible = Sphere()
 #  Convert a Sphere to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Конвертировать «Язо» в «Мешок»**
 Коробка описывает различные контейнеры и емкости для постоянного использования в качестве хранилища или для временного использования, часто для транспортировки содержимого. Давайте использовать примитивный ящик для создания сетки. Пример кода ниже преобразует Box в сетку.
@@ -66,7 +110,6 @@ from aspose.threed.entities import Box
 convertible = Box()
 #  Convert a Box to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Конвертировать "Plane" в "Meshe"**
 Плоскость тянется бесконечно без толщины. Примером плоскости является плоскость координат. Давайте использовать примитив Plane для создания сетки. Пример кода ниже преобразует плоскость в сетку.
@@ -79,7 +122,6 @@ from aspose.threed.entities import Plane
 convertible = Plane()
 #  Convert a Plane to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Конвертировать «Цилиндр» в «Мешок»**
 Цилиндр-одна из самых основных криволинейных геометрических форм, поверхность, образованная точками на фиксированном расстоянии от заданной прямой линии, оси цилиндра. Его можно использовать во многих местах, например, в качестве стойки перед домом или в качестве приводного вала автомобиля. Для создания сетки позволяет использовать примитивный цилиндр. Пример кода ниже преобразует цилиндр в сетку.
@@ -92,7 +134,6 @@ from aspose.threed.entities import Cylinder
 convertible = Cylinder()
 #  Convert a Cylinder to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Конвертировать Torus в Meshe**
 Тор-это поверхность вращения, порожденная вращением окружности в трехмерном пространстве вокруг оси, копланарной окружности. Если ось вращения не касается круга, поверхность имеет форму кольца и называется тор вращения. Давайте использовать примитив Torus для создания сетки. Пример кода ниже преобразует Torus в сетку.
@@ -105,5 +146,4 @@ from aspose.threed.entities import Torus
 convertible = Torus()
 #  Convert a Torus to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}

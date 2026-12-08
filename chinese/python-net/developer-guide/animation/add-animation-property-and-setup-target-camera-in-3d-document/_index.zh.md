@@ -16,7 +16,47 @@ Aspose.3D for Python via .NET 支持渲染动画场景。本文介绍移动对�
 
 在 Aspose.3D 中，对象动画实际上是对属性进行动画处理的关键帧动画。要对属性进行动画处理，您需要一个将属性的组件映射到不同曲线的 `CurveMapping` 实例，例如，一个 `Vector3` 属性可以有3个组件 `X`/`Y`/`Z`，这将在 `CurveMapping` 中设置三个通道，每个通道可以有一组 `Curve`。
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Animation-PropertyToDocument-AddAnimationPropertyToDocument.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.animation import BindPoint, KeyframeSequence, Interpolation
+from aspose.threed.entities import Box
+
+# Initialize scene object
+scene = Scene()
+
+# Create a cube node
+mesh = Box().to_mesh()
+cube1 = scene.root_node.create_child_node("cube1", mesh)
+
+# Find translation property on node's transform object
+translation = cube1.transform.find_property("Translation")
+
+# Create a bind point based on translation property
+bind_point = BindPoint(scene, translation)
+
+# Create the animation curve on X component of the translation
+keyframes = KeyframeSequence()
+# Move node's translation X to 10 at 0 sec using bezier interpolation
+keyframes.add(0.0, 10.0, Interpolation.BEZIER)
+# Move node's translation X to 20 at 3 sec
+keyframes.add(3.0, 20.0, Interpolation.BEZIER)
+# Move node's translation X to 30 at 5 sec
+keyframes.add(5.0, 30.0, Interpolation.LINEAR)
+bind_point.bind_keyframe_sequence("X", keyframes)
+
+# Create the animation curve on Z component of the translation
+keyframes = KeyframeSequence()
+# Move node's translation Z to 10 at 0 sec using bezier interpolation
+keyframes.add(0.0, 10.0, Interpolation.BEZIER)
+# Move node's translation Z to -10 at 3 sec
+keyframes.add(3.0, -10.0, Interpolation.BEZIER)
+# Move node's translation Z to 0 at 5 sec
+keyframes.add(5.0, 0.0, Interpolation.LINEAR)
+bind_point.bind_keyframe_sequence("Z", keyframes)
+
+# Save 3D scene in the supported file formats
+scene.save("PropertyToDocument.fbx")
+{{< /highlight >}}
 ##  **在 3D 文件中设置目标相机**
 Aspose.3D for Python via .NET 提供在 3D 文件中设置目标相机。在某些文件格式中，灯光/摄像机支持目标，这允许灯光/摄像机始终面向指定节点，这在动画中很有用。
 
@@ -28,4 +68,20 @@ Aspose.3D for Python via .NET 提供在 3D 文件中设置目标相机。在某�
 
 在下面的示例中，目标和相机在 3D 文件中设置:
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Animation-SetupTargetAndCamera-SetupTargetAndCamera.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Camera
+from aspose.threed.utilities import Vector3
+
+# Initialize scene object
+scene = Scene()
+# Get a child node object
+camera = Camera()
+camera_node = scene.root_node.create_child_node("camera", camera)
+# Set camera node translation
+camera_node.transform.translation = Vector3(100.0, 20.0, 0.0)
+# Setup the target the camera always looks at
+camera.target = scene.root_node.create_child_node("target")
+# Save the scene
+scene.save("camera-test.3ds")
+{{< /highlight >}}

@@ -21,4 +21,20 @@ Wir haben ein Demo-Projekt vorbereitet. Bitte beziehen Sie sich auf [Diese URL](
 ###  **Programmier probe für Triangulation**
 In diesem Code beispiel werden Scheitel punkte aus einem Polygon bereich ausgewählt und dann ein Algorithmus angewendet, um Dreiecke zu erstellen. Sie können das komplette Arbeits projekt dieses Beispiels von [Hier](https://github.com/aspose-3d/Aspose.3D-for-.NET/) herunter laden.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "TriangulationSimplePolygon-Triangulate-PolygonCanvas-TriangulationofaSimplePolygon.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import PolygonModifier
+from aspose.threed.utilities import Vector4
+
+# Create the vertices of a simple polygon, a square with a notch
+polygon = [
+    Vector4(0.0, 0.0, 0.0),
+    Vector4(4.0, 0.0, 0.0),
+    Vector4(4.0, 1.0, 0.0),
+    Vector4(2.0, 1.0, 0.0),
+    Vector4(2.0, 2.0, 0.0),
+    Vector4(0.0, 2.0, 0.0),
+]
+# Triangulate the polygon into triangles
+triangles = PolygonModifier.triangulate(polygon)
+print("The polygon is triangulated into {} triangles".format(len(triangles)))
+{{< /highlight >}}

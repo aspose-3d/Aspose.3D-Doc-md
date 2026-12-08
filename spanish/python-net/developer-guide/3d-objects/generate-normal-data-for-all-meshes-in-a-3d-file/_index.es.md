@@ -15,4 +15,20 @@ El método `generate_normal` expuesto por la clase [`PolygonModifier`](https://r
 ###  **Muestra de programación**
 Este ejemplo de código carga un archivo 3DS, visita todos los nodos y crea datos normales para todas las mallas.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-GenerateDataForMeshes-GenerateDataForMeshes.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Mesh, PolygonModifier, VertexElementNormal
+
+# Load a 3ds file, 3ds file doesn't have normal data, but it has smoothing group
+s = Scene.from_file("camera.3ds")
+
+def generate_normals(node):
+    mesh = node.entity
+    if isinstance(mesh, Mesh):
+        normals = PolygonModifier.generate_normal(mesh)
+        mesh.vertex_elements.add(normals)
+    for child in node.child_nodes:
+        generate_normals(child)
+
+generate_normals(s.root_node)
+{{< /highlight >}}

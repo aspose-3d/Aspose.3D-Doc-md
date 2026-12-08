@@ -21,4 +21,20 @@ Hemos preparado un proyecto de demostración. Por favor refiérase a [Esta URL](
 ###  **Muestra de programación para triangulación**
 En este ejemplo de código se seleccionan vértices de un área de polígono y, a continuación, se aplica un algoritmo para crear triángulos. Puede descargar el proyecto de trabajo completo de este ejemplo desde [Aquí](https://github.com/aspose-3d/Aspose.3D-for-.NET/).
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "TriangulationSimplePolygon-Triangulate-PolygonCanvas-TriangulationofaSimplePolygon.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import PolygonModifier
+from aspose.threed.utilities import Vector4
+
+# Create the vertices of a simple polygon, a square with a notch
+polygon = [
+    Vector4(0.0, 0.0, 0.0),
+    Vector4(4.0, 0.0, 0.0),
+    Vector4(4.0, 1.0, 0.0),
+    Vector4(2.0, 1.0, 0.0),
+    Vector4(2.0, 2.0, 0.0),
+    Vector4(0.0, 2.0, 0.0),
+]
+# Triangulate the polygon into triangles
+triangles = PolygonModifier.triangulate(polygon)
+print("The polygon is triangulated into {} triangles".format(len(triangles)))
+{{< /highlight >}}

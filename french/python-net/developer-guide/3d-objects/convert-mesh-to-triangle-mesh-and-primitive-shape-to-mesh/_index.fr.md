@@ -25,14 +25,59 @@ Les développeurs peuvent accéder aux indices, aux sommets réels, aux sommets 
 
 L'exemple ci-dessous convertit une sphère en maillage triangle avec une disposition de mémoire personnalisée.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout-ConvertSphereMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene, FileFormat
+from aspose.threed.entities import Sphere, TriMesh
+
+# Initialize scene object
+scene = Scene()
+
+# Initialize Node class object
+cube_node = scene.root_node.create_child_node("sphere")
+
+sphere = Sphere().to_mesh()
+# Convert any mesh into TriMesh
+tri_mesh = TriMesh.from_mesh(sphere, True)
+# Get the vertex data in raw byte array
+vertices = tri_mesh.vertices_to_array()
+# Get the indices
+indices = []
+tri_mesh.indices_to_array(indices)
+import io
+
+ms = io.BytesIO()
+# Or we can write the vertex directly into stream like:
+tri_mesh.write_vertices_to(ms)
+# The indices data can be directly written to stream, we support 32-bit and 16-bit indices
+tri_mesh.write_16b_indices_to(ms)
+tri_mesh.write_32b_indices_to(ms)
+
+# Save 3D scene in the supported file formats
+scene.save("SphereToTriangleMeshCustomMemoryLayoutScene.fbx", FileFormat.FBX7400ASCII)
+
+print("Indices = {}, Actual vertices = {}, vertices before merging = {}".format(
+    tri_mesh.indices_count, tri_mesh.vertices_count, tri_mesh.unmerged_vertices_count))
+print("Total bytes of vertices in memory {}bytes".format(tri_mesh.vertices_size_in_bytes))
+{{< /highlight >}}
 
 
 
 
 Ci-dessous, l'exemple convertit une boîte en maillage triangle avec une disposition de mémoire personnalisée.
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "Working-with-Objects-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout-ConvertBoxMeshtoTriangleMeshCustomMemoryLayout.py" >}}
+{{< highlight "python" >}}
+from aspose.threed.entities import Box, TriMesh
+from aspose.threed.utilities import VertexDeclaration, VertexFieldDataType, VertexFieldSemantic
+
+# Get mesh of the Box
+box = Box().to_mesh()
+# Create a customized vertex layout
+vd = VertexDeclaration()
+position = vd.add_field(VertexFieldDataType.F_VECTOR4, VertexFieldSemantic.POSITION, -1, "position")
+vd.add_field(VertexFieldDataType.F_VECTOR3, VertexFieldSemantic.NORMAL, -1, "normal")
+# Get a triangle mesh
+tri_mesh = TriMesh.from_mesh(vd, box)
+{{< /highlight >}}
 ##  **Convertissez le 'Primitive' en un 'Mesh'**
 En utilisant Aspose.3D for Python via .NET, les développeurs peuvent convertir n'importe quel objet primitif en maillage. Les primitives comprennent plusieurs des objets les plus basiques et les plus utilisés comme la boîte, la sphère, le plan, le cylindre et le tore.
 
@@ -53,7 +98,6 @@ from aspose.threed.entities import Sphere
 convertible = Sphere()
 #  Convert a Sphere to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir une «boîte» en «mesh»**
 Une boîte décrit une variété de conteneurs et de récipients pour une utilisation permanente comme stockage, ou pour une utilisation temporaire, souvent pour le transport du contenu. Utilisons la boîte primitive pour créer un maillage. L'exemple de code ci-dessous convertit une boîte en maillage.
@@ -66,7 +110,6 @@ from aspose.threed.entities import Box
 convertible = Box()
 #  Convert a Box to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir un «avion» en «mesh»**
 Un plan s'étend infiniment sans épaisseur. Un exemple de plan est un plan de coordonnées. Permet d'utiliser le plan primitif pour créer un maillage. L'exemple de code ci-dessous convertit un plan en maillage.
@@ -79,7 +122,6 @@ from aspose.threed.entities import Plane
 convertible = Plane()
 #  Convert a Plane to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir un 'cylindre 'en 'mesh'**
 Un cylindre est l'une des formes géométriques curvilignes les plus élémentaires, la surface formée par les points à une distance fixe d'une ligne droite donnée, l'axe du cylindre. Il peut être utilisé dans de nombreux endroits, par exemple comme pilier devant une maison ou comme arbre de transmission de voiture. Permet d'utiliser le cylindre primitif pour créer un maillage. L'exemple de code ci-dessous convertit un cylindre en maillage.
@@ -92,7 +134,6 @@ from aspose.threed.entities import Cylinder
 convertible = Cylinder()
 #  Convert a Cylinder to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}
 ###  **Convertir un 'Torus' en 'Mesh'**
 Un tore est une surface de révolution générée en faisant tourner un cercle dans un espace tridimensionnel autour d'un axe coplanaire avec le cercle. Si l'axe de révolution ne touche pas le cercle, la surface a une forme d'anneau et s'appelle un tore de révolution. Utilisons le Torus primitif pour créer un maillage. L'exemple de code ci-dessous convertit un Torus en maillage.
@@ -105,5 +146,4 @@ from aspose.threed.entities import Torus
 convertible = Torus()
 #  Convert a Torus to Mesh
 mesh = convertible.to_mesh()
-
 {{< /highlight >}}

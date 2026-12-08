@@ -13,4 +13,18 @@ description: 使用 Aspose.3D for Python via .NET API，开发人员可以打开
 ##  **加载 3D 文件并以自定义二进制格式编写网格编程示例**
 [`Scene`](https://reference.aspose.com/3d/net/aspose.threed/scene) 类中的 `root_node` 成员公开的 `accept` 方法允许访问每个子节点。下面的代码片段只允许转换网格。
 
-{{< gist "aspose-3d-gists" "cfde9f76113134443c76608c1d19453a" "3DScene-Save3DMeshesInCustomBinaryFormat.py" >}}
+{{< highlight "python" >}}
+from aspose.threed import Scene
+from aspose.threed.entities import Box
+from aspose.threed.utilities import Vector3
+
+#  For complete examples and data files, please go to https:# github.com/aspose-3d/Aspose.3D-for-.NET
+#  Load a 3D file into Aspose.3D
+scene = Scene.from_file("document.fbx")
+box = scene.root_node.create_child_node("box", Box())
+box.transform.scaling = Vector3(12.0, 12.0, 12.0)
+box.transform.translation = Vector3(10.0, 0.0, 0.0)
+#  Serialize the node into binary file
+with open("out" + "customData", "wb") as output:
+    scene.root_node.accept(output, "3d")
+{{< /highlight >}}
